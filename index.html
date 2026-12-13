@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Billionaire Dilemma: Is Giving Money Really Good?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #121212;
+      color: #e6e6e6;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: #1b1b1b;
+      border: 1px solid #3a3a3a;
+      padding: 24px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #3a3a3a;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button,
+    input[type="file"],
+    input[type="text"] {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 6px 12px;
+      border: 1px solid #666666;
+      background-color: #242424;
+      color: #f0f0f0;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #333333;
+    }
+
+    .audio-note {
+      font-size: 13px;
+      color: #cccccc;
+      background-color: #161616;
+      border: 1px solid #333333;
+      padding: 10px 12px;
+      margin-bottom: 24px;
+    }
+
+    .scene-block {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #2e2e2e;
+    }
+
+    .scene-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .drawing-box {
+      flex: 0 0 280px;
+      max-width: 100%;
+      border: 1px solid #3a3a3a;
+      background-color: #141414;
+      padding: 8px;
+    }
+
+    .drawing-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .drawing-caption {
+      font-size: 12px;
+      color: #bbbbbb;
+      margin-top: 6px;
+    }
+
+    .script-text {
+      flex: 1 1 360px;
+    }
+
+    .script-text p {
+      margin: 0 0 12px 0;
+    }
+
+    .pause-line {
+      font-size: 13px;
+      color: #aaaaaa;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <audio id="tok-audio" preload="metadata"></audio>
+
+  <div class="container">
+    <header class="top-bar">
+      <h1>The Billionaire Dilemma: Is Giving Money Really Good?</h1>
+      <div class="audio-controls">
+        <button id="play-pause-btn" type="button" onclick="toggleAudio()">Play Audio</button>
+        <input type="file" accept="audio/*" onchange="handleFileChange(event)" aria-label="Choose audio file" />
+      </div>
+    </header>
+
+    <div id="audio-status" class="audio-note">
+      Set <code>const AUDIO_SRC = "";</code> in the script at the bottom of the page or pick an audio file, then click Play Audio.
+    </div>
+
+    <main id="script-flow"></main>
+  </div>
+
+  <script>
+    // Put your single audio file URL or path here:
+    const AUDIO_SRC = "";
+
+    const audio = document.getElementById("tok-audio");
+    const playBtn = document.getElementById("play-pause-btn");
+    const audioStatus = document.getElementById("audio-status");
+
+    if (AUDIO_SRC) {
+      audio.src = AUDIO_SRC;
+      audioStatus.textContent = "Audio source set to: " + AUDIO_SRC;
+    }
+
+    function toggleAudio() {
+      if (!audio.src) {
+        audioStatus.textContent = "No audio file loaded. Set AUDIO_SRC in the script or choose an audio file.";
+        return;
+      }
+      if (audio.paused) {
+        audio.play().then(() => {
+          playBtn.textContent = "Pause Audio";
+        }).catch(() => {
+          audioStatus.textContent = "Unable to play audio. Check the file path or browser audio permissions.";
+        });
+      } else {
+        audio.pause();
+        playBtn.textContent = "Play Audio";
+      }
+    }
+
+    function handleFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      audio.src = URL.createObjectURL(file);
+      playBtn.textContent = "Play Audio";
+      audioStatus.textContent = "Loaded file: " + file.name;
+    }
+
+    audio.addEventListener("ended", () => {
+      playBtn.textContent = "Play Audio";
+    });
+
+    const SECTIONS = [
+      {
+        drawing: `
+          <svg viewBox="0 0 260 150" role="img" aria-label="Shiny new hospital next to a broken old one">
+            <!-- Shiny new hospital -->
+            <rect x="15" y="25" width="95" height="95" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
+            <line x1="62" y1="42" x2="62" y2="62" stroke="#e6e6e6" stroke-width="2" />
+            <line x1="52" y1="52" x2="72" y2="52" stroke="#e6e6e6" stroke-width="2" />
+            <rect x="28" y="75" width="16" height="16" fill="none" stroke="#e6e6e6" stroke-width="1.2" />
+            <rect x="54" y="75" width="16" height="16" fill="none" stroke="#e6e6e6" stroke-width="1.2" />
+            <rect x="80" y="75" width="16" height="16" fill="none" stroke="#e6e6e6" stroke-width="1.2" />
+            <text x="62" y="136" text-anchor="middle" font-size="11" fill="#e6e6e6">New Hospital</text>
+
+            <!-- Broken old hospital -->
+            <rect x="145" y="40" width="95" height="80" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" stroke-dasharray="4 2" />
+            <line x1="150" y1="45" x2="172" y2="65" stroke="#e6e6e6" stroke-width="1.5" />
+            <line x1="172" y1="45" x2="150" y2="65" stroke="#e6e6e6" stroke-width="1.5" />
+            <polyline points="192,40 198,65 188,88 196,120" fill="none" stroke="#e6e6e6" stroke-width="1.5" />
+            <line x1="140" y1="120" x2="245" y2="120" stroke="#e6e6e6" stroke-width="1.5" />
+            <text x="192" y="136" text-anchor="middle" font-size="11" fill="#e6e6e6">Broken Old One</text>
+          </svg>
+        `,
+        caption: "A shiny new hospital next to a broken old one",
+        lines: [
+          { pause: '[PAUSE – Title slide: "The Billionaire Dilemma: Is Giving Money Really Good?"]' },
+          { text: "Imagine a billionaire builds a brand-new hospital for kids. Everyone calls her a hero. The news loves her. People say she is so generous." },
+          { text: "But here is the question: Why was there no hospital there before?" },
+          { pause: "[PAUSE – Image: A shiny new hospital next to a broken old one]" },
+          { text: "Think about it. If the hospital was needed so badly, why didn’t the government build it? Where did all the tax money go?" },
+          { text: "This is our dilemma: Is a billionaire’s donation a true act of kindness, or is it just a way to look good while avoiding bigger problems?" }
+        ]
+      },
+      {
+        drawing: `
+          <svg viewBox="0 0 260 150" role="img" aria-label="Giant piggy bank labeled Billionaire">
+            <!-- Piggy bank outline -->
+            <ellipse cx="125" cy="78" rx="68" ry="42" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.8" />
+            <rect x="188" y="68" width="16" height="20" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
+            <circle cx="195" cy="75" r="1.5" fill="#e6e6e6" />
+            <circle cx="195" cy="82" r="1.5" fill="#e6e6e6" />
+            <polygon points="88,42 102,22 112,40" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
+            <line x1="82" y1="116" x2="82" y2="132" stroke="#e6e6e6" stroke-width="2" />
+            <line x1="162" y1="116" x2="162" y2="132" stroke="#e6e6e6" stroke-width="2" />
+            <line x1="108" y1="38" x2="142" y2="38" stroke="#e6e6e6" stroke-width="2" />
+            <text x="125" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">BILLIONAIRE</text>
+          </svg>
+        `,
+        caption: 'Giant piggy bank labeled "Billionaire"',
+        lines: [
+          { pause: '[PAUSE – Simple image: A giant piggy bank labeled "Billionaire"]' },
+          { text: "Here is how it works. A billionaire makes her money by paying workers low wages, avoiding taxes, and using resources that everyone paid for — like roads, schools, and the internet." },
+          { text: "Then, she gives a tiny part of her money to a cause she likes. She gets to pick: a hospital, a school, a museum with her name on it." },
+          { pause: '[PAUSE – Text: "Is this charity, or is this buying a good reputation?"]' },
+          { text: "The problem is: she gets to decide what matters. Not the community. Not the government. Just her." },
+          { text: "So the dilemma is: Should we praise billionaires for giving crumbs, when they took the whole loaf?" }
+        ]
+      },
+      {
+        drawing: `
+          <svg viewBox="0 0 260 150" role="img" aria-label="Utilitarianism balance scale">
+            <!-- Stand -->
+            <line x1="130" y1="28" x2="130" y2="128" stroke="#e6e6e6" stroke-width="2" />
+            <line x1="95" y1="128" x2="165" y2="128" stroke="#e6e6e6" stroke-width="2" />
+            <!-- Beam -->
+            <line x1="45" y1="45" x2="215" y2="45" stroke="#e6e6e6" stroke-width="2" />
+            <!-- Left pan -->
+            <line x1="55" y1="45" x2="35" y2="85" stroke="#e6e6e6" stroke-width="1.2" />
+            <line x1="55" y1="45" x2="75" y2="85" stroke="#e6e6e6" stroke-width="1.2" />
+            <line x1="30" y1="85" x2="80" y2="85" stroke="#e6e6e6" stroke-width="2" />
+            <text x="55" y="102" text-anchor="middle" font-size="10" fill="#e6e6e6">Helps Most</text>
+            <!-- Right pan -->
+            <line x1="205" y1="45" x2="185" y2="85" stroke="#e6e6e6" stroke-width="1.2" />
+            <line x1="205" y1="45" x2="225" y2="85" stroke="#e6e6e6" stroke-width="1.2" />
+            <line x1="180" y1="85" x2="230" y2="85" stroke="#e6e6e6" stroke-width="2" />
+            <text x="205" y="102" text-anchor="middle" font-size="10" fill="#e6e6e6">Unfair System</text>
+          </svg>
+        `,
+        caption: "Utilitarianism – The Greatest Good",
+        lines: [
+          { pause: '[PAUSE – Slide: "Utilitarianism – The Greatest Good"]' },
+          { text: "Utilitarianism says: the right choice is the one that helps the most people." },
+          { text: "From this view, the billionaire’s hospital is great. It saves lives. More good than harm. So who cares how she made the money? The result is what matters." },
+          { pause: '[PAUSE – Text: "Does the result make it okay?"]' },
+          { text: "But here is the problem: what if her donation makes people stop asking hard questions? What if we all say, \"She’s so nice,\" and forget that the system is unfair?" },
+          { text: "If we keep praising billionaires, we might never fix the real problem — that some people have way too much while others have nothing." }
+        ]
+      },
+      {
+        drawing: `
+          <svg viewBox="0 0 260 150" role="img" aria-label="Kant duty: 1 hospital versus 10 hospitals">
+            <!-- Left: 1 hospital -->
+            <rect x="20" y="45" width="60" height="55" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
+            <text x="50" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">1</text>
+            <text x="50" y="116" text-anchor="middle" font-size="10" fill="#e6e6e6">1 Hospital</text>
+
+            <!-- Divider -->
+            <line x1="105" y1="20" x2="105" y2="130" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3" />
+
+            <!-- Right: 10 hospitals grid -->
+            <g fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.2">
+              <rect x="122" y="34" width="20" height="20" />
+              <rect x="148" y="34" width="20" height="20" />
+              <rect x="174" y="34" width="20" height="20" />
+              <rect x="200" y="34" width="20" height="20" />
+              <rect x="226" y="34" width="20" height="20" />
+              <rect x="122" y="62" width="20" height="20" />
+              <rect x="148" y="62" width="20" height="20" />
+              <rect x="174" y="62" width="20" height="20" />
+              <rect x="200" y="62" width="20" height="20" />
+              <rect x="226" y="62" width="20" height="20" />
+            </g>
+            <text x="184" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">10 Hospitals</text>
+            <text x="184" y="116" text-anchor="middle" font-size="10" fill="#e6e6e6">Duty &amp; Fair Taxes</text>
+          </svg>
+        `,
+        caption: "Kant – Duty vs. Praise (1 vs. 10 Hospitals)",
+        lines: [
+          { pause: '[PAUSE – Slide: "Kant – Do the Right Thing Because It’s Right"]' },
+          { text: "Kant believed you should do the right thing because it is your duty — not because you want praise or a good image." },
+          { text: "Kant would say: the billionaire has a duty to pay her workers fairly. She has a duty to pay her taxes. That is the right thing to do." },
+          { pause: '[PAUSE – Text: "Is donating money a duty, or just a way to feel good?"]' },
+          { text: "From Kant’s view, giving money to look generous is not truly moral. It is selfish. True morality means fixing the system — not just donating leftover money while still paying workers too little." },
+          { text: "Kant would say: don’t just give a hospital. Pay your taxes so the government can build ten hospitals." }
+        ]
+      },
+      {
+        drawing: `
+          <svg viewBox="0 0 260 150" role="img" aria-label="Person reading news looking unsure">
+            <!-- Person outline -->
+            <circle cx="72" cy="48" r="18" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
+            <circle cx="66" cy="45" r="1.5" fill="#e6e6e6" />
+            <circle cx="78" cy="45" r="1.5" fill="#e6e6e6" />
+            <!-- Unsure wavy mouth -->
+            <path d="M 65 56 Q 70 53 74 56 T 80 56" fill="none" stroke="#e6e6e6" stroke-width="1.5" />
+            <path d="M 42 118 C 42 78, 102 78, 102 118 Z" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
+
+            <!-- Newspaper / article -->
+            <rect x="125" y="38" width="110" height="75" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
+            <line x1="135" y1="52" x2="225" y2="52" stroke="#e6e6e6" stroke-width="1.5" />
+            <line x1="135" y1="66" x2="215" y2="66" stroke="#e6e6e6" stroke-width="1" />
+            <line x1="135" y1="78" x2="220" y2="78" stroke="#e6e6e6" stroke-width="1" />
+            <line x1="135" y1="90" x2="195" y2="90" stroke="#e6e6e6" stroke-width="1" />
+            <text x="180" y="128" text-anchor="middle" font-size="10" fill="#e6e6e6">Reading Donation News</text>
+          </svg>
+        `,
+        caption: "Person reading about a billionaire's donation, looking unsure",
+        lines: [
+          { pause: "[PAUSE – Image: A person reading about a billionaire’s donation, looking unsure]" },
+          { text: "Here is what worries me: when billionaires give money, they get to control things. They choose what gets fixed. They get power." },
+          { text: "But in a democracy, shouldn’t everyone get to decide how money is spent? Through taxes and voting?" },
+          { pause: '[PAUSE – Text: "Should one person get to play government?"]' },
+          { text: "If we keep saying billionaires are heroes for donating, we are saying it is okay for a few people to have all the power. We are saying the system is fine — when it is not." }
+        ]
+      },
+      {
+        drawing: `
+          <svg viewBox="0 0 260 150" role="img" aria-label="TOK questions diagram">
+            <rect x="25" y="18" width="210" height="28" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
+            <text x="130" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Should billionaires exist at all?</text>
+            <line x1="130" y1="46" x2="130" y2="68" stroke="#e6e6e6" stroke-width="1.2" />
+            <line x1="50" y1="68" x2="210" y2="68" stroke="#e6e6e6" stroke-width="1.2" />
+            <text x="50" y="92" text-anchor="middle" font-size="10" fill="#e6e6e6">Who benefits?</text>
+            <text x="130" y="92" text-anchor="middle" font-size="10" fill="#e6e6e6">Who decides?</text>
+            <text x="210" y="92" text-anchor="middle" font-size="10" fill="#e6e6e6">Who is left out?</text>
+          </svg>
+        `,
+        caption: "TOK questions & conclusion",
+        lines: [
+          { pause: '[PAUSE – Final slide: "Should billionaires exist at all?"]' },
+          { text: "In TOK, we learn to ask: who benefits? Who decides? And who gets left out?" },
+          { text: "The real question is not: \"Is this billionaire generous?\"" },
+          { text: "The real question is: \"Why do we need billionaires to fix problems that governments should fix?\"" },
+          { text: "Thank you for watching. Would you take the billionaire’s money, or would you ask for a fairer system?" },
+          { pause: "[PAUSE – End screen: Your name, class, date]" }
+        ]
+      }
+    ];
+
+    function renderScript() {
+      const flow = document.getElementById("script-flow");
+      flow.innerHTML = SECTIONS.map((sec) => {
+        const paragraphs = sec.lines.map((item) => {
+          if (item.pause) {
+            return `<p class="pause-line">${escapeText(item.pause)}</p>`;
+          }
+          return `<p>${escapeText(item.text)}</p>`;
+        }).join("");
+
+        return `
+          <div class="scene-block">
+            <div class="scene-row">
+              <div class="drawing-box">
+                ${sec.drawing}
+                <div class="drawing-caption">${escapeText(sec.caption)}</div>
+              </div>
+              <div class="script-text">
+                ${paragraphs}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeText(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderScript();
+  </script>
+</body>
+</html>
