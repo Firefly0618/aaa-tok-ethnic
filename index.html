@@ -2,551 +2,2515 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Billionaire Dilemma: Is Giving Money Really Good?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>The Billionaire Dilemma: Philanthropy or PR? — TOK Video Studio</title>
   <style>
-    * {
+    /* ==========================================================================
+       1. COMPLETE CSS RESET & BASE VARIABLES (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    *, *::before, *::after {
       box-sizing: border-box;
-    }
-
-    body {
       margin: 0;
-      padding: 20px;
-      background-color: #121212;
-      color: #e6e6e6;
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.65;
+      padding: 0;
     }
 
-    .container {
-      max-width: 820px;
+    :root {
+      --bg-page: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-alt: #192236;
+      --bg-input: #0e1422;
+      --border-subtle: #26324d;
+      --border-bright: #3b4d75;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-indigo: #6366f1;
+      --accent-indigo-hover: #4f46e5;
+      --accent-emerald: #10b981;
+      --accent-emerald-hover: #059669;
+      --accent-rose: #f43f5e;
+      --accent-rose-hover: #e11d48;
+      --accent-amber: #f59e0b;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Prevent raw SVG blowup anywhere in UI */
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover {
+      background-color: #222e47;
+      border-color: var(--border-bright);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ==========================================================================
+       2. TOP HEADER BAR
+       ========================================================================== */
+    .app-header {
+      width: 100%;
+      background-color: #0f1524;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1360px;
       margin: 0 auto;
-      background-color: #1b1b1b;
-      border: 1px solid #3a3a3a;
-      padding: 24px;
-    }
-
-    .top-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid #3a3a3a;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 24px;
-      font-weight: bold;
-      color: #ffffff;
-    }
-
-    .audio-controls {
-      display: flex;
       flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-indigo), #8b5cf6);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-export {
+      background-color: var(--accent-indigo);
+      border-color: #818cf8;
+      color: #ffffff;
+      padding: 10px 16px;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-export:hover {
+      background-color: var(--accent-indigo-hover);
+      border-color: #a5b4fc;
+    }
+
+    .btn-export.recording {
+      background-color: var(--accent-rose);
+      border-color: #fda4af;
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.45);
+    }
+
+    /* ==========================================================================
+       3. RESPONSIVE DUAL-MODE WORKSPACE (MOBILE STACKED / DESKTOP 2-COLUMN)
+       ========================================================================== */
+    .workspace {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stage-column {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .studio-column {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .brand-subtitle {
+        display: block;
+      }
+      .brand-title {
+        font-size: 18px;
+      }
+      .workspace {
+        padding: 22px 24px;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 22px;
+      }
+      .stage-column {
+        width: 62%;
+        flex-shrink: 0;
+      }
+      .studio-column {
+        width: calc(38% - 22px);
+        flex-grow: 1;
+      }
+    }
+
+    /* ==========================================================================
+       4. VIDEO STAGE & TRANSPORT BAR
+       ========================================================================== */
+    .video-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #060911;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #videoCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle center play badge when paused at 0:00 */
+    .stage-overlay-pill {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background-color: rgba(11, 15, 25, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .export-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: rgba(244, 63, 94, 0.16);
+      border-bottom: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .export-banner.active {
+      display: flex;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-rose);
+      display: inline-block;
+      animation: pulseAnim 1.1s infinite ease-in-out;
+    }
+
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    /* Transport Controls */
+    .transport-bar {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--bg-card);
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .time-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      min-width: 88px;
+      text-align: right;
+    }
+
+    /* Custom Range Input Styling (Cross-browser PC & iOS Safari) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #232f49;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .transport-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .transport-left, .transport-right {
+      display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    button,
-    input[type="file"],
-    input[type="text"] {
-      font-family: inherit;
-      font-size: 14px;
-      padding: 6px 12px;
-      border: 1px solid #666666;
-      background-color: #242424;
-      color: #f0f0f0;
+    .btn-play {
+      background-color: var(--accent-emerald);
+      border-color: #34d399;
+      color: #042f2e;
+      font-weight: 700;
+      min-width: 104px;
     }
 
-    button {
-      cursor: pointer;
+    .btn-play:hover {
+      background-color: var(--accent-emerald-hover);
+      color: #ffffff;
     }
 
-    button:hover {
-      background-color: #333333;
+    .btn-toggle-on {
+      background-color: rgba(99, 102, 241, 0.22);
+      border-color: var(--accent-indigo);
+      color: #c7d2fe;
     }
 
-    .time-readout {
-      font-size: 13px;
-      color: #a0a0a0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .audio-note {
-      font-size: 13px;
-      color: #cccccc;
-      background-color: #161616;
-      border: 1px solid #333333;
-      padding: 10px 12px;
-      margin-bottom: 24px;
-    }
-
-    .scene-block {
-      margin-bottom: 32px;
-      padding-bottom: 24px;
-      padding-left: 12px;
-      border-left: 2px solid transparent;
-      border-bottom: 1px solid #2e2e2e;
-      transition: border-left-color 0.25s ease;
-    }
-
-    .scene-block.active-cue {
-      border-left: 2px solid #888888;
-    }
-
-    .scene-row {
+    /* ==========================================================================
+       5. CHAPTER TIMELINE GRID
+       ========================================================================== */
+    .panel-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .chapter-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .chapter-btn {
+      flex-direction: column;
       align-items: flex-start;
+      justify-content: space-between;
+      text-align: left;
+      padding: 10px 12px;
+      min-height: 62px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      gap: 4px;
     }
 
-    .drawing-box {
-      flex: 0 0 280px;
-      max-width: 100%;
-      border: 1px solid #3a3a3a;
-      background-color: #141414;
-      padding: 8px;
+    .chapter-btn.active {
+      background-color: rgba(99, 102, 241, 0.18);
+      border-color: var(--accent-indigo);
+      box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.35);
     }
 
-    .drawing-box svg {
-      display: block;
+    .chapter-meta {
       width: 100%;
-      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--accent-amber);
+      font-weight: 700;
     }
 
-    .drawing-caption {
-      font-size: 12px;
-      color: #bbbbbb;
-      margin-top: 6px;
-    }
-
-    .script-text {
-      flex: 1 1 360px;
-    }
-
-    .script-text p {
-      margin: 0 0 12px 0;
-    }
-
-    .pause-line {
+    .chapter-name {
       font-size: 13px;
-      color: #aaaaaa;
-      font-style: italic;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    /* ==========================================================================
+       6. CUSTOM VOICEOVER STUDIO CARD
+       ========================================================================== */
+    .voice-studio-card {
+      position: relative;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .voice-studio-card.drag-over {
+      border-color: var(--accent-emerald);
+      background-color: #162436;
+    }
+
+    .studio-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .voice-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-upload {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-bright);
+      color: var(--text-primary);
+      width: 100%;
+    }
+
+    .btn-mic {
+      background-color: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+      width: 100%;
+    }
+
+    .btn-mic:hover {
+      background-color: rgba(244, 63, 94, 0.28);
+    }
+
+    .btn-mic.recording {
+      background-color: var(--accent-rose);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* Active Voice Track Pill */
+    .track-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--bg-input);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .track-box.visible {
+      display: flex;
+    }
+
+    .track-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .track-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .track-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    .track-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #a7f3d0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-dur {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .track-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vol-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 150px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .vol-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      min-width: 38px;
+      text-align: right;
+    }
+
+    .track-mini-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-danger {
+      background-color: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+
+    /* ==========================================================================
+       7. LIVE SCRIPT TELEPROMPTER CARD
+       ========================================================================== */
+    .teleprompter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .script-scroll-area {
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .script-block {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .script-block.active {
+      border-color: var(--accent-amber);
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+
+    .script-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .script-block-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. TOAST MESSAGE BANNER (NO ALERT() USED)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <audio id="tok-audio" preload="metadata"></audio>
-
-  <div class="container">
-    <header class="top-bar">
-      <h1>The Billionaire Dilemma: Is Giving Money Really Good?</h1>
-      <div class="audio-controls">
-        <button id="play-pause-btn" type="button" onclick="toggleAudio()">Play Audio</button>
-        <button id="autoscroll-btn" type="button" onclick="toggleAutoScroll()">Auto-Scroll: ON</button>
-        <span id="time-readout" class="time-readout">0:00 / 3:00</span>
-        <input type="file" accept="audio/*" onchange="handleFileChange(event)" aria-label="Choose audio file" />
+  <!-- TOP HEADER BAR -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-badge">TOK Video</span>
+        <div>
+          <h1 class="brand-title">The Billionaire Dilemma: Philanthropy or PR?</h1>
+          <p class="brand-subtitle">3:00 Animated Presentation &amp; Custom Voiceover Studio</p>
+        </div>
       </div>
-    </header>
-
-    <div id="audio-status" class="audio-note">
-      Set <code>const AUDIO_SRC = "";</code> in the script at the bottom of the page or pick an audio file, then click Play Audio.
+      <div class="header-actions">
+        <button id="exportBtn" class="btn-export" type="button" title="Record and download video file">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="exportBtnLabel">Export Video</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <main id="script-flow"></main>
-  </div>
+  <!-- MAIN RESPONSIVE WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT / TOP COLUMN: 16:9 CANVAS STAGE, TRANSPORT, AND CHAPTERS -->
+    <section class="stage-column">
+      <div class="video-card">
+        <!-- Export Recording Progress Banner -->
+        <div id="exportBanner" class="export-banner">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pulse-dot"></span>
+            <span id="exportStatusText">Recording HD Video (00:00 / 03:00)... Keep tab open</span>
+          </div>
+          <button id="stopExportNowBtn" type="button" class="btn-mini btn-danger">Finish &amp; Save</button>
+        </div>
 
-  <script>
-    // Put your single audio file URL or path here:
-    const AUDIO_SRC = "";
+        <!-- 16:9 Responsive Canvas Container -->
+        <div id="canvasWrapper" class="canvas-wrapper" title="Click to Play / Pause">
+          <canvas id="videoCanvas" width="1280" height="720"></canvas>
+          <div id="stageHint" class="stage-overlay-pill">Tap stage or press Play</div>
+        </div>
 
-    const audio = document.getElementById("tok-audio");
-    const playBtn = document.getElementById("play-pause-btn");
-    const autoScrollBtn = document.getElementById("autoscroll-btn");
-    const timeReadout = document.getElementById("time-readout");
-    const audioStatus = document.getElementById("audio-status");
+        <!-- Transport Controls -->
+        <div class="transport-bar">
+          <div class="scrubber-row">
+            <input id="timelineSlider" type="range" min="0" max="180" step="0.05" value="0" aria-label="Video Timeline Scrubber" />
+            <span id="timeDisplay" class="time-label">00:00 / 03:00</span>
+          </div>
 
-    // Auto-scroll state and reference script length (180s = 3:00)
-    const SCRIPT_BASE_DURATION = 180;
-    let autoScrollEnabled = true;
-    let isProgrammaticScroll = false;
-    let scrollRafId = null;
+          <div class="transport-buttons">
+            <div class="transport-left">
+              <button id="playPauseBtn" class="btn-play" type="button">
+                <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span id="playPauseLabel">Play</span>
+              </button>
 
-    if (AUDIO_SRC) {
-      audio.src = AUDIO_SRC;
-      audioStatus.textContent = "Audio source set to: " + AUDIO_SRC;
-    }
+              <button id="back5Btn" type="button" title="Rewind 5 seconds">-5s</button>
+              <button id="fwd5Btn" type="button" title="Forward 5 seconds">+5s</button>
+            </div>
 
-    function formatTime(seconds) {
-      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-      const mins = Math.floor(seconds / 60);
-      const secs = Math.floor(seconds % 60);
-      return mins + ":" + (secs < 10 ? "0" : "") + secs;
-    }
-
-    function updateTimeDisplay() {
-      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : SCRIPT_BASE_DURATION;
-      timeReadout.textContent = formatTime(audio.currentTime) + " / " + formatTime(total);
-    }
-
-    function setAutoScrollState(enabled) {
-      autoScrollEnabled = enabled;
-      autoScrollBtn.textContent = enabled ? "Auto-Scroll: ON" : "Auto-Scroll: OFF";
-    }
-
-    function toggleAutoScroll() {
-      setAutoScrollState(!autoScrollEnabled);
-      if (autoScrollEnabled) {
-        syncScrollToAudio(true);
-      }
-    }
-
-    function toggleAudio() {
-      if (!audio.src) {
-        audioStatus.textContent = "No audio file loaded. Set AUDIO_SRC in the script or choose an audio file.";
-        return;
-      }
-      if (audio.paused) {
-        audio.play().then(() => {
-          playBtn.textContent = "Pause Audio";
-          startScrollLoop();
-        }).catch(() => {
-          audioStatus.textContent = "Unable to play audio. Check the file path or browser audio permissions.";
-        });
-      } else {
-        audio.pause();
-        playBtn.textContent = "Play Audio";
-        stopScrollLoop();
-      }
-    }
-
-    function handleFileChange(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      audio.src = URL.createObjectURL(file);
-      playBtn.textContent = "Play Audio";
-      audioStatus.textContent = "Loaded file: " + file.name;
-    }
-
-    audio.addEventListener("loadedmetadata", updateTimeDisplay);
-    audio.addEventListener("timeupdate", updateTimeDisplay);
-    audio.addEventListener("seeked", () => syncScrollToAudio(true));
-
-    audio.addEventListener("ended", () => {
-      playBtn.textContent = "Play Audio";
-      stopScrollLoop();
-    });
-
-    // Pause auto-scroll automatically if the user manually scrolls via wheel or touch
-    function handleManualScrollInterrupt() {
-      if (autoScrollEnabled && !audio.paused) {
-        setAutoScrollState(false);
-      }
-    }
-
-    window.addEventListener("wheel", handleManualScrollInterrupt, { passive: true });
-    window.addEventListener("touchmove", handleManualScrollInterrupt, { passive: true });
-
-    // Each section includes its script cue time in seconds (0:00, 0:30, 1:00, 1:35, 2:10, 2:45)
-    const SECTIONS = [
-      {
-        startTime: 0,
-        drawing: `
-          <svg viewBox="0 0 260 150" role="img" aria-label="Shiny new hospital next to a broken old one">
-            <!-- Shiny new hospital -->
-            <rect x="15" y="25" width="95" height="95" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
-            <line x1="62" y1="42" x2="62" y2="62" stroke="#e6e6e6" stroke-width="2" />
-            <line x1="52" y1="52" x2="72" y2="52" stroke="#e6e6e6" stroke-width="2" />
-            <rect x="28" y="75" width="16" height="16" fill="none" stroke="#e6e6e6" stroke-width="1.2" />
-            <rect x="54" y="75" width="16" height="16" fill="none" stroke="#e6e6e6" stroke-width="1.2" />
-            <rect x="80" y="75" width="16" height="16" fill="none" stroke="#e6e6e6" stroke-width="1.2" />
-            <text x="62" y="136" text-anchor="middle" font-size="11" fill="#e6e6e6">New Hospital</text>
-
-            <!-- Broken old hospital -->
-            <rect x="145" y="40" width="95" height="80" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" stroke-dasharray="4 2" />
-            <line x1="150" y1="45" x2="172" y2="65" stroke="#e6e6e6" stroke-width="1.5" />
-            <line x1="172" y1="45" x2="150" y2="65" stroke="#e6e6e6" stroke-width="1.5" />
-            <polyline points="192,40 198,65 188,88 196,120" fill="none" stroke="#e6e6e6" stroke-width="1.5" />
-            <line x1="140" y1="120" x2="245" y2="120" stroke="#e6e6e6" stroke-width="1.5" />
-            <text x="192" y="136" text-anchor="middle" font-size="11" fill="#e6e6e6">Broken Old One</text>
-          </svg>
-        `,
-        caption: "A shiny new hospital next to a broken old one",
-        lines: [
-          { pause: '[PAUSE – Title slide: "The Billionaire Dilemma: Is Giving Money Really Good?"]' },
-          { text: "Imagine a billionaire builds a brand-new hospital for kids. Everyone calls her a hero. The news loves her. People say she is so generous." },
-          { text: "But here is the question: Why was there no hospital there before?" },
-          { pause: "[PAUSE – Image: A shiny new hospital next to a broken old one]" },
-          { text: "Think about it. If the hospital was needed so badly, why didn’t the government build it? Where did all the tax money go?" },
-          { text: "This is our dilemma: Is a billionaire’s donation a true act of kindness, or is it just a way to look good while avoiding bigger problems?" }
-        ]
-      },
-      {
-        startTime: 30,
-        drawing: `
-          <svg viewBox="0 0 260 150" role="img" aria-label="Giant piggy bank labeled Billionaire">
-            <!-- Piggy bank outline -->
-            <ellipse cx="125" cy="78" rx="68" ry="42" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.8" />
-            <rect x="188" y="68" width="16" height="20" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
-            <circle cx="195" cy="75" r="1.5" fill="#e6e6e6" />
-            <circle cx="195" cy="82" r="1.5" fill="#e6e6e6" />
-            <polygon points="88,42 102,22 112,40" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
-            <line x1="82" y1="116" x2="82" y2="132" stroke="#e6e6e6" stroke-width="2" />
-            <line x1="162" y1="116" x2="162" y2="132" stroke="#e6e6e6" stroke-width="2" />
-            <line x1="108" y1="38" x2="142" y2="38" stroke="#e6e6e6" stroke-width="2" />
-            <text x="125" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">BILLIONAIRE</text>
-          </svg>
-        `,
-        caption: 'Giant piggy bank labeled "Billionaire"',
-        lines: [
-          { pause: '[PAUSE – Simple image: A giant piggy bank labeled "Billionaire"]' },
-          { text: "Here is how it works. A billionaire makes her money by paying workers low wages, avoiding taxes, and using resources that everyone paid for — like roads, schools, and the internet." },
-          { text: "Then, she gives a tiny part of her money to a cause she likes. She gets to pick: a hospital, a school, a museum with her name on it." },
-          { pause: '[PAUSE – Text: "Is this charity, or is this buying a good reputation?"]' },
-          { text: "The problem is: she gets to decide what matters. Not the community. Not the government. Just her." },
-          { text: "So the dilemma is: Should we praise billionaires for giving crumbs, when they took the whole loaf?" }
-        ]
-      },
-      {
-        startTime: 60,
-        drawing: `
-          <svg viewBox="0 0 260 150" role="img" aria-label="Utilitarianism balance scale">
-            <!-- Stand -->
-            <line x1="130" y1="28" x2="130" y2="128" stroke="#e6e6e6" stroke-width="2" />
-            <line x1="95" y1="128" x2="165" y2="128" stroke="#e6e6e6" stroke-width="2" />
-            <!-- Beam -->
-            <line x1="45" y1="45" x2="215" y2="45" stroke="#e6e6e6" stroke-width="2" />
-            <!-- Left pan -->
-            <line x1="55" y1="45" x2="35" y2="85" stroke="#e6e6e6" stroke-width="1.2" />
-            <line x1="55" y1="45" x2="75" y2="85" stroke="#e6e6e6" stroke-width="1.2" />
-            <line x1="30" y1="85" x2="80" y2="85" stroke="#e6e6e6" stroke-width="2" />
-            <text x="55" y="102" text-anchor="middle" font-size="10" fill="#e6e6e6">Helps Most</text>
-            <!-- Right pan -->
-            <line x1="205" y1="45" x2="185" y2="85" stroke="#e6e6e6" stroke-width="1.2" />
-            <line x1="205" y1="45" x2="225" y2="85" stroke="#e6e6e6" stroke-width="1.2" />
-            <line x1="180" y1="85" x2="230" y2="85" stroke="#e6e6e6" stroke-width="2" />
-            <text x="205" y="102" text-anchor="middle" font-size="10" fill="#e6e6e6">Unfair System</text>
-          </svg>
-        `,
-        caption: "Utilitarianism – The Greatest Good",
-        lines: [
-          { pause: '[PAUSE – Slide: "Utilitarianism – The Greatest Good"]' },
-          { text: "Utilitarianism says: the right choice is the one that helps the most people." },
-          { text: "From this view, the billionaire’s hospital is great. It saves lives. More good than harm. So who cares how she made the money? The result is what matters." },
-          { pause: '[PAUSE – Text: "Does the result make it okay?"]' },
-          { text: "But here is the problem: what if her donation makes people stop asking hard questions? What if we all say, \"She’s so nice,\" and forget that the system is unfair?" },
-          { text: "If we keep praising billionaires, we might never fix the real problem — that some people have way too much while others have nothing." }
-        ]
-      },
-      {
-        startTime: 95,
-        drawing: `
-          <svg viewBox="0 0 260 150" role="img" aria-label="Kant duty: 1 hospital versus 10 hospitals">
-            <!-- Left: 1 hospital -->
-            <rect x="20" y="45" width="60" height="55" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
-            <text x="50" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">1</text>
-            <text x="50" y="116" text-anchor="middle" font-size="10" fill="#e6e6e6">1 Hospital</text>
-
-            <!-- Divider -->
-            <line x1="105" y1="20" x2="105" y2="130" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="3 3" />
-
-            <!-- Right: 10 hospitals grid -->
-            <g fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.2">
-              <rect x="122" y="34" width="20" height="20" />
-              <rect x="148" y="34" width="20" height="20" />
-              <rect x="174" y="34" width="20" height="20" />
-              <rect x="200" y="34" width="20" height="20" />
-              <rect x="226" y="34" width="20" height="20" />
-              <rect x="122" y="62" width="20" height="20" />
-              <rect x="148" y="62" width="20" height="20" />
-              <rect x="174" y="62" width="20" height="20" />
-              <rect x="200" y="62" width="20" height="20" />
-              <rect x="226" y="62" width="20" height="20" />
-            </g>
-            <text x="184" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">10 Hospitals</text>
-            <text x="184" y="116" text-anchor="middle" font-size="10" fill="#e6e6e6">Duty &amp; Fair Taxes</text>
-          </svg>
-        `,
-        caption: "Kant – Duty vs. Praise (1 vs. 10 Hospitals)",
-        lines: [
-          { pause: '[PAUSE – Slide: "Kant – Do the Right Thing Because It’s Right"]' },
-          { text: "Kant believed you should do the right thing because it is your duty — not because you want praise or a good image." },
-          { text: "Kant would say: the billionaire has a duty to pay her workers fairly. She has a duty to pay her taxes. That is the right thing to do." },
-          { pause: '[PAUSE – Text: "Is donating money a duty, or just a way to feel good?"]' },
-          { text: "From Kant’s view, giving money to look generous is not truly moral. It is selfish. True morality means fixing the system — not just donating leftover money while still paying workers too little." },
-          { text: "Kant would say: don’t just give a hospital. Pay your taxes so the government can build ten hospitals." }
-        ]
-      },
-      {
-        startTime: 130,
-        drawing: `
-          <svg viewBox="0 0 260 150" role="img" aria-label="Person reading news looking unsure">
-            <!-- Person outline -->
-            <circle cx="72" cy="48" r="18" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
-            <circle cx="66" cy="45" r="1.5" fill="#e6e6e6" />
-            <circle cx="78" cy="45" r="1.5" fill="#e6e6e6" />
-            <!-- Unsure wavy mouth -->
-            <path d="M 65 56 Q 70 53 74 56 T 80 56" fill="none" stroke="#e6e6e6" stroke-width="1.5" />
-            <path d="M 42 118 C 42 78, 102 78, 102 118 Z" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
-
-            <!-- Newspaper / article -->
-            <rect x="125" y="38" width="110" height="75" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
-            <line x1="135" y1="52" x2="225" y2="52" stroke="#e6e6e6" stroke-width="1.5" />
-            <line x1="135" y1="66" x2="215" y2="66" stroke="#e6e6e6" stroke-width="1" />
-            <line x1="135" y1="78" x2="220" y2="78" stroke="#e6e6e6" stroke-width="1" />
-            <line x1="135" y1="90" x2="195" y2="90" stroke="#e6e6e6" stroke-width="1" />
-            <text x="180" y="128" text-anchor="middle" font-size="10" fill="#e6e6e6">Reading Donation News</text>
-          </svg>
-        `,
-        caption: "Person reading about a billionaire's donation, looking unsure",
-        lines: [
-          { pause: "[PAUSE – Image: A person reading about a billionaire’s donation, looking unsure]" },
-          { text: "Here is what worries me: when billionaires give money, they get to control things. They choose what gets fixed. They get power." },
-          { text: "But in a democracy, shouldn’t everyone get to decide how money is spent? Through taxes and voting?" },
-          { pause: '[PAUSE – Text: "Should one person get to play government?"]' },
-          { text: "If we keep saying billionaires are heroes for donating, we are saying it is okay for a few people to have all the power. We are saying the system is fine — when it is not." }
-        ]
-      },
-      {
-        startTime: 165,
-        drawing: `
-          <svg viewBox="0 0 260 150" role="img" aria-label="TOK questions diagram">
-            <rect x="25" y="18" width="210" height="28" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
-            <text x="130" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Should billionaires exist at all?</text>
-            <line x1="130" y1="46" x2="130" y2="68" stroke="#e6e6e6" stroke-width="1.2" />
-            <line x1="50" y1="68" x2="210" y2="68" stroke="#e6e6e6" stroke-width="1.2" />
-            <text x="50" y="92" text-anchor="middle" font-size="10" fill="#e6e6e6">Who benefits?</text>
-            <text x="130" y="92" text-anchor="middle" font-size="10" fill="#e6e6e6">Who decides?</text>
-            <text x="210" y="92" text-anchor="middle" font-size="10" fill="#e6e6e6">Who is left out?</text>
-          </svg>
-        `,
-        caption: "TOK questions & conclusion",
-        lines: [
-          { pause: '[PAUSE – Final slide: "Should billionaires exist at all?"]' },
-          { text: "In TOK, we learn to ask: who benefits? Who decides? And who gets left out?" },
-          { text: "The real question is not: \"Is this billionaire generous?\"" },
-          { text: "The real question is: \"Why do we need billionaires to fix problems that governments should fix?\"" },
-          { text: "Thank you for watching. Would you take the billionaire’s money, or would you ask for a fairer system?" },
-          { pause: "[PAUSE – End screen: Your name, class, date]" }
-        ]
-      }
-    ];
-
-    function renderScript() {
-      const flow = document.getElementById("script-flow");
-      flow.innerHTML = SECTIONS.map((sec, idx) => {
-        const paragraphs = sec.lines.map((item) => {
-          if (item.pause) {
-            return `<p class="pause-line">${escapeText(item.pause)}</p>`;
-          }
-          return `<p>${escapeText(item.text)}</p>`;
-        }).join("");
-
-        return `
-          <div class="scene-block" data-index="${idx}" data-start="${sec.startTime}">
-            <div class="scene-row">
-              <div class="drawing-box">
-                ${sec.drawing}
-                <div class="drawing-caption">${escapeText(sec.caption)}</div>
-              </div>
-              <div class="script-text">
-                ${paragraphs}
-              </div>
+            <div class="transport-right">
+              <button id="ccToggleBtn" class="btn-toggle-on" type="button">CC: ON</button>
+              <button id="restartBtn" type="button" title="Restart from 0:00">Reset</button>
             </div>
           </div>
-        `;
-      }).join("");
-    }
+        </div>
+      </div>
 
-    // Smoothly interpolate page scroll position between script cue anchors
-    function syncScrollToAudio(immediate = false) {
-      const blocks = Array.from(document.querySelectorAll(".scene-block"));
-      if (!blocks.length) return;
+      <!-- 6-Chapter Quick Jump Grid -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <span class="panel-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Presentation Chapters (3:00)
+          </span>
+          <span id="activeChapterIndicator" style="font-size:12px;color:var(--text-muted);font-weight:600;">Part 1 of 6</span>
+        </div>
+        <div id="chapterGrid" class="chapter-grid"></div>
+      </div>
+    </section>
 
-      const totalDuration = Number.isFinite(audio.duration) && audio.duration > 0
-        ? audio.duration
-        : SCRIPT_BASE_DURATION;
-      const scale = totalDuration / SCRIPT_BASE_DURATION;
-      const currentTime = audio.currentTime || 0;
+    <!-- RIGHT / BOTTOM COLUMN: CUSTOM VOICEOVER STUDIO & TELEPROMPTER -->
+    <aside class="studio-column">
+      <!-- Custom Voiceover Studio -->
+      <div id="voiceStudioCard" class="panel-card voice-studio-card">
+        <div class="panel-header">
+          <span class="panel-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+            Your Voiceover Studio
+          </span>
+          <span id="micTimerBadge" style="display:none;font-family:var(--font-mono);font-size:12px;color:#fda4af;font-weight:700;">REC 00:00</span>
+        </div>
 
-      // Scale cue timestamps proportionally to the loaded audio's actual duration
-      const cueTimes = SECTIONS.map((s) => s.startTime * scale);
+        <p class="studio-desc">
+          Add your own narration: upload an audio file (<strong>.mp3, .wav, .m4a</strong>) or record your microphone live while reading the script below.
+        </p>
 
-      let activeIdx = 0;
-      for (let i = 0; i < cueTimes.length; i++) {
-        if (currentTime >= cueTimes[i]) {
-          activeIdx = i;
+        <!-- Hidden file input triggered cleanly by styled button -->
+        <input id="audioFileInput" type="file" accept="audio/*" hidden />
+
+        <div class="voice-actions-row">
+          <button id="uploadAudioBtn" class="btn-upload" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Upload Audio</span>
+          </button>
+
+          <button id="recordMicBtn" class="btn-mic" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="6"/>
+            </svg>
+            <span id="recordMicLabel">Record Mic</span>
+          </button>
+        </div>
+
+        <!-- Loaded Voiceover Track Controls -->
+        <div id="trackBox" class="track-box">
+          <div class="track-top">
+            <div class="track-info">
+              <span class="track-dot"></span>
+              <span id="trackName" class="track-name">voiceover.mp3</span>
+            </div>
+            <span id="trackDuration" class="track-dur">00:00</span>
+          </div>
+
+          <div class="track-controls">
+            <div class="vol-group">
+              <span>Vol</span>
+              <input id="volumeSlider" type="range" min="0" max="1.5" step="0.05" value="1" aria-label="Voiceover Volume" />
+              <span id="volumeValue" class="vol-val">100%</span>
+            </div>
+
+            <div class="track-mini-btns">
+              <button id="downloadAudioBtn" class="btn-mini" type="button" style="display:none;">Download Audio</button>
+              <button id="removeAudioBtn" class="btn-mini btn-danger" type="button">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Script Teleprompter -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <span class="panel-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Script Teleprompter
+          </span>
+          <div class="teleprompter-tabs">
+            <button id="tabCurrentBtn" class="tab-btn active" type="button">Current</button>
+            <button id="tabAllBtn" class="tab-btn" type="button">All 6 Parts</button>
+          </div>
+        </div>
+
+        <div id="scriptScrollArea" class="script-scroll-area"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Hidden HTML5 Audio Player for Voiceover Sync -->
+  <audio id="voiceAudioEl" preload="auto"></audio>
+
+  <!-- Floating Toast Banner -->
+  <div id="toastBanner" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. COMPLETE 6-PART TOK PRESENTATION DATA (180 SECONDS TOTAL)
+         ======================================================================== */
+      const TOTAL_DURATION = 180; // 3 minutes (30s per part)
+
+      const CHAPTERS = [
+        {
+          id: 1,
+          start: 0,
+          end: 30,
+          shortTitle: "Introduction",
+          slideTitle: "The Billionaire Dilemma: Philanthropy or PR?",
+          accent: "#38bdf8",
+          bgTop: "#091326",
+          bgBottom: "#0f1e3a",
+          script:
+            "Imagine a billionaire builds a state-of-the-art children's hospital. The headlines praise her generosity, and she is hailed as a hero. But this raises a critical question: Why was there no hospital there in the first place? If the community needed it so badly, why did the government fail to provide it? This is our dilemma: Is this donation a true act of kindness, or is it a way to look good while ignoring the systemic failures that created the need?",
+          captions: [
+            { t0: 0.0, t1: 4.5, text: "Imagine a billionaire builds a state-of-the-art children's hospital." },
+            { t0: 4.5, t1: 8.8, text: "The headlines praise her generosity, and she is hailed as a hero." },
+            { t0: 8.8, t1: 13.5, text: "But this raises a critical question: Why was there no hospital there in the first place?" },
+            { t0: 13.5, t1: 18.8, text: "If the community needed it so badly, why did the government fail to provide it?" },
+            { t0: 18.8, t1: 24.2, text: "This is our dilemma: Is this donation a true act of kindness," },
+            { t0: 24.2, t1: 30.0, text: "or a way to look good while ignoring the systemic failures that created the need?" }
+          ]
+        },
+        {
+          id: 2,
+          start: 30,
+          end: 60,
+          shortTitle: "The Dilemma Explained",
+          slideTitle: "The Mechanism: Whole Loaf vs. Crumbs",
+          accent: "#fbbf24",
+          bgTop: "#17121e",
+          bgBottom: "#251a2e",
+          script:
+            "Here is the mechanism at play. Often, vast wealth is accumulated by minimizing costs—paying low wages and avoiding taxes—while utilizing public infrastructure like roads and the internet. Then, a fraction of that wealth is donated back to a cause the billionaire chooses. They decide what matters, not the community. The dilemma is stark: Should we praise someone for giving back crumbs, when they effectively took the whole loaf?",
+          captions: [
+            { t0: 30.0, t1: 33.2, text: "Here is the mechanism at play." },
+            { t0: 33.2, t1: 39.5, text: "Often, vast wealth is accumulated by minimizing costs—paying low wages and avoiding taxes—" },
+            { t0: 39.5, t1: 44.5, text: "while utilizing public infrastructure like roads and the internet." },
+            { t0: 44.5, t1: 50.0, text: "Then, a fraction of that wealth is donated back to a cause the billionaire chooses." },
+            { t0: 50.0, t1: 53.5, text: "They decide what matters, not the community." },
+            { t0: 53.5, t1: 60.0, text: "Should we praise someone for giving back crumbs, when they effectively took the whole loaf?" }
+          ]
+        },
+        {
+          id: 3,
+          start: 60,
+          end: 90,
+          shortTitle: "Utilitarianism",
+          slideTitle: "Utilitarianism: The Greatest Good",
+          accent: "#34d399",
+          bgTop: "#081c18",
+          bgBottom: "#102d27",
+          script:
+            "Let's look at this through Utilitarianism. This theory argues that the moral choice is simply the one that produces the greatest good for the greatest number. From this perspective, the billionaire’s hospital is undeniably good because it saves lives. The result justifies the method. However, the danger lies in the side effect: if we focus only on the immediate 'good' of the hospital, we might stop asking hard questions about the unfair system that allowed such extreme wealth inequality to exist in the first place.",
+          captions: [
+            { t0: 60.0, t1: 63.5, text: "Let's look at this through Utilitarianism." },
+            { t0: 63.5, t1: 69.2, text: "This theory argues the moral choice produces the greatest good for the greatest number." },
+            { t0: 69.2, t1: 74.8, text: "From this perspective, the billionaire's hospital is undeniably good because it saves lives." },
+            { t0: 74.8, t1: 78.2, text: "The result justifies the method." },
+            { t0: 78.2, t1: 84.0, text: "However, if we focus only on the immediate 'good' of the hospital," },
+            { t0: 84.0, t1: 90.0, text: "we stop questioning the unfair system that allowed extreme wealth inequality to exist." }
+          ]
+        },
+        {
+          id: 4,
+          start: 90,
+          end: 120,
+          shortTitle: "Kantian Ethics",
+          slideTitle: "Immanuel Kant: Duty Over Consequence",
+          accent: "#a78bfa",
+          bgTop: "#131026",
+          bgBottom: "#201b3d",
+          script:
+            "Immanuel Kant would disagree. He believed in 'Deontology'—doing the right thing because it is your duty, regardless of the outcome. Kant would argue that the billionaire has a moral duty to pay fair wages and taxes before donating. Giving money to look generous is not truly moral if it stems from selfishness. True morality isn't about donating leftover cash; it is about paying your fair share so the government can build ten hospitals instead of just one.",
+          captions: [
+            { t0: 90.0, t1: 93.2, text: "Immanuel Kant would disagree." },
+            { t0: 93.2, t1: 98.8, text: "He believed in 'Deontology'—doing the right thing because it is your duty, regardless of outcome." },
+            { t0: 98.8, t1: 104.2, text: "Kant would argue the billionaire has a moral duty to pay fair wages and taxes before donating." },
+            { t0: 104.2, t1: 109.5, text: "Giving money to look generous is not truly moral if it stems from selfishness." },
+            { t0: 109.5, t1: 114.5, text: "True morality isn't about donating leftover cash;" },
+            { t0: 114.5, t1: 120.0, text: "it is paying your fair share so the government can build ten hospitals instead of just one." }
+          ]
+        },
+        {
+          id: 5,
+          start: 120,
+          end: 150,
+          shortTitle: "Analysis & Reflection",
+          slideTitle: "Power, Governance & Democracy",
+          accent: "#fb7185",
+          bgTop: "#1e1018",
+          bgBottom: "#301725",
+          script:
+            "This brings me to my personal reflection. What worries me is the transfer of power. When billionaires fund public necessities, they effectively get to play government. They decide which problems are 'worthy' of solving. But in a democracy, shouldn't the community decide how resources are allocated through voting and taxation? If we accept billionaire philanthropy as the solution, we are accepting a system where a select few hold disproportionate power over the public good.",
+          captions: [
+            { t0: 120.0, t1: 124.5, text: "This brings me to my personal reflection. What worries me is the transfer of power." },
+            { t0: 124.5, t1: 129.8, text: "When billionaires fund public necessities, they effectively get to play government." },
+            { t0: 129.8, t1: 134.0, text: "They decide which problems are 'worthy' of solving." },
+            { t0: 134.0, t1: 140.2, text: "In a democracy, shouldn't the community decide how resources are allocated via voting and taxes?" },
+            { t0: 140.2, t1: 145.0, text: "If we accept billionaire philanthropy as the solution," },
+            { t0: 145.0, t1: 150.0, text: "we accept a system where a select few hold disproportionate power over the public good." }
+          ]
+        },
+        {
+          id: 6,
+          start: 150,
+          end: 180,
+          shortTitle: "Conclusion",
+          slideTitle: "The Real Question",
+          accent: "#38bdf8",
+          bgTop: "#091426",
+          bgBottom: "#112442",
+          script:
+            "In TOK, we must ask: Who benefits, and who decides? The real question isn't whether this specific billionaire is generous. The real question is: Why do we rely on billionaires to fix problems that governments should be solving? We need to stop asking if the donation is good, and start asking why the system requires it at all. Thank you.",
+          captions: [
+            { t0: 150.0, t1: 154.8, text: "In TOK, we must ask: Who benefits, and who decides?" },
+            { t0: 154.8, t1: 159.5, text: "The real question isn't whether this specific billionaire is generous." },
+            { t0: 159.5, t1: 165.5, text: "The real question is: Why do we rely on billionaires to fix problems governments should solve?" },
+            { t0: 165.5, t1: 173.5, text: "We need to stop asking if the donation is good, and start asking why the system requires it at all." },
+            { t0: 173.5, t1: 180.0, text: "Thank you." }
+          ]
+        }
+      ];
+
+      /* ========================================================================
+         2. DOM ELEMENT REFERENCES & STATE
+         ======================================================================== */
+      const canvas = document.getElementById("videoCanvas");
+      const ctx = canvas.getContext("2d");
+      const canvasWrapper = document.getElementById("canvasWrapper");
+      const stageHint = document.getElementById("stageHint");
+
+      const timelineSlider = document.getElementById("timelineSlider");
+      const timeDisplay = document.getElementById("timeDisplay");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const playPauseLabel = document.getElementById("playPauseLabel");
+      const playIcon = document.getElementById("playIcon");
+      const back5Btn = document.getElementById("back5Btn");
+      const fwd5Btn = document.getElementById("fwd5Btn");
+      const ccToggleBtn = document.getElementById("ccToggleBtn");
+      const restartBtn = document.getElementById("restartBtn");
+
+      const chapterGrid = document.getElementById("chapterGrid");
+      const activeChapterIndicator = document.getElementById("activeChapterIndicator");
+
+      // Voiceover Studio Elements
+      const voiceStudioCard = document.getElementById("voiceStudioCard");
+      const audioFileInput = document.getElementById("audioFileInput");
+      const uploadAudioBtn = document.getElementById("uploadAudioBtn");
+      const recordMicBtn = document.getElementById("recordMicBtn");
+      const recordMicLabel = document.getElementById("recordMicLabel");
+      const micTimerBadge = document.getElementById("micTimerBadge");
+      const trackBox = document.getElementById("trackBox");
+      const trackName = document.getElementById("trackName");
+      const trackDuration = document.getElementById("trackDuration");
+      const volumeSlider = document.getElementById("volumeSlider");
+      const volumeValue = document.getElementById("volumeValue");
+      const downloadAudioBtn = document.getElementById("downloadAudioBtn");
+      const removeAudioBtn = document.getElementById("removeAudioBtn");
+      const voiceAudioEl = document.getElementById("voiceAudioEl");
+
+      // Teleprompter Elements
+      const tabCurrentBtn = document.getElementById("tabCurrentBtn");
+      const tabAllBtn = document.getElementById("tabAllBtn");
+      const scriptScrollArea = document.getElementById("scriptScrollArea");
+
+      // Export Elements
+      const exportBtn = document.getElementById("exportBtn");
+      const exportBtnLabel = document.getElementById("exportBtnLabel");
+      const exportBanner = document.getElementById("exportBanner");
+      const exportStatusText = document.getElementById("exportStatusText");
+      const stopExportNowBtn = document.getElementById("stopExportNowBtn");
+      const toastBanner = document.getElementById("toastBanner");
+
+      // Playback State
+      let currentTime = 0;
+      let isPlaying = false;
+      let lastTickTime = null;
+      let showCaptions = true;
+      let teleprompterMode = "current"; // "current" | "all"
+      let lastRenderedChapterId = -1;
+
+      // Custom Voiceover State
+      let hasVoiceTrack = false;
+      let voiceBlobUrl = null;
+      let audioCtx = null;
+      let mediaElementSrc = null;
+      let gainNode = null;
+      let audioDestNode = null;
+
+      // Mic Recording State
+      let isMicRecording = false;
+      let micRecorder = null;
+      let micStream = null;
+      let micChunks = [];
+      let micStartTime = 0;
+      let micTimerInterval = null;
+
+      // Video Export State
+      let isExporting = false;
+      let videoRecorder = null;
+      let videoChunks = [];
+
+      // Ambient Particles
+      const particles = Array.from({ length: 34 }, (_, i) => ({
+        x: (i * 197) % 1280,
+        y: (i * 113) % 720,
+        r: 1.5 + (i % 3),
+        speedX: ((i % 5) - 2) * 0.14,
+        speedY: -0.15 - (i % 4) * 0.08,
+        alpha: 0.12 + (i % 5) * 0.05
+      }));
+
+      /* ========================================================================
+         3. UTILITY HELPERS
+         ======================================================================== */
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mins = Math.floor(s / 60);
+        const rem = s % 60;
+        return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastBanner.textContent = msg;
+        toastBanner.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove("show");
+        }, 4200);
+      }
+
+      function getCurrentChapter(t) {
+        const idx = Math.min(CHAPTERS.length - 1, Math.max(0, Math.floor(t / 30)));
+        return CHAPTERS[idx];
+      }
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+      }
+
+      /* ========================================================================
+         4. BUILD CHAPTER BUTTONS & TELEPROMPTER UI
+         ======================================================================== */
+      function buildChapterGrid() {
+        chapterGrid.innerHTML = "";
+        CHAPTERS.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chapter-btn";
+          btn.dataset.id = String(ch.id);
+          btn.innerHTML = `
+            <div class="chapter-meta">
+              <span>PART ${ch.id}</span>
+              <span>${formatTime(ch.start)}–${formatTime(ch.end)}</span>
+            </div>
+            <div class="chapter-name">${ch.shortTitle}</div>
+          `;
+          btn.addEventListener("click", () => {
+            seekTo(ch.start);
+            if (!isPlaying) startPlay();
+          });
+          chapterGrid.appendChild(btn);
+        });
+      }
+
+      function renderTeleprompter(activeChapter) {
+        const list = teleprompterMode === "current" ? [activeChapter] : CHAPTERS;
+        scriptScrollArea.innerHTML = list
+          .map((ch) => {
+            const isActive = ch.id === activeChapter.id;
+            return `
+              <div class="script-block ${isActive ? "active" : ""}" data-script-id="${ch.id}">
+                <div class="script-block-head">
+                  <span>Part ${ch.id}: ${ch.shortTitle}</span>
+                  <span>${formatTime(ch.start)} – ${formatTime(ch.end)}</span>
+                </div>
+                <p class="script-block-body">"${ch.script}"</p>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      /* ========================================================================
+         5. WEB AUDIO ROUTING & CUSTOM VOICEOVER STUDIO
+         ======================================================================== */
+      function initAudioRouting() {
+        try {
+          if (!audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              audioCtx = new AudioCtx();
+              audioDestNode = audioCtx.createMediaStreamDestination();
+            }
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          if (audioCtx && !mediaElementSrc) {
+            mediaElementSrc = audioCtx.createMediaElementSource(voiceAudioEl);
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = parseFloat(volumeSlider.value) || 1;
+            mediaElementSrc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            if (audioDestNode) {
+              gainNode.connect(audioDestNode);
+            }
+          }
+        } catch (err) {
+          // Fallback to native HTMLAudioElement volume if WebAudio is restricted
         }
       }
 
-      // Highlight the currently active section with a subtle left border
-      blocks.forEach((block, idx) => {
-        block.classList.toggle("active-cue", idx === activeIdx);
-      });
+      function loadVoiceFile(blobOrFile, labelName, isRecordedFromMic) {
+        if (!blobOrFile) return;
+        if (voiceBlobUrl) {
+          URL.revokeObjectURL(voiceBlobUrl);
+        }
+        voiceBlobUrl = URL.createObjectURL(blobOrFile);
+        voiceAudioEl.src = voiceBlobUrl;
+        hasVoiceTrack = true;
 
-      if (!autoScrollEnabled) return;
+        trackName.textContent = labelName;
+        trackBox.classList.add("visible");
 
-      const segmentStart = cueTimes[activeIdx];
-      const segmentEnd = activeIdx < cueTimes.length - 1 ? cueTimes[activeIdx + 1] : totalDuration;
-      const segmentSpan = Math.max(0.1, segmentEnd - segmentStart);
-      const progress = Math.min(1, Math.max(0, (currentTime - segmentStart) / segmentSpan));
+        if (isRecordedFromMic) {
+          downloadAudioBtn.style.display = "inline-flex";
+          downloadAudioBtn.onclick = () => {
+            const a = document.createElement("a");
+            a.href = voiceBlobUrl;
+            a.download = labelName;
+            a.click();
+          };
+        } else {
+          downloadAudioBtn.style.display = "none";
+        }
 
-      // Anchor target near upper-third of the viewport so upcoming lines stay visible
-      const viewportOffset = window.innerHeight * 0.22;
-      const currentBlockTop = blocks[activeIdx].getBoundingClientRect().top + window.scrollY - viewportOffset;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        voiceAudioEl.onloadedmetadata = () => {
+          const d = isFinite(voiceAudioEl.duration) ? voiceAudioEl.duration : 0;
+          trackDuration.textContent = formatTime(d);
+          syncVoiceToTimeline(true);
+        };
 
-      let nextBlockTop;
-      if (activeIdx < blocks.length - 1) {
-        nextBlockTop = blocks[activeIdx + 1].getBoundingClientRect().top + window.scrollY - viewportOffset;
-      } else {
-        nextBlockTop = Math.max(currentBlockTop, maxScroll);
+        showToast("Voiceover loaded: " + labelName);
       }
 
-      const targetY = Math.min(maxScroll, Math.max(0, currentBlockTop + (nextBlockTop - currentBlockTop) * progress));
+      function removeVoiceTrack() {
+        hasVoiceTrack = false;
+        voiceAudioEl.pause();
+        voiceAudioEl.removeAttribute("src");
+        voiceAudioEl.load();
+        if (voiceBlobUrl) {
+          URL.revokeObjectURL(voiceBlobUrl);
+          voiceBlobUrl = null;
+        }
+        trackBox.classList.remove("visible");
+        downloadAudioBtn.style.display = "none";
+        audioFileInput.value = "";
+        showToast("Voiceover removed.");
+      }
 
-      isProgrammaticScroll = true;
-      window.scrollTo({
-        top: targetY,
-        behavior: immediate ? "smooth" : "auto"
-      });
-      isProgrammaticScroll = false;
-    }
+      function syncVoiceToTimeline(forceSeek) {
+        if (!hasVoiceTrack) return;
+        const dur = voiceAudioEl.duration;
+        if (!isFinite(dur) || dur <= 0) return;
 
-    function startScrollLoop() {
-      stopScrollLoop();
-      function step() {
-        updateTimeDisplay();
-        syncScrollToAudio(false);
-        if (!audio.paused && !audio.ended) {
-          scrollRafId = requestAnimationFrame(step);
+        if (currentTime >= dur) {
+          if (!voiceAudioEl.paused) voiceAudioEl.pause();
+          return;
+        }
+
+        if (forceSeek || Math.abs(voiceAudioEl.currentTime - currentTime) > 0.3) {
+          voiceAudioEl.currentTime = currentTime;
+        }
+
+        if (isPlaying && voiceAudioEl.paused) {
+          initAudioRouting();
+          voiceAudioEl.play().catch(() => {});
+        } else if (!isPlaying && !voiceAudioEl.paused) {
+          voiceAudioEl.pause();
         }
       }
-      scrollRafId = requestAnimationFrame(step);
-    }
 
-    function stopScrollLoop() {
-      if (scrollRafId !== null) {
-        cancelAnimationFrame(scrollRafId);
-        scrollRafId = null;
+      async function toggleMicRecording() {
+        if (isMicRecording) {
+          // Stop recording
+          isMicRecording = false;
+          clearInterval(micTimerInterval);
+          micTimerBadge.style.display = "none";
+          recordMicBtn.classList.remove("recording");
+          recordMicLabel.textContent = "Record Mic";
+          if (micRecorder && micRecorder.state !== "inactive") {
+            micRecorder.stop();
+          }
+          pausePlay();
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("Microphone recording is not supported in this browser.");
+          return;
+        }
+
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (err) {
+          showToast("Microphone permission denied or unavailable.");
+          return;
+        }
+
+        micChunks = [];
+        const mimeOptions = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+        const chosenMime =
+          window.MediaRecorder ? mimeOptions.find((m) => MediaRecorder.isTypeSupported(m)) || "" : "";
+
+        try {
+          micRecorder = chosenMime
+            ? new MediaRecorder(micStream, { mimeType: chosenMime })
+            : new MediaRecorder(micStream);
+        } catch (e) {
+          showToast("Could not start microphone recorder on this device.");
+          return;
+        }
+
+        micRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) micChunks.push(e.data);
+        };
+
+        micRecorder.onstop = () => {
+          if (micStream) {
+            micStream.getTracks().forEach((t) => t.stop());
+            micStream = null;
+          }
+          const ext = (micRecorder.mimeType || "").includes("mp4") ? "m4a" : "webm";
+          const blob = new Blob(micChunks, { type: micRecorder.mimeType || "audio/webm" });
+          loadVoiceFile(blob, "TOK_Voiceover_Recording." + ext, true);
+        };
+
+        if (hasVoiceTrack) removeVoiceTrack();
+        if (currentTime >= TOTAL_DURATION) currentTime = 0;
+
+        isMicRecording = true;
+        micStartTime = Date.now();
+        recordMicBtn.classList.add("recording");
+        recordMicLabel.textContent = "Stop Recording";
+        micTimerBadge.style.display = "inline-block";
+        micTimerBadge.textContent = "REC 00:00";
+
+        micTimerInterval = setInterval(() => {
+          const elapsed = (Date.now() - micStartTime) / 1000;
+          micTimerBadge.textContent = "REC " + formatTime(elapsed);
+        }, 250);
+
+        micRecorder.start(250);
+        startPlay();
+        showToast("Recording mic live — read the Script Teleprompter below!");
       }
-    }
 
-    function escapeText(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      /* ========================================================================
+         6. CUSTOM 1280x720 HD VECTOR CANVAS RENDERER (ALL 6 CHAPTERS)
+         ======================================================================== */
+      function drawRoundedRect(x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
 
-    renderScript();
-    updateTimeDisplay();
+      function wrapCanvasText(text, maxWidth, font) {
+        ctx.font = font;
+        const words = text.split(" ");
+        const lines = [];
+        let line = "";
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      // PART 1 VISUAL: Modern Children's Hospital Blueprint vs. Systemic Question Marks
+      function drawScene1(localT, tGlobal) {
+        const intro = easeOutCubic(localT / 1.4);
+
+        // Spotlight beams
+        ctx.save();
+        const beamAngle = Math.sin(tGlobal * 0.9) * 0.08;
+        ctx.translate(640, 680);
+        ctx.rotate(beamAngle);
+        const beamGrad = ctx.createLinearGradient(0, 0, 0, -560);
+        beamGrad.addColorStop(0, "rgba(56, 189, 248, 0.22)");
+        beamGrad.addColorStop(1, "rgba(56, 189, 248, 0.0)");
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(-90, 0);
+        ctx.lineTo(-320, -560);
+        ctx.lineTo(320, -560);
+        ctx.lineTo(90, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Title Block (Top Center)
+        ctx.save();
+        ctx.globalAlpha = intro;
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("THEORY OF KNOWLEDGE • ETHICS & POWER", 640, 118);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 44px sans-serif";
+        ctx.fillText("The Billionaire Dilemma:", 640, 172);
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "800 44px sans-serif";
+        ctx.fillText("Philanthropy or PR?", 640, 224);
+        ctx.restore();
+
+        // Centerpiece: Rising Modern Children's Hospital Graphic
+        const rise = easeOutCubic((localT - 0.3) / 1.8);
+        const baseY = 535;
+        const bldgH = 220 * rise;
+
+        ctx.save();
+        // Ground platform
+        ctx.fillStyle = "#1e293b";
+        drawRoundedRect(380, baseY, 520, 14, 7);
+        ctx.fill();
+
+        if (rise > 0.02) {
+          // Left & Right Wings
+          ctx.fillStyle = "#0f294a";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2.5;
+          drawRoundedRect(410, baseY - bldgH * 0.72, 130, bldgH * 0.72, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          drawRoundedRect(740, baseY - bldgH * 0.72, 130, bldgH * 0.72, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          // Center Main Tower
+          ctx.fillStyle = "#153863";
+          drawRoundedRect(530, baseY - bldgH, 220, bldgH, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          // Glowing Medical Cross Badge
+          if (rise > 0.65) {
+            const crossAlpha = clamp((rise - 0.65) / 0.35, 0, 1);
+            ctx.globalAlpha = crossAlpha;
+            ctx.fillStyle = "#f43f5e";
+            ctx.beginPath();
+            ctx.arc(640, baseY - bldgH + 54, 28, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(634, baseY - bldgH + 38, 12, 32);
+            ctx.fillRect(624, baseY - bldgH + 48, 32, 12);
+
+            // Hospital Windows
+            ctx.fillStyle = "rgba(186, 230, 253, 0.75)";
+            for (let row = 0; row < 3; row++) {
+              for (let col = 0; col < 3; col++) {
+                ctx.fillRect(560 + col * 62, baseY - bldgH + 102 + row * 34, 36, 18);
+              }
+            }
+          }
+        }
+        ctx.restore();
+
+        // Floating Question Marks & Headlines Contrast
+        const floatY = Math.sin(tGlobal * 2.2) * 8;
+        ctx.save();
+        ctx.textAlign = "center";
+
+        // Left Pill: Media Praise
+        ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 2;
+        drawRoundedRect(130, 310 + floatY, 220, 86, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#6ee7b7";
+        ctx.font = "700 15px sans-serif";
+        ctx.fillText("HEADLINES PRAISE", 240, 344 + floatY);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 20px sans-serif";
+        ctx.fillText('"Hailed as a Hero"', 240, 374 + floatY);
+
+        // Right Pill: Critical TOK Question
+        ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
+        ctx.strokeStyle = "#f59e0b";
+        drawRoundedRect(930, 310 - floatY, 220, 86, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fcd34d";
+        ctx.font = "700 15px sans-serif";
+        ctx.fillText("CRITICAL QUESTION", 1040, 344 - floatY);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 20px sans-serif";
+        ctx.fillText("Why the State Gap?", 1040, 374 - floatY);
+        ctx.restore();
+      }
+
+      // PART 2 VISUAL: Giant Golden Piggy Bank ("BILLIONAIRE") vs. Crumbling Public School
+      function drawScene2(localT, tGlobal) {
+        // Header
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "800 36px sans-serif";
+        ctx.fillText("The Mechanism: Whole Loaf vs. Crumbs", 640, 112);
+        ctx.restore();
+
+        // Left: Giant Golden Piggy Bank ("BILLIONAIRE")
+        const pulse = 1 + Math.sin(tGlobal * 2.4) * 0.015;
+        ctx.save();
+        ctx.translate(360, 370);
+        ctx.scale(pulse, pulse);
+
+        // Piggy Legs
+        ctx.fillStyle = "#d97706";
+        drawRoundedRect(-110, 95, 36, 48, 8);
+        ctx.fill();
+        drawRoundedRect(55, 95, 36, 48, 8);
+        ctx.fill();
+
+        // Piggy Body
+        const pigGrad = ctx.createRadialGradient(-30, -30, 20, 0, 0, 175);
+        pigGrad.addColorStop(0, "#fde68a");
+        pigGrad.addColorStop(0.55, "#f59e0b");
+        pigGrad.addColorStop(1, "#b45309");
+        ctx.fillStyle = pigGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 165, 125, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#fef3c7";
+        ctx.stroke();
+
+        // Snout
+        ctx.fillStyle = "#fbbf24";
+        drawRoundedRect(142, -26, 36, 56, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        // Ear & Eye
+        ctx.beginPath();
+        ctx.moveTo(65, -95);
+        ctx.lineTo(105, -142);
+        ctx.lineTo(122, -82);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.arc(98, -32, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Coin Slot on Top
+        ctx.fillStyle = "#451a03";
+        drawRoundedRect(-44, -124, 88, 12, 6);
+        ctx.fill();
+
+        // Label on Piggy Bank
+        ctx.fillStyle = "#451a03";
+        ctx.font = "900 28px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("BILLIONAIRE", 0, 10);
+        ctx.font = "700 15px sans-serif";
+        ctx.fillText("Low Wages • Tax Avoidance", 0, 36);
+        ctx.restore();
+
+        // Falling gold coins INTO piggy bank
+        for (let i = 0; i < 3; i++) {
+          const drop = ((tGlobal * 1.4 + i * 0.33) % 1);
+          const cy = 145 + drop * 95;
+          ctx.save();
+          ctx.globalAlpha = 1 - drop * 0.6;
+          ctx.fillStyle = "#fde047";
+          ctx.strokeStyle = "#b45309";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(360 + (i - 1) * 26, cy, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#78350f";
+          ctx.font = "800 14px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("$", 360 + (i - 1) * 26, cy + 5);
+          ctx.restore();
+        }
+
+        // Right: Crumbling Public Schoolhouse
+        ctx.save();
+        ctx.translate(935, 395);
+
+        // Tilted weathered roof
+        ctx.fillStyle = "#475569";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-135, -35);
+        ctx.lineTo(0, -112);
+        ctx.lineTo(135, -24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // School Building Body
+        ctx.fillStyle = "#334155";
+        drawRoundedRect(-115, -35, 230, 145, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cracks in wall
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-65, -35);
+        ctx.lineTo(-48, 8);
+        ctx.lineTo(-70, 42);
+        ctx.lineTo(-52, 85);
+        ctx.moveTo(60, 110);
+        ctx.lineTo(44, 65);
+        ctx.lineTo(68, 30);
+        ctx.stroke();
+
+        // Boarded Windows
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(-85, -5, 48, 42);
+        ctx.fillRect(37, -5, 48, 42);
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-90, -2);
+        ctx.lineTo(-32, 32);
+        ctx.moveTo(32, 32);
+        ctx.lineTo(90, -2);
+        ctx.stroke();
+
+        // Label
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "800 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("PUBLIC SCHOOL", 0, 74);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 14px sans-serif";
+        ctx.fillText("Underfunded Infrastructure", 0, 96);
+        ctx.restore();
+
+        // Tiny "Crumbs" Coin Arc from Piggy Bank to Public Sector
+        const arcProg = (tGlobal * 0.65) % 1;
+        const crumbX = 535 + arcProg * 270;
+        const crumbY = 340 - Math.sin(arcProg * Math.PI) * 95;
+        ctx.save();
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.35)";
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(535, 340);
+        ctx.quadraticCurveTo(670, 220, 805, 340);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(crumbX, crumbY, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fcd34d";
+        ctx.font = "700 15px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText('Tiny Donation ("Crumbs")', 670, 232);
+        ctx.restore();
+      }
+
+      // PART 3 VISUAL: Utilitarianism — The Greatest Good vs. Systemic Inequality
+      function drawScene3(localT, tGlobal) {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#34d399";
+        ctx.font = "800 38px sans-serif";
+        ctx.fillText("Utilitarianism: The Greatest Good", 640, 115);
+        ctx.fillStyle = "#a7f3d0";
+        ctx.font = "600 18px sans-serif";
+        ctx.fillText("Consequentialism: Does the outcome justify the means?", 640, 148);
+        ctx.restore();
+
+        // Left: Animated Balance Scale
+        const tilt = Math.sin(tGlobal * 1.6) * 0.14 - 0.08;
+        ctx.save();
+        ctx.translate(380, 390);
+
+        // Stand
+        ctx.fillStyle = "#334155";
+        drawRoundedRect(-85, 115, 170, 18, 8);
+        ctx.fill();
+        ctx.fillRect(-8, -110, 16, 225);
+
+        // Beam
+        ctx.save();
+        ctx.translate(0, -100);
+        ctx.rotate(tilt);
+        ctx.fillStyle = "#34d399";
+        drawRoundedRect(-165, -7, 330, 14, 7);
+        ctx.fill();
+
+        // Left Pan: Lives Saved (Hospital Heart)
+        ctx.save();
+        ctx.translate(-145, 7);
+        ctx.rotate(-tilt);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-35, 65);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(35, 65);
+        ctx.stroke();
+
+        ctx.fillStyle = "#10b981";
+        drawRoundedRect(-55, 65, 110, 44, 10);
+        ctx.fill();
+        ctx.fillStyle = "#022c22";
+        ctx.font = "800 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("LIVES SAVED", 0, 92);
+        ctx.restore();
+
+        // Right Pan: Tax Cuts / Inequality
+        ctx.save();
+        ctx.translate(145, 7);
+        ctx.rotate(-tilt);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-35, 65);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(35, 65);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f43f5e";
+        drawRoundedRect(-55, 65, 110, 44, 10);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("INEQUALITY", 0, 92);
+        ctx.restore();
+
+        ctx.restore(); // end beam
+        ctx.restore();
+
+        // Right Card: Side Effect Warning Graph
+        ctx.save();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 2;
+        drawRoundedRect(650, 215, 490, 305, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 22px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("The Utilitarian Blind Spot", 682, 260);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "500 16px sans-serif";
+        ctx.fillText("• Immediate utility: Sick children receive care.", 682, 296);
+        ctx.fillText("• Hidden side effect: Normalizes extreme wealth gaps.", 682, 326);
+
+        // Rising Inequality Curve inside box
+        const chartX = 685;
+        const chartY = 485;
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(chartX, 360);
+        ctx.lineTo(chartX, chartY);
+        ctx.lineTo(1100, chartY);
+        ctx.stroke();
+
+        const prog = easeOutCubic((localT - 1.0) / 3.0);
+        ctx.strokeStyle = "#f43f5e";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(chartX, chartY - 12);
+        const endX = chartX + 405 * prog;
+        ctx.quadraticCurveTo(chartX + 220 * prog, chartY - 22 * prog, endX, chartY - 115 * prog);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fda4af";
+        ctx.font = "700 14px sans-serif";
+        ctx.fillText("Systemic Wealth Gap Over Time ↑", 835, 382);
+        ctx.restore();
+      }
+
+      // PART 4 VISUAL: Portrait of Immanuel Kant + "Duty Over Consequence" + 1 vs 10 Hospitals
+      function drawScene4(localT, tGlobal) {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#a78bfa";
+        ctx.font = "800 38px sans-serif";
+        ctx.fillText("Kantian Ethics: Duty Over Consequence", 640, 112);
+        ctx.restore();
+
+        // Left: Stylized Vector Portrait Card of Immanuel Kant
+        ctx.save();
+        ctx.fillStyle = "#1c1836";
+        ctx.strokeStyle = "#8b5cf6";
+        ctx.lineWidth = 2.5;
+        drawRoundedRect(140, 175, 340, 360, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        // Portrait Center (310, 325)
+        ctx.translate(310, 325);
+
+        // 18th-century Coat & White Cravat
+        ctx.fillStyle = "#312e81";
+        ctx.beginPath();
+        ctx.moveTo(-105, 145);
+        ctx.quadraticCurveTo(-95, 65, 0, 62);
+        ctx.quadraticCurveTo(95, 65, 105, 145);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.moveTo(-22, 62);
+        ctx.lineTo(22, 62);
+        ctx.lineTo(14, 128);
+        ctx.lineTo(0, 116);
+        ctx.lineTo(-14, 128);
+        ctx.closePath();
+        ctx.fill();
+
+        // Powdered Wig Curls
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.arc(0, -32, 68, Math.PI, 0);
+        ctx.arc(-62, 0, 26, 0, Math.PI * 2);
+        ctx.arc(62, 0, 26, 0, Math.PI * 2);
+        ctx.arc(-66, 30, 22, 0, Math.PI * 2);
+        ctx.arc(66, 30, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Face
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.ellipse(0, -4, 48, 60, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eyes, Brows & Thoughtful Expression
+        ctx.fillStyle = "#1e1b4b";
+        ctx.beginPath();
+        ctx.arc(-18, -12, 4.5, 0, Math.PI * 2);
+        ctx.arc(18, -12, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-28, -22);
+        ctx.lineTo(-10, -20);
+        ctx.moveTo(10, -20);
+        ctx.lineTo(28, -22);
+        ctx.moveTo(0, -8);
+        ctx.lineTo(-4, 12);
+        ctx.lineTo(5, 14);
+        ctx.moveTo(-14, 30);
+        ctx.quadraticCurveTo(0, 26, 14, 30);
+        ctx.stroke();
+
+        // Caption under Portrait
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Immanuel Kant (1724–1804)", 0, 176);
+        ctx.fillStyle = "#c4b5fd";
+        ctx.font = "600 14px sans-serif";
+        ctx.fillText("Deontology • Categorical Imperative", 0, 198);
+        ctx.restore();
+
+        // Right: Visual Comparison (1 PR Hospital vs. 10 Tax-Funded Public Hospitals)
+        ctx.save();
+        ctx.fillStyle = "rgba(19, 26, 42, 0.9)";
+        ctx.strokeStyle = "#4c1d95";
+        ctx.lineWidth = 2;
+        drawRoundedRect(520, 175, 620, 360, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#e9d5ff";
+        ctx.font = "800 22px sans-serif";
+        ctx.fillText("Moral Duty vs. Self-Serving Charity", 555, 222);
+
+        // Top Row: 1 Charity Hospital
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 15px sans-serif";
+        ctx.fillText("DONATING LEFTOVER CASH (PR):", 555, 264);
+
+        drawMiniHospital(585, 312, "#f59e0b");
+        ctx.fillStyle = "#fcd34d";
+        ctx.font = "700 18px sans-serif";
+        ctx.fillText("= 1 Trophy Hospital", 635, 318);
+
+        // Divider
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(555, 355);
+        ctx.lineTo(1105, 355);
+        ctx.stroke();
+
+        // Bottom Row: 10 Public Hospitals Funded by Fair Taxes & Wages
+        ctx.fillStyle = "#a7f3d0";
+        ctx.font = "700 15px sans-serif";
+        ctx.fillText("PAYING FAIR TAXES & WAGES (MORAL DUTY):", 555, 395);
+
+        const revealCount = Math.min(10, Math.floor(clamp((localT - 1.2) / 0.35, 1, 10)));
+        for (let i = 0; i < 10; i++) {
+          const col = i % 5;
+          const row = Math.floor(i / 5);
+          const hx = 585 + col * 64;
+          const hy = 440 + row * 56;
+          ctx.globalAlpha = i < revealCount ? 1 : 0.22;
+          drawMiniHospital(hx, hy, "#10b981");
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#6ee7b7";
+        ctx.font = "800 20px sans-serif";
+        ctx.fillText("= 10 Public Hospitals", 915, 472);
+        ctx.restore();
+      }
+
+      function drawMiniHospital(cx, cy, color) {
+        ctx.save();
+        ctx.fillStyle = color;
+        drawRoundedRect(cx - 20, cy - 18, 40, 36, 6);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(cx - 3, cy - 11, 6, 22);
+        ctx.fillRect(cx - 11, cy - 3, 22, 6);
+        ctx.restore();
+      }
+
+      // PART 5 VISUAL: Judge's Gavel ("1 Decides") vs. Democratic Ballot Box ("Community Votes")
+      function drawScene5(localT, tGlobal) {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fb7185";
+        ctx.font = "800 38px sans-serif";
+        ctx.fillText("The Transfer of Power in a Democracy", 640, 112);
+        ctx.restore();
+
+        // Center VS Divider
+        ctx.save();
+        ctx.strokeStyle = "#334155";
+        ctx.setLineDash([8, 8]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(640, 175);
+        ctx.lineTo(640, 530);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = "#fb7185";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(640, 350, 28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 16px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("VS", 640, 356);
+        ctx.restore();
+
+        // LEFT: Animated Judge's Gavel ("Billionaire Decides")
+        const strike = Math.abs(Math.sin(tGlobal * 2.5));
+        const gavelAngle = -0.45 + strike * 0.45;
+        ctx.save();
+        ctx.translate(360, 380);
+
+        // Sound Block
+        ctx.fillStyle = "#9f1239";
+        drawRoundedRect(-75, 68, 150, 26, 8);
+        ctx.fill();
+
+        // Gavel Handle & Head
+        ctx.save();
+        ctx.translate(65, 45);
+        ctx.rotate(gavelAngle);
+        ctx.fillStyle = "#d97706";
+        drawRoundedRect(-145, -10, 150, 20, 8);
+        ctx.fill();
+        ctx.fillStyle = "#f59e0b";
+        drawRoundedRect(-165, -42, 46, 84, 10);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = "#fecdd3";
+        ctx.font = "800 24px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Unilateral Power", 0, 136);
+        ctx.fillStyle = "#fda4af";
+        ctx.font = "600 16px sans-serif";
+        ctx.fillText("1 Billionaire chooses what is 'worthy'", 0, 164);
+        ctx.restore();
+
+        // RIGHT: Democratic Ballot Box ("Community Decides")
+        ctx.save();
+        ctx.translate(920, 380);
+
+        // Animated Dropping Ballot Paper
+        const ballotDrop = (tGlobal * 0.8) % 1;
+        const by = -115 + ballotDrop * 85;
+        ctx.save();
+        ctx.globalAlpha = 1 - Math.max(0, (ballotDrop - 0.7) / 0.3);
+        ctx.fillStyle = "#ffffff";
+        drawRoundedRect(-36, by, 72, 54, 6);
+        ctx.fill();
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-12, by + 26);
+        ctx.lineTo(-2, by + 36);
+        ctx.lineTo(16, by + 16);
+        ctx.stroke();
+        ctx.restore();
+
+        // Ballot Box Body
+        ctx.fillStyle = "#0284c7";
+        ctx.strokeStyle = "#7dd3fc";
+        ctx.lineWidth = 3;
+        drawRoundedRect(-95, -25, 190, 120, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        // Ballot Slot
+        ctx.fillStyle = "#082f49";
+        drawRoundedRect(-48, -12, 96, 12, 6);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 22px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("VOTE", 0, 52);
+
+        ctx.fillStyle = "#bae6fd";
+        ctx.font = "800 24px sans-serif";
+        ctx.fillText("Democratic Voice", 0, 136);
+        ctx.fillStyle = "#7dd3fc";
+        ctx.font = "600 16px sans-serif";
+        ctx.fillText("Community allocates via voting & taxes", 0, 164);
+        ctx.restore();
+      }
+
+      // PART 6 VISUAL: Final Synthesis Slide — "The Real Question"
+      function drawScene6(localT, tGlobal) {
+        const pulseGlow = 0.5 + Math.sin(tGlobal * 2.2) * 0.25;
+
+        // Glowing Center Halo
+        const radGrad = ctx.createRadialGradient(640, 340, 30, 640, 340, 380);
+        radGrad.addColorStop(0, `rgba(56, 189, 248, ${0.18 * pulseGlow + 0.08})`);
+        radGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = radGrad;
+        ctx.fillRect(0, 0, 1280, 720);
+
+        ctx.save();
+        ctx.textAlign = "center";
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "800 20px sans-serif";
+        ctx.fillText("THEORY OF KNOWLEDGE • FINAL SYNTHESIS", 640, 130);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 54px sans-serif";
+        ctx.fillText("The Real Question", 640, 196);
+
+        // Two Core TOK Prompts
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2.5;
+        drawRoundedRect(230, 242, 380, 108, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "800 28px sans-serif";
+        ctx.fillText("WHO BENEFITS?", 420, 292);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 16px sans-serif";
+        ctx.fillText("PR image vs. public equity", 420, 324);
+
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.strokeStyle = "#f43f5e";
+        drawRoundedRect(670, 242, 380, 108, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#fda4af";
+        ctx.font = "800 28px sans-serif";
+        ctx.fillText("WHO DECIDES?", 860, 292);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 16px sans-serif";
+        ctx.fillText("Private wealth vs. democratic choice", 860, 324);
+
+        // Bottom Takeaway Box
+        ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+        drawRoundedRect(230, 385, 820, 128, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText("Stop asking only whether the donation is good.", 640, 436);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "800 24px sans-serif";
+        ctx.fillText("Start asking why the system requires it at all.", 640, 476);
+        ctx.restore();
+      }
+
+      // MASTER FRAME RENDERER (1280 x 720)
+      function renderFrame() {
+        const ch = getCurrentChapter(currentTime);
+        const localT = currentTime - ch.start;
+
+        // 1. Background Gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, 720);
+        bgGrad.addColorStop(0, ch.bgTop);
+        bgGrad.addColorStop(1, ch.bgBottom);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1280, 720);
+
+        // 2. Subtle Grid & Ambient Particles
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx <= 1280; gx += 64) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, 720);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy <= 720; gy += 64) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(1280, gy);
+          ctx.stroke();
+        }
+
+        particles.forEach((p) => {
+          const px = (p.x + currentTime * 35 * p.speedX + 1280) % 1280;
+          const py = (p.y + currentTime * 35 * p.speedY + 720) % 720;
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+
+        // 3. Top HUD Bar inside Video
+        ctx.save();
+        ctx.fillStyle = "rgba(11, 15, 25, 0.65)";
+        drawRoundedRect(32, 24, 340, 38, 19);
+        ctx.fill();
+        ctx.fillStyle = ch.accent;
+        ctx.beginPath();
+        ctx.arc(54, 43, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "700 15px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`PART ${ch.id} / 6  •  ${ch.shortTitle.toUpperCase()}`, 70, 48);
+
+        // Timecode pill top-right
+        ctx.fillStyle = "rgba(11, 15, 25, 0.65)";
+        drawRoundedRect(1118, 24, 130, 38, 19);
+        ctx.fill();
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 15px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(`${formatTime(currentTime)} / 03:00`, 1183, 48);
+        ctx.restore();
+
+        // 4. Scene Illustration
+        if (ch.id === 1) drawScene1(localT, currentTime);
+        else if (ch.id === 2) drawScene2(localT, currentTime);
+        else if (ch.id === 3) drawScene3(localT, currentTime);
+        else if (ch.id === 4) drawScene4(localT, currentTime);
+        else if (ch.id === 5) drawScene5(localT, currentTime);
+        else drawScene6(localT, currentTime);
+
+        // 5. Closed Captions Overlay at Bottom
+        if (showCaptions) {
+          const activeCap =
+            ch.captions.find((c) => currentTime >= c.t0 && currentTime < c.t1) ||
+            ch.captions[ch.captions.length - 1];
+          if (activeCap) {
+            const lines = wrapCanvasText(activeCap.text, 1020, "600 24px sans-serif");
+            const boxH = lines.length * 34 + 26;
+            const boxY = 688 - boxH;
+
+            ctx.save();
+            ctx.fillStyle = "rgba(6, 10, 20, 0.86)";
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+            ctx.lineWidth = 1.5;
+            drawRoundedRect(110, boxY, 1060, boxH, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#f8fafc";
+            ctx.font = "600 24px sans-serif";
+            ctx.textAlign = "center";
+            lines.forEach((ln, idx) => {
+              ctx.fillText(ln, 640, boxY + 34 + idx * 34);
+            });
+            ctx.restore();
+          }
+        }
+
+        // 6. Subtle Bottom Progress Bar on Video Frame
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.fillRect(0, 714, 1280, 6);
+        ctx.fillStyle = ch.accent;
+        ctx.fillRect(0, 714, (currentTime / TOTAL_DURATION) * 1280, 6);
+      }
+
+      /* ========================================================================
+         7. PLAYBACK LOOP & UI SYNC
+         ======================================================================== */
+      function updateUI() {
+        timelineSlider.value = currentTime.toFixed(2);
+        timeDisplay.textContent = `${formatTime(currentTime)} / 03:00`;
+
+        playPauseLabel.textContent = isPlaying ? "Pause" : "Play";
+        playIcon.innerHTML = isPlaying
+          ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+          : '<polygon points="5 3 19 12 5 21 5 3"/>';
+
+        stageHint.style.display = isPlaying ? "none" : "block";
+
+        const ch = getCurrentChapter(currentTime);
+        activeChapterIndicator.textContent = `Part ${ch.id} of 6`;
+
+        if (ch.id !== lastRenderedChapterId) {
+          lastRenderedChapterId = ch.id;
+          document.querySelectorAll(".chapter-btn").forEach((btn) => {
+            btn.classList.toggle("active", Number(btn.dataset.id) === ch.id);
+          });
+          renderTeleprompter(ch);
+        }
+
+        if (isExporting) {
+          exportStatusText.textContent = `Recording HD Video (${formatTime(currentTime)} / 03:00)... Keep tab visible`;
+        }
+      }
+
+      function startPlay() {
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = 0;
+        }
+        isPlaying = true;
+        lastTickTime = performance.now();
+        initAudioRouting();
+        syncVoiceToTimeline(true);
+        updateUI();
+      }
+
+      function pausePlay() {
+        isPlaying = false;
+        lastTickTime = null;
+        if (hasVoiceTrack && !voiceAudioEl.paused) {
+          voiceAudioEl.pause();
+        }
+        updateUI();
+      }
+
+      function seekTo(sec) {
+        currentTime = clamp(sec, 0, TOTAL_DURATION);
+        syncVoiceToTimeline(true);
+        renderFrame();
+        updateUI();
+      }
+
+      function tick(now) {
+        if (isPlaying) {
+          if (lastTickTime !== null) {
+            const dt = Math.min((now - lastTickTime) / 1000, 0.1);
+            currentTime += dt;
+          }
+          lastTickTime = now;
+
+          syncVoiceToTimeline(false);
+
+          if (currentTime >= TOTAL_DURATION) {
+            currentTime = TOTAL_DURATION;
+            pausePlay();
+            if (isMicRecording) toggleMicRecording();
+            if (isExporting) finishVideoExport();
+          }
+        }
+
+        renderFrame();
+        updateUI();
+        requestAnimationFrame(tick);
+      }
+
+      /* ========================================================================
+         8. VIDEO EXPORT (.MP4 / .WEBM VIA MEDIARECORDER)
+         ======================================================================== */
+      function startVideoExport() {
+        if (!("MediaRecorder" in window) || typeof canvas.captureStream !== "function") {
+          showToast("Direct video export is not supported in this browser. Try Chrome, Edge, or Desktop Safari.");
+          return;
+        }
+
+        initAudioRouting();
+        videoChunks = [];
+
+        const streamTracks = [...canvas.captureStream(30).getVideoTracks()];
+        if (audioDestNode && audioDestNode.stream.getAudioTracks().length > 0) {
+          streamTracks.push(...audioDestNode.stream.getAudioTracks());
+        }
+        const combinedStream = new MediaStream(streamTracks);
+
+        const mimeCandidates = [
+          "video/mp4",
+          "video/webm;codecs=vp9,opus",
+          "video/webm;codecs=vp8,opus",
+          "video/webm"
+        ];
+        const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+
+        try {
+          videoRecorder = supportedMime
+            ? new MediaRecorder(combinedStream, { mimeType: supportedMime, videoBitsPerSecond: 4000000 })
+            : new MediaRecorder(combinedStream);
+        } catch (err) {
+          showToast("Unable to start video encoder on this device.");
+          return;
+        }
+
+        videoRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) videoChunks.push(e.data);
+        };
+
+        videoRecorder.onstop = () => {
+          const isMp4 = (videoRecorder.mimeType || "").includes("mp4");
+          const ext = isMp4 ? "mp4" : "webm";
+          const blob = new Blob(videoChunks, { type: videoRecorder.mimeType || "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `The_Billionaire_Dilemma_TOK.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          showToast(`Saved The_Billionaire_Dilemma_TOK.${ext}!`);
+        };
+
+        isExporting = true;
+        currentTime = 0;
+        exportBtn.classList.add("recording");
+        exportBtnLabel.textContent = "Stop & Save";
+        exportBanner.classList.add("active");
+
+        videoRecorder.start(250);
+        startPlay();
+      }
+
+      function finishVideoExport() {
+        if (!isExporting) return;
+        isExporting = false;
+        exportBtn.classList.remove("recording");
+        exportBtnLabel.textContent = "Export Video";
+        exportBanner.classList.remove("active");
+        pausePlay();
+        if (videoRecorder && videoRecorder.state !== "inactive") {
+          videoRecorder.stop();
+        }
+      }
+
+      /* ========================================================================
+         9. EVENT LISTENERS
+         ======================================================================== */
+      playPauseBtn.addEventListener("click", () => (isPlaying ? pausePlay() : startPlay()));
+      canvasWrapper.addEventListener("click", () => (isPlaying ? pausePlay() : startPlay()));
+
+      back5Btn.addEventListener("click", () => seekTo(currentTime - 5));
+      fwd5Btn.addEventListener("click", () => seekTo(currentTime + 5));
+      restartBtn.addEventListener("click", () => {
+        pausePlay();
+        seekTo(0);
+      });
+
+      timelineSlider.addEventListener("input", () => {
+        seekTo(parseFloat(timelineSlider.value));
+      });
+
+      ccToggleBtn.addEventListener("click", () => {
+        showCaptions = !showCaptions;
+        ccToggleBtn.textContent = showCaptions ? "CC: ON" : "CC: OFF";
+        ccToggleBtn.classList.toggle("btn-toggle-on", showCaptions);
+        renderFrame();
+      });
+
+      // Voiceover Upload & Drag-and-Drop
+      uploadAudioBtn.addEventListener("click", () => audioFileInput.click());
+      audioFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) loadVoiceFile(file, file.name, false);
+      });
+
+      voiceStudioCard.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        voiceStudioCard.classList.add("drag-over");
+      });
+      voiceStudioCard.addEventListener("dragleave", () => {
+        voiceStudioCard.classList.remove("drag-over");
+      });
+      voiceStudioCard.addEventListener("drop", (e) => {
+        e.preventDefault();
+        voiceStudioCard.classList.remove("drag-over");
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file && file.type.startsWith("audio/")) {
+          loadVoiceFile(file, file.name, false);
+        } else if (file) {
+          showToast("Please drop an audio file (.mp3, .wav, .m4a, .ogg).");
+        }
+      });
+
+      recordMicBtn.addEventListener("click", toggleMicRecording);
+      removeAudioBtn.addEventListener("click", removeVoiceTrack);
+
+      volumeSlider.addEventListener("input", () => {
+        const v = parseFloat(volumeSlider.value);
+        volumeValue.textContent = Math.round(v * 100) + "%";
+        if (gainNode) {
+          gainNode.gain.value = v;
+        } else {
+          voiceAudioEl.volume = Math.min(1, v);
+        }
+      });
+
+      // Teleprompter Tabs
+      tabCurrentBtn.addEventListener("click", () => {
+        teleprompterMode = "current";
+        tabCurrentBtn.classList.add("active");
+        tabAllBtn.classList.remove("active");
+        renderTeleprompter(getCurrentChapter(currentTime));
+      });
+
+      tabAllBtn.addEventListener("click", () => {
+        teleprompterMode = "all";
+        tabAllBtn.classList.add("active");
+        tabCurrentBtn.classList.remove("active");
+        renderTeleprompter(getCurrentChapter(currentTime));
+      });
+
+      // Export Buttons
+      exportBtn.addEventListener("click", () => {
+        if (isExporting) finishVideoExport();
+        else startVideoExport();
+      });
+      stopExportNowBtn.addEventListener("click", finishVideoExport);
+
+      // Keyboard Shortcuts (Desktop)
+      window.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          isPlaying ? pausePlay() : startPlay();
+        } else if (e.code === "ArrowLeft") {
+          seekTo(currentTime - 5);
+        } else if (e.code === "ArrowRight") {
+          seekTo(currentTime + 5);
+        }
+      });
+
+      // Initialize App
+      buildChapterGrid();
+      renderFrame();
+      updateUI();
+      requestAnimationFrame(tick);
+    })();
   </script>
 </body>
 </html>
