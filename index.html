@@ -70,6 +70,12 @@
       background-color: #333333;
     }
 
+    .time-readout {
+      font-size: 13px;
+      color: #a0a0a0;
+      font-variant-numeric: tabular-nums;
+    }
+
     .audio-note {
       font-size: 13px;
       color: #cccccc;
@@ -82,7 +88,14 @@
     .scene-block {
       margin-bottom: 32px;
       padding-bottom: 24px;
+      padding-left: 12px;
+      border-left: 2px solid transparent;
       border-bottom: 1px solid #2e2e2e;
+      transition: border-left-color 0.25s ease;
+    }
+
+    .scene-block.active-cue {
+      border-left: 2px solid #888888;
     }
 
     .scene-row {
@@ -135,6 +148,8 @@
       <h1>The Billionaire Dilemma: Is Giving Money Really Good?</h1>
       <div class="audio-controls">
         <button id="play-pause-btn" type="button" onclick="toggleAudio()">Play Audio</button>
+        <button id="autoscroll-btn" type="button" onclick="toggleAutoScroll()">Auto-Scroll: ON</button>
+        <span id="time-readout" class="time-readout">0:00 / 3:00</span>
         <input type="file" accept="audio/*" onchange="handleFileChange(event)" aria-label="Choose audio file" />
       </div>
     </header>
@@ -152,11 +167,43 @@
 
     const audio = document.getElementById("tok-audio");
     const playBtn = document.getElementById("play-pause-btn");
+    const autoScrollBtn = document.getElementById("autoscroll-btn");
+    const timeReadout = document.getElementById("time-readout");
     const audioStatus = document.getElementById("audio-status");
+
+    // Auto-scroll state and reference script length (180s = 3:00)
+    const SCRIPT_BASE_DURATION = 180;
+    let autoScrollEnabled = true;
+    let isProgrammaticScroll = false;
+    let scrollRafId = null;
 
     if (AUDIO_SRC) {
       audio.src = AUDIO_SRC;
       audioStatus.textContent = "Audio source set to: " + AUDIO_SRC;
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return mins + ":" + (secs < 10 ? "0" : "") + secs;
+    }
+
+    function updateTimeDisplay() {
+      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : SCRIPT_BASE_DURATION;
+      timeReadout.textContent = formatTime(audio.currentTime) + " / " + formatTime(total);
+    }
+
+    function setAutoScrollState(enabled) {
+      autoScrollEnabled = enabled;
+      autoScrollBtn.textContent = enabled ? "Auto-Scroll: ON" : "Auto-Scroll: OFF";
+    }
+
+    function toggleAutoScroll() {
+      setAutoScrollState(!autoScrollEnabled);
+      if (autoScrollEnabled) {
+        syncScrollToAudio(true);
+      }
     }
 
     function toggleAudio() {
@@ -167,12 +214,14 @@
       if (audio.paused) {
         audio.play().then(() => {
           playBtn.textContent = "Pause Audio";
+          startScrollLoop();
         }).catch(() => {
           audioStatus.textContent = "Unable to play audio. Check the file path or browser audio permissions.";
         });
       } else {
         audio.pause();
         playBtn.textContent = "Play Audio";
+        stopScrollLoop();
       }
     }
 
@@ -184,12 +233,29 @@
       audioStatus.textContent = "Loaded file: " + file.name;
     }
 
+    audio.addEventListener("loadedmetadata", updateTimeDisplay);
+    audio.addEventListener("timeupdate", updateTimeDisplay);
+    audio.addEventListener("seeked", () => syncScrollToAudio(true));
+
     audio.addEventListener("ended", () => {
       playBtn.textContent = "Play Audio";
+      stopScrollLoop();
     });
 
+    // Pause auto-scroll automatically if the user manually scrolls via wheel or touch
+    function handleManualScrollInterrupt() {
+      if (autoScrollEnabled && !audio.paused) {
+        setAutoScrollState(false);
+      }
+    }
+
+    window.addEventListener("wheel", handleManualScrollInterrupt, { passive: true });
+    window.addEventListener("touchmove", handleManualScrollInterrupt, { passive: true });
+
+    // Each section includes its script cue time in seconds (0:00, 0:30, 1:00, 1:35, 2:10, 2:45)
     const SECTIONS = [
       {
+        startTime: 0,
         drawing: `
           <svg viewBox="0 0 260 150" role="img" aria-label="Shiny new hospital next to a broken old one">
             <!-- Shiny new hospital -->
@@ -221,6 +287,7 @@
         ]
       },
       {
+        startTime: 30,
         drawing: `
           <svg viewBox="0 0 260 150" role="img" aria-label="Giant piggy bank labeled Billionaire">
             <!-- Piggy bank outline -->
@@ -246,6 +313,7 @@
         ]
       },
       {
+        startTime: 60,
         drawing: `
           <svg viewBox="0 0 260 150" role="img" aria-label="Utilitarianism balance scale">
             <!-- Stand -->
@@ -276,6 +344,7 @@
         ]
       },
       {
+        startTime: 95,
         drawing: `
           <svg viewBox="0 0 260 150" role="img" aria-label="Kant duty: 1 hospital versus 10 hospitals">
             <!-- Left: 1 hospital -->
@@ -314,6 +383,7 @@
         ]
       },
       {
+        startTime: 130,
         drawing: `
           <svg viewBox="0 0 260 150" role="img" aria-label="Person reading news looking unsure">
             <!-- Person outline -->
@@ -343,6 +413,7 @@
         ]
       },
       {
+        startTime: 165,
         drawing: `
           <svg viewBox="0 0 260 150" role="img" aria-label="TOK questions diagram">
             <rect x="25" y="18" width="210" height="28" fill="#1b1b1b" stroke="#e6e6e6" stroke-width="1.5" />
@@ -368,7 +439,7 @@
 
     function renderScript() {
       const flow = document.getElementById("script-flow");
-      flow.innerHTML = SECTIONS.map((sec) => {
+      flow.innerHTML = SECTIONS.map((sec, idx) => {
         const paragraphs = sec.lines.map((item) => {
           if (item.pause) {
             return `<p class="pause-line">${escapeText(item.pause)}</p>`;
@@ -377,7 +448,7 @@
         }).join("");
 
         return `
-          <div class="scene-block">
+          <div class="scene-block" data-index="${idx}" data-start="${sec.startTime}">
             <div class="scene-row">
               <div class="drawing-box">
                 ${sec.drawing}
@@ -392,6 +463,80 @@
       }).join("");
     }
 
+    // Smoothly interpolate page scroll position between script cue anchors
+    function syncScrollToAudio(immediate = false) {
+      const blocks = Array.from(document.querySelectorAll(".scene-block"));
+      if (!blocks.length) return;
+
+      const totalDuration = Number.isFinite(audio.duration) && audio.duration > 0
+        ? audio.duration
+        : SCRIPT_BASE_DURATION;
+      const scale = totalDuration / SCRIPT_BASE_DURATION;
+      const currentTime = audio.currentTime || 0;
+
+      // Scale cue timestamps proportionally to the loaded audio's actual duration
+      const cueTimes = SECTIONS.map((s) => s.startTime * scale);
+
+      let activeIdx = 0;
+      for (let i = 0; i < cueTimes.length; i++) {
+        if (currentTime >= cueTimes[i]) {
+          activeIdx = i;
+        }
+      }
+
+      // Highlight the currently active section with a subtle left border
+      blocks.forEach((block, idx) => {
+        block.classList.toggle("active-cue", idx === activeIdx);
+      });
+
+      if (!autoScrollEnabled) return;
+
+      const segmentStart = cueTimes[activeIdx];
+      const segmentEnd = activeIdx < cueTimes.length - 1 ? cueTimes[activeIdx + 1] : totalDuration;
+      const segmentSpan = Math.max(0.1, segmentEnd - segmentStart);
+      const progress = Math.min(1, Math.max(0, (currentTime - segmentStart) / segmentSpan));
+
+      // Anchor target near upper-third of the viewport so upcoming lines stay visible
+      const viewportOffset = window.innerHeight * 0.22;
+      const currentBlockTop = blocks[activeIdx].getBoundingClientRect().top + window.scrollY - viewportOffset;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      let nextBlockTop;
+      if (activeIdx < blocks.length - 1) {
+        nextBlockTop = blocks[activeIdx + 1].getBoundingClientRect().top + window.scrollY - viewportOffset;
+      } else {
+        nextBlockTop = Math.max(currentBlockTop, maxScroll);
+      }
+
+      const targetY = Math.min(maxScroll, Math.max(0, currentBlockTop + (nextBlockTop - currentBlockTop) * progress));
+
+      isProgrammaticScroll = true;
+      window.scrollTo({
+        top: targetY,
+        behavior: immediate ? "smooth" : "auto"
+      });
+      isProgrammaticScroll = false;
+    }
+
+    function startScrollLoop() {
+      stopScrollLoop();
+      function step() {
+        updateTimeDisplay();
+        syncScrollToAudio(false);
+        if (!audio.paused && !audio.ended) {
+          scrollRafId = requestAnimationFrame(step);
+        }
+      }
+      scrollRafId = requestAnimationFrame(step);
+    }
+
+    function stopScrollLoop() {
+      if (scrollRafId !== null) {
+        cancelAnimationFrame(scrollRafId);
+        scrollRafId = null;
+      }
+    }
+
     function escapeText(str) {
       return str
         .replace(/&/g, "&amp;")
@@ -401,6 +546,7 @@
     }
 
     renderScript();
+    updateTimeDisplay();
   </script>
 </body>
 </html>
