@@ -1,2516 +1,1215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>The Billionaire Dilemma: Philanthropy or PR? — TOK Video Studio</title>
-  <style>
-    /* ==========================================================================
-       1. COMPLETE CSS RESET & BASE VARIABLES (ZERO EXTERNAL DEPENDENCIES)
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg-page: #0b0f19;
-      --bg-card: #131a2a;
-      --bg-card-alt: #192236;
-      --bg-input: #0e1422;
-      --border-subtle: #26324d;
-      --border-bright: #3b4d75;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-indigo: #6366f1;
-      --accent-indigo-hover: #4f46e5;
-      --accent-emerald: #10b981;
-      --accent-emerald-hover: #059669;
-      --accent-rose: #f43f5e;
-      --accent-rose-hover: #e11d48;
-      --accent-amber: #f59e0b;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* Prevent raw SVG blowup anywhere in UI */
-    svg {
-      display: inline-block;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--text-primary);
-      background-color: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      min-height: 44px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button:hover {
-      background-color: #222e47;
-      border-color: var(--border-bright);
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* ==========================================================================
-       2. TOP HEADER BAR
-       ========================================================================== */
-    .app-header {
-      width: 100%;
-      background-color: #0f1524;
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .header-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, var(--accent-indigo), #8b5cf6);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 5px 9px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: none;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-export {
-      background-color: var(--accent-indigo);
-      border-color: #818cf8;
-      color: #ffffff;
-      padding: 10px 16px;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-    }
-
-    .btn-export:hover {
-      background-color: var(--accent-indigo-hover);
-      border-color: #a5b4fc;
-    }
-
-    .btn-export.recording {
-      background-color: var(--accent-rose);
-      border-color: #fda4af;
-      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.45);
-    }
-
-    /* ==========================================================================
-       3. RESPONSIVE DUAL-MODE WORKSPACE (MOBILE STACKED / DESKTOP 2-COLUMN)
-       ========================================================================== */
-    .workspace {
-      width: 100%;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .stage-column {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .studio-column {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    @media (min-width: 860px) {
-      .brand-subtitle {
-        display: block;
-      }
-      .brand-title {
-        font-size: 18px;
-      }
-      .workspace {
-        padding: 22px 24px;
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 22px;
-      }
-      .stage-column {
-        width: 62%;
-        flex-shrink: 0;
-      }
-      .studio-column {
-        width: calc(38% - 22px);
-        flex-grow: 1;
-      }
-    }
-
-    /* ==========================================================================
-       4. VIDEO STAGE & TRANSPORT BAR
-       ========================================================================== */
-    .video-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-
-    .canvas-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background-color: #060911;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    #videoCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Subtle center play badge when paused at 0:00 */
-    .stage-overlay-pill {
-      position: absolute;
-      bottom: 14px;
-      right: 14px;
-      background-color: rgba(11, 15, 25, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: #f8fafc;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      pointer-events: none;
-      backdrop-filter: blur(4px);
-    }
-
-    .export-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background-color: rgba(244, 63, 94, 0.16);
-      border-bottom: 1px solid rgba(244, 63, 94, 0.45);
-      color: #fecdd3;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .export-banner.active {
-      display: flex;
-    }
-
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--accent-rose);
-      display: inline-block;
-      animation: pulseAnim 1.1s infinite ease-in-out;
-    }
-
-    @keyframes pulseAnim {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
-    }
-
-    /* Transport Controls */
-    .transport-bar {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background-color: var(--bg-card);
-    }
-
-    .scrubber-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .time-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      min-width: 88px;
-      text-align: right;
-    }
-
-    /* Custom Range Input Styling (Cross-browser PC & iOS Safari) */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      background: #232f49;
-      border-radius: 999px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent-indigo);
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent-indigo);
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-    }
-
-    .transport-buttons {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .transport-left, .transport-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-play {
-      background-color: var(--accent-emerald);
-      border-color: #34d399;
-      color: #042f2e;
-      font-weight: 700;
-      min-width: 104px;
-    }
-
-    .btn-play:hover {
-      background-color: var(--accent-emerald-hover);
-      color: #ffffff;
-    }
-
-    .btn-toggle-on {
-      background-color: rgba(99, 102, 241, 0.22);
-      border-color: var(--accent-indigo);
-      color: #c7d2fe;
-    }
-
-    /* ==========================================================================
-       5. CHAPTER TIMELINE GRID
-       ========================================================================== */
-    .panel-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .panel-title {
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .chapter-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .chapter-btn {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      text-align: left;
-      padding: 10px 12px;
-      min-height: 62px;
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      gap: 4px;
-    }
-
-    .chapter-btn.active {
-      background-color: rgba(99, 102, 241, 0.18);
-      border-color: var(--accent-indigo);
-      box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.35);
-    }
-
-    .chapter-meta {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--accent-amber);
-      font-weight: 700;
-    }
-
-    .chapter-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.25;
-    }
-
-    /* ==========================================================================
-       6. CUSTOM VOICEOVER STUDIO CARD
-       ========================================================================== */
-    .voice-studio-card {
-      position: relative;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .voice-studio-card.drag-over {
-      border-color: var(--accent-emerald);
-      background-color: #162436;
-    }
-
-    .studio-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .voice-actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-upload {
-      background-color: var(--bg-card-alt);
-      border: 1px solid var(--border-bright);
-      color: var(--text-primary);
-      width: 100%;
-    }
-
-    .btn-mic {
-      background-color: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #fecdd3;
-      width: 100%;
-    }
-
-    .btn-mic:hover {
-      background-color: rgba(244, 63, 94, 0.28);
-    }
-
-    .btn-mic.recording {
-      background-color: var(--accent-rose);
-      border-color: #ffffff;
-      color: #ffffff;
-    }
-
-    /* Active Voice Track Pill */
-    .track-box {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      background-color: var(--bg-input);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .track-box.visible {
-      display: flex;
-    }
-
-    .track-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .track-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .track-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background-color: var(--accent-emerald);
-      flex-shrink: 0;
-    }
-
-    .track-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: #a7f3d0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-dur {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .track-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .vol-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 150px;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .vol-val {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      min-width: 38px;
-      text-align: right;
-    }
-
-    .track-mini-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-mini {
-      min-height: 36px;
-      padding: 6px 10px;
-      font-size: 12px;
-    }
-
-    .btn-danger {
-      background-color: rgba(244, 63, 94, 0.15);
-      border-color: rgba(244, 63, 94, 0.4);
-      color: #fda4af;
-    }
-
-    /* ==========================================================================
-       7. LIVE SCRIPT TELEPROMPTER CARD
-       ========================================================================== */
-    .teleprompter-tabs {
-      display: flex;
-      gap: 6px;
-    }
-
-    .tab-btn {
-      min-height: 32px;
-      padding: 4px 10px;
-      font-size: 12px;
-      border-radius: 6px;
-    }
-
-    .tab-btn.active {
-      background-color: var(--accent-indigo);
-      border-color: var(--accent-indigo);
-      color: #ffffff;
-    }
-
-    .script-scroll-area {
-      max-height: 310px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-right: 4px;
-    }
-
-    .script-block {
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .script-block.active {
-      border-color: var(--accent-amber);
-      background-color: rgba(245, 158, 11, 0.08);
-    }
-
-    .script-block-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-amber);
-    }
-
-    .script-block-body {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       8. TOAST MESSAGE BANNER (NO ALERT() USED)
-       ========================================================================== */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background-color: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      z-index: 100;
-      max-width: 92vw;
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Billionaire Dilemma — TOK Video Studio</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    line-height: 1.5;
+    padding: 16px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .topbar {
+    max-width: 1200px;
+    margin: 0 auto 16px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #1e293b;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+
+  .topbar h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .topbar p {
+    font-size: 0.82rem;
+    color: #94a3b8;
+  }
+
+  button, .file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  button:active, .file-btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary { background: #2563eb; color: #ffffff; }
+  .btn-primary:hover { background: #1d4ed8; }
+
+  .btn-success { background: #059669; color: #ffffff; }
+  .btn-success:hover { background: #047857; }
+
+  .btn-secondary { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+  .btn-secondary:hover { background: #cbd5e1; }
+
+  .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+  .btn-danger:hover { background: #fecaca; }
+
+  .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+  input[type="file"] { display: none; }
+
+  .stage-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #020617;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .controls-bar {
+    padding: 14px 16px;
+    background: #1e293b;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .scrubber-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    color: #cbd5e1;
+  }
+
+  .scrubber-row input[type="range"] {
+    flex: 1;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+
+  .transport-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .transport-left, .transport-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .volume-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0f172a;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    font-size: 0.8rem;
+    color: #e2e8f0;
+  }
+
+  .volume-box input[type="range"] {
+    width: 90px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+
+  .chapter-pills {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    padding: 0 16px 16px 16px;
+  }
+
+  .chap-pill {
+    background: #0f172a;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 6px 4px;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .chap-pill.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #60a5fa;
+  }
+
+  .studio-card {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .studio-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+  }
+
+  .studio-header h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .hint-box {
+    background: #f1f5f9;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    color: #334155;
+  }
+
+  .slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 620px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .slot-item {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .slot-item.playing {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .slot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .slot-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #0f172a;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .badge-empty { background: #e2e8f0; color: #475569; }
+  .badge-ready { background: #dcfce7; color: #166534; }
+  .badge-err { background: #fee2e2; color: #991b1b; }
+
+  .slot-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .slot-vol {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: #334155;
+    background: #ffffff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .slot-vol input[type="range"] {
+    flex: 1;
+    accent-color: #2563eb;
+    cursor: pointer;
+  }
+
+  .slot-script {
+    font-size: 0.78rem;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  .status-banner {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #38bdf8;
+    border: 1px solid #334155;
+    display: none;
+  }
+  .status-banner.show { display: block; }
+</style>
 </head>
 <body>
-  <!-- TOP HEADER BAR -->
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <span class="brand-badge">TOK Video</span>
-        <div>
-          <h1 class="brand-title">The Billionaire Dilemma: Philanthropy or PR?</h1>
-          <p class="brand-subtitle">3:00 Animated Presentation &amp; Custom Voiceover Studio</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button id="exportBtn" class="btn-export" type="button" title="Record and download video file">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span id="exportBtnLabel">Export Video</span>
-        </button>
-      </div>
+
+<div class="topbar">
+  <div>
+    <h1>The Billionaire Dilemma: Kindness or Good PR?</h1>
+    <p>TOK Video Presentation • 1280×720 HD • Voice-Synced Subtitles &amp; Volume Mixer</p>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button id="exportBtn" class="btn-success">Export Video (.webm)</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="stage-card">
+    <div class="canvas-wrap">
+      <canvas id="videoCanvas" width="1280" height="720"></canvas>
     </div>
-  </header>
 
-  <!-- MAIN RESPONSIVE WORKSPACE -->
-  <main class="workspace">
-    <!-- LEFT / TOP COLUMN: 16:9 CANVAS STAGE, TRANSPORT, AND CHAPTERS -->
-    <section class="stage-column">
-      <div class="video-card">
-        <!-- Export Recording Progress Banner -->
-        <div id="exportBanner" class="export-banner">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="pulse-dot"></span>
-            <span id="exportStatusText">Recording HD Video (00:00 / 03:00)... Keep tab open</span>
-          </div>
-          <button id="stopExportNowBtn" type="button" class="btn-mini btn-danger">Finish &amp; Save</button>
+    <div class="controls-bar">
+      <div class="scrubber-row">
+        <span id="timeCur">00:00</span>
+        <input type="range" id="scrubber" min="0" max="180" step="0.05" value="0" />
+        <span id="timeTotal">03:00</span>
+      </div>
+
+      <div class="transport-row">
+        <div class="transport-left">
+          <button id="playBtn" class="btn-primary">▶ Play</button>
+          <button id="restartBtn" class="btn-secondary">↺ Restart</button>
+          <button id="ccBtn" class="btn-secondary">CC: ON</button>
         </div>
 
-        <!-- 16:9 Responsive Canvas Container -->
-        <div id="canvasWrapper" class="canvas-wrapper" title="Click to Play / Pause">
-          <canvas id="videoCanvas" width="1280" height="720"></canvas>
-          <div id="stageHint" class="stage-overlay-pill">Tap stage or press Play</div>
-        </div>
-
-        <!-- Transport Controls -->
-        <div class="transport-bar">
-          <div class="scrubber-row">
-            <input id="timelineSlider" type="range" min="0" max="180" step="0.05" value="0" aria-label="Video Timeline Scrubber" />
-            <span id="timeDisplay" class="time-label">00:00 / 03:00</span>
-          </div>
-
-          <div class="transport-buttons">
-            <div class="transport-left">
-              <button id="playPauseBtn" class="btn-play" type="button">
-                <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
-                <span id="playPauseLabel">Play</span>
-              </button>
-
-              <button id="back5Btn" type="button" title="Rewind 5 seconds">-5s</button>
-              <button id="fwd5Btn" type="button" title="Forward 5 seconds">+5s</button>
-            </div>
-
-            <div class="transport-right">
-              <button id="ccToggleBtn" class="btn-toggle-on" type="button">CC: ON</button>
-              <button id="restartBtn" type="button" title="Restart from 0:00">Reset</button>
-            </div>
+        <div class="transport-right">
+          <div class="volume-box">
+            <button id="muteBtn" class="btn-secondary btn-sm" style="padding:2px 7px;">🔊</button>
+            <span>Master</span>
+            <input type="range" id="masterVol" min="0" max="2" step="0.05" value="1" />
+            <span id="masterVolLabel" style="min-width:36px; text-align:right;">100%</span>
           </div>
         </div>
       </div>
 
-      <!-- 6-Chapter Quick Jump Grid -->
-      <div class="panel-card">
-        <div class="panel-header">
-          <span class="panel-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="4" width="18" height="16" rx="2"/>
-              <line x1="3" y1="10" x2="21" y2="10"/>
-            </svg>
-            Presentation Chapters (3:00)
-          </span>
-          <span id="activeChapterIndicator" style="font-size:12px;color:var(--text-muted);font-weight:600;">Part 1 of 6</span>
+      <div id="statusBanner" class="status-banner"></div>
+    </div>
+
+    <div class="chapter-pills" id="chapterPills"></div>
+  </div>
+
+  <div class="studio-card">
+    <div class="studio-header">
+      <h2>6 Voiceover Audio Slots</h2>
+      <label class="file-btn btn-primary">
+        📂 Load All 6 Files at Once
+        <input type="file" id="batchInput" accept="audio/*,.m4a,.mp3,.wav,.ogg" multiple />
+      </label>
+    </div>
+
+    <div class="hint-box">
+      Subtitles are split sentence-by-sentence to match your spoken words and weighted by length so they stay in sync with each recording.
+    </div>
+
+    <div class="slot-list" id="slotList"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Sentence-by-sentence subtitles matching your exact spoken recordings
+  const parts = [
+    {
+      id: 1,
+      title: "Part 1: Introduction",
+      slideTitle: "The Billionaire Dilemma",
+      slideSubtitle: "Kindness or Good PR?",
+      defaultDur: 30,
+      sentences: [
+        "Imagine a billionaire builds a brand new children's hospital.",
+        "The news calls her a hero and praises her kindness.",
+        "But, we gotta think. Why wasn't there a hospital there already?",
+        "If the town really needs it, why didn't the government build it?",
+        "This is our big problem.",
+        "Is this a gift of true kindness, or is it just a way to look good while ignoring the broken system?"
+      ]
+    },
+    {
+      id: 2,
+      title: "Part 2: How It Works",
+      slideTitle: "Crumbs vs. The Whole Loaf",
+      slideSubtitle: "Low Wages, Tax Avoidance & Selective Charity",
+      defaultDur: 30,
+      sentences: [
+        "Here is what really happens.",
+        "Many billionaires make huge fortunes by paying workers low wages and finding ways to avoid taxes, even while using the public roads and services.",
+        "Then, they donate a small piece of that money to a project they pick.",
+        "They decide what matters, not the regular people living there.",
+        "So, you need to ask yourself: Should we praise someone for giving back a few crumbs after taking the whole loaf of bread?"
+      ]
+    },
+    {
+      id: 3,
+      title: "Part 3: Utilitarianism",
+      slideTitle: "Utilitarianism",
+      slideSubtitle: "The Greatest Good for the Most People",
+      defaultDur: 30,
+      sentences: [
+        "First, let's take a look at Utilitarianism.",
+        "This idea says the right choice is whatever brings the most good to the most people.",
+        "By that rule, the billionaire's hospital is great because it saves lives.",
+        "The good result is what counts.",
+        "Still, there's a catch: if we only cheer for the new hospital, we stop asking why the system let a few people get so rich while the public service falls behind."
+      ]
+    },
+    {
+      id: 4,
+      title: "Part 4: Kantian Ethics",
+      slideTitle: "Kantian Ethics",
+      slideSubtitle: "Duty Over Consequence",
+      defaultDur: 30,
+      sentences: [
+        "The thinker Immanuel Kant would see this differently.",
+        "He believed in doing the right thing simply because it is your moral duty, no matter the result.",
+        "Kant would say a billionaire's real duty is to pay fair wages and taxes first.",
+        "Giving away money just to look generous is not truly good if it comes from selfishness.",
+        "Real fairness isn't donating extra money.",
+        "It is paying your fair share so the government can build ten hospitals instead of just one."
+      ]
+    },
+    {
+      id: 5,
+      title: "Part 5: Power & Democracy",
+      slideTitle: "Who Holds the Power?",
+      slideSubtitle: "Private Billionaires vs. Public Democracy",
+      defaultDur: 30,
+      sentences: [
+        "This leads to my view. What worries me most is who holds the power.",
+        "When the billionaires pay for public needs, they get to act like the government.",
+        "They choose which problems get fixed and which ones get ignored.",
+        "In a democracy, shouldn't regular people decide how the public money is spent by voting and paying taxes?",
+        "If we rely on billionaires' donations, we let a few rich people control what happens to everyone else."
+      ]
+    },
+    {
+      id: 6,
+      title: "Part 6: Conclusion",
+      slideTitle: "The Real Question",
+      slideSubtitle: "Who Wins, and Who Gets to Decide?",
+      defaultDur: 30,
+      sentences: [
+        "In TOK, we ask ourselves: Who wins, and who gets to decide?",
+        "The real question isn't whether this billionaire is a nice person.",
+        "The real question is: Why do we depend on billionaires to fix a problem that the government should handle?",
+        "We need to stop asking if the gift is good, and start asking why we need it in the first place.",
+        "And that's it, thank you."
+      ]
+    }
+  ];
+
+  const slots = parts.map((p) => ({
+    part: p,
+    fileName: "",
+    duration: p.defaultDur,
+    audioDur: 0,
+    volume: 1.0,
+    audioBuffer: null,
+    status: "empty",
+    errorMsg: "",
+    activeSource: null,
+    activeGain: null,
+    isPreviewing: false
+  }));
+
+  let audioCtx = null;
+  let masterGain = null;
+  let exportDest = null;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = isMuted ? 0 : masterVolume;
+      masterGain.connect(audioCtx.destination);
+      exportDest = audioCtx.createMediaStreamDestination();
+      masterGain.connect(exportDest);
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }
+
+  let isPlaying = false;
+  let showCC = true;
+  let isMuted = false;
+  let masterVolume = 1.0;
+  let currentTime = 0;
+  let lastFrameTs = null;
+  let currentlyPlayingSlotIdx = -1;
+
+  const canvas = document.getElementById("videoCanvas");
+  const ctx = canvas.getContext("2d");
+  const playBtn = document.getElementById("playBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const ccBtn = document.getElementById("ccBtn");
+  const muteBtn = document.getElementById("muteBtn");
+  const masterVolSlider = document.getElementById("masterVol");
+  const masterVolLabel = document.getElementById("masterVolLabel");
+  const scrubber = document.getElementById("scrubber");
+  const timeCur = document.getElementById("timeCur");
+  const timeTotal = document.getElementById("timeTotal");
+  const chapterPills = document.getElementById("chapterPills");
+  const slotList = document.getElementById("slotList");
+  const batchInput = document.getElementById("batchInput");
+  const exportBtn = document.getElementById("exportBtn");
+  const statusBanner = document.getElementById("statusBanner");
+
+  function setStatus(msg) {
+    if (!msg) {
+      statusBanner.classList.remove("show");
+      return;
+    }
+    statusBanner.textContent = msg;
+    statusBanner.classList.add("show");
+  }
+
+  function getTotalDuration() {
+    return slots.reduce((sum, s) => sum + s.duration, 0);
+  }
+
+  function getTimelineMap() {
+    let acc = 0;
+    return slots.map((s, idx) => {
+      const start = acc;
+      const end = acc + s.duration;
+      acc = end;
+      return { idx, start, end, slot: s };
+    });
+  }
+
+  // Matches active sentence by cumulative character weight over the active spoken duration
+  function getSyncedSentence(slot, localT) {
+    const sents = slot.part.sentences;
+    if (!sents.length) return "";
+    const spokenSpan = slot.audioDur > 0 ? slot.audioDur : slot.duration;
+    if (localT >= spokenSpan) return sents[sents.length - 1];
+
+    const weights = sents.map((s) => Math.max(12, s.length));
+    const totalWeight = weights.reduce((a, b) => a + b, 0);
+    const targetWeight = (Math.max(0, localT) / spokenSpan) * totalWeight;
+
+    let acc = 0;
+    for (let i = 0; i < sents.length; i++) {
+      acc += weights[i];
+      if (targetWeight <= acc) return sents[i];
+    }
+    return sents[sents.length - 1];
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  }
+
+  function stopAllAudio() {
+    slots.forEach((s) => {
+      if (s.activeSource) {
+        try { s.activeSource.stop(); } catch (_) {}
+        try { s.activeSource.disconnect(); } catch (_) {}
+        s.activeSource = null;
+        s.activeGain = null;
+      }
+      s.isPreviewing = false;
+    });
+    currentlyPlayingSlotIdx = -1;
+    updateSlotHighlights();
+  }
+
+  function startSlotAudio(idx, offsetSec = 0, isPreview = false) {
+    const s = slots[idx];
+    if (!s || !s.audioBuffer) return;
+    ensureAudioContext();
+
+    if (s.activeSource) {
+      try { s.activeSource.stop(); } catch (_) {}
+      s.activeSource = null;
+    }
+
+    if (offsetSec >= s.audioBuffer.duration) return;
+
+    const src = audioCtx.createBufferSource();
+    src.buffer = s.audioBuffer;
+
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.value = s.volume;
+
+    src.connect(gainNode);
+    gainNode.connect(masterGain);
+
+    src.onended = () => {
+      if (s.activeSource === src) {
+        s.activeSource = null;
+        s.activeGain = null;
+        s.isPreviewing = false;
+        updateSlotHighlights();
+      }
+    };
+
+    src.start(0, Math.max(0, offsetSec));
+    s.activeSource = src;
+    s.activeGain = gainNode;
+    s.isPreviewing = isPreview;
+    if (!isPreview) currentlyPlayingSlotIdx = idx;
+    updateSlotHighlights();
+  }
+
+  async function loadAudioFileIntoSlot(idx, file) {
+    const s = slots[idx];
+    s.fileName = file.name;
+    s.status = "empty";
+    s.errorMsg = "";
+    renderSlots();
+
+    try {
+      ensureAudioContext();
+      const arrayBuf = await file.arrayBuffer();
+      const decoded = await audioCtx.decodeAudioData(arrayBuf);
+      s.audioBuffer = decoded;
+      s.audioDur = decoded.duration;
+      s.duration = Math.max(5, Math.ceil(decoded.duration + 0.5));
+      s.status = "ready";
+      setStatus(`Loaded "${file.name}" into Part ${idx + 1} (${decoded.duration.toFixed(1)}s)`);
+    } catch (err) {
+      s.audioBuffer = null;
+      s.status = "error";
+      s.errorMsg = "Could not decode file. Try MP3/WAV or re-recording.";
+      setStatus(`Error decoding "${file.name}": ${err.message || "Unsupported audio codec"}`);
+    }
+
+    syncTimelineUI();
+    renderSlots();
+  }
+
+  batchInput.addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+    const count = Math.min(6, files.length);
+    for (let i = 0; i < count; i++) {
+      await loadAudioFileIntoSlot(i, files[i]);
+    }
+    batchInput.value = "";
+  });
+
+  function syncTimelineUI() {
+    const total = getTotalDuration();
+    scrubber.max = total.toFixed(2);
+    timeTotal.textContent = formatTime(total);
+    renderChapterPills();
+  }
+
+  function renderChapterPills() {
+    const map = getTimelineMap();
+    chapterPills.innerHTML = "";
+    map.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.className = "chap-pill" + (currentTime >= item.start && currentTime < item.end ? " active" : "");
+      btn.textContent = `Part ${item.idx + 1} (${formatTime(item.start)})`;
+      btn.onclick = () => seekTo(item.start);
+      chapterPills.appendChild(btn);
+    });
+  }
+
+  function updateSlotHighlights() {
+    const cards = slotList.querySelectorAll(".slot-item");
+    cards.forEach((card, i) => {
+      const active = (isPlaying && currentlyPlayingSlotIdx === i) || slots[i].isPreviewing;
+      card.classList.toggle("playing", active);
+    });
+  }
+
+  function renderSlots() {
+    slotList.innerHTML = "";
+    slots.forEach((s, idx) => {
+      const item = document.createElement("div");
+      item.className = "slot-item" + ((isPlaying && currentlyPlayingSlotIdx === idx) || s.isPreviewing ? " playing" : "");
+
+      const badgeClass = s.status === "ready" ? "badge-ready" : s.status === "error" ? "badge-err" : "badge-empty";
+      const badgeText = s.status === "ready"
+        ? `Ready (${s.audioDur.toFixed(1)}s)`
+        : s.status === "error"
+        ? "Codec Error"
+        : "Empty";
+
+      item.innerHTML = `
+        <div class="slot-top">
+          <span class="slot-title">${s.part.title}</span>
+          <span class="badge ${badgeClass}">${badgeText}</span>
         </div>
-        <div id="chapterGrid" class="chapter-grid"></div>
-      </div>
-    </section>
-
-    <!-- RIGHT / BOTTOM COLUMN: CUSTOM VOICEOVER STUDIO & TELEPROMPTER -->
-    <aside class="studio-column">
-      <!-- Custom Voiceover Studio -->
-      <div id="voiceStudioCard" class="panel-card voice-studio-card">
-        <div class="panel-header">
-          <span class="panel-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-              <line x1="12" y1="19" x2="12" y2="23"/>
-              <line x1="8" y1="23" x2="16" y2="23"/>
-            </svg>
-            Your Voiceover Studio
-          </span>
-          <span id="micTimerBadge" style="display:none;font-family:var(--font-mono);font-size:12px;color:#fda4af;font-weight:700;">REC 00:00</span>
+        <div style="font-size:0.76rem; color:#334155; font-weight:600;">
+          ${s.fileName ? `File: ${s.fileName}` : "No file loaded yet"}
         </div>
-
-        <p class="studio-desc">
-          Add your own narration: upload an audio file (<strong>.mp3, .wav, .m4a</strong>) or record your microphone live while reading the script below.
-        </p>
-
-        <!-- Hidden file input triggered cleanly by styled button -->
-        <input id="audioFileInput" type="file" accept="audio/*" hidden />
-
-        <div class="voice-actions-row">
-          <button id="uploadAudioBtn" class="btn-upload" type="button">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-            <span>Upload Audio</span>
+        ${s.errorMsg ? `<div style="font-size:0.75rem; color:#b91c1c;">${s.errorMsg}</div>` : ""}
+        <div class="slot-controls">
+          <label class="file-btn btn-secondary btn-sm">
+            Upload Audio
+            <input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg" data-idx="${idx}" class="single-file-input" />
+          </label>
+          <button class="btn-primary btn-sm preview-btn" data-idx="${idx}" ${s.status !== "ready" ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}>
+            ${s.isPreviewing ? "⏹ Stop" : "▶ Test Audio"}
           </button>
-
-          <button id="recordMicBtn" class="btn-mic" type="button">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="6"/>
-            </svg>
-            <span id="recordMicLabel">Record Mic</span>
-          </button>
+          ${s.status !== "empty" ? `<button class="btn-danger btn-sm clear-btn" data-idx="${idx}">Clear</button>` : ""}
         </div>
-
-        <!-- Loaded Voiceover Track Controls -->
-        <div id="trackBox" class="track-box">
-          <div class="track-top">
-            <div class="track-info">
-              <span class="track-dot"></span>
-              <span id="trackName" class="track-name">voiceover.mp3</span>
-            </div>
-            <span id="trackDuration" class="track-dur">00:00</span>
-          </div>
-
-          <div class="track-controls">
-            <div class="vol-group">
-              <span>Vol</span>
-              <input id="volumeSlider" type="range" min="0" max="1.5" step="0.05" value="1" aria-label="Voiceover Volume" />
-              <span id="volumeValue" class="vol-val">100%</span>
-            </div>
-
-            <div class="track-mini-btns">
-              <button id="downloadAudioBtn" class="btn-mini" type="button" style="display:none;">Download Audio</button>
-              <button id="removeAudioBtn" class="btn-mini btn-danger" type="button">Remove</button>
-            </div>
-          </div>
+        <div class="slot-vol">
+          <span>Part Volume:</span>
+          <input type="range" min="0" max="2" step="0.05" value="${s.volume}" data-idx="${idx}" class="slot-vol-slider" />
+          <span class="slot-vol-val" style="min-width:38px; text-align:right; font-weight:700;">${Math.round(s.volume * 100)}%</span>
         </div>
-      </div>
-
-      <!-- Live Script Teleprompter -->
-      <div class="panel-card">
-        <div class="panel-header">
-          <span class="panel-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" y1="13" x2="8" y2="13"/>
-              <line x1="16" y1="17" x2="8" y2="17"/>
-            </svg>
-            Script Teleprompter
-          </span>
-          <div class="teleprompter-tabs">
-            <button id="tabCurrentBtn" class="tab-btn active" type="button">Current</button>
-            <button id="tabAllBtn" class="tab-btn" type="button">All 6 Parts</button>
-          </div>
-        </div>
-
-        <div id="scriptScrollArea" class="script-scroll-area"></div>
-      </div>
-    </aside>
-  </main>
-
-  <!-- Hidden HTML5 Audio Player for Voiceover Sync -->
-  <audio id="voiceAudioEl" preload="auto"></audio>
-
-  <!-- Floating Toast Banner -->
-  <div id="toastBanner" class="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    (function () {
-      "use strict";
-
-      /* ========================================================================
-         1. COMPLETE 6-PART TOK PRESENTATION DATA (180 SECONDS TOTAL)
-         ======================================================================== */
-      const TOTAL_DURATION = 180; // 3 minutes (30s per part)
-
-      const CHAPTERS = [
-        {
-          id: 1,
-          start: 0,
-          end: 30,
-          shortTitle: "Introduction",
-          slideTitle: "The Billionaire Dilemma: Philanthropy or PR?",
-          accent: "#38bdf8",
-          bgTop: "#091326",
-          bgBottom: "#0f1e3a",
-          script:
-            "Imagine a billionaire builds a state-of-the-art children's hospital. The headlines praise her generosity, and she is hailed as a hero. But this raises a critical question: Why was there no hospital there in the first place? If the community needed it so badly, why did the government fail to provide it? This is our dilemma: Is this donation a true act of kindness, or is it a way to look good while ignoring the systemic failures that created the need?",
-          captions: [
-            { t0: 0.0, t1: 4.5, text: "Imagine a billionaire builds a state-of-the-art children's hospital." },
-            { t0: 4.5, t1: 8.8, text: "The headlines praise her generosity, and she is hailed as a hero." },
-            { t0: 8.8, t1: 13.5, text: "But this raises a critical question: Why was there no hospital there in the first place?" },
-            { t0: 13.5, t1: 18.8, text: "If the community needed it so badly, why did the government fail to provide it?" },
-            { t0: 18.8, t1: 24.2, text: "This is our dilemma: Is this donation a true act of kindness," },
-            { t0: 24.2, t1: 30.0, text: "or a way to look good while ignoring the systemic failures that created the need?" }
-          ]
-        },
-        {
-          id: 2,
-          start: 30,
-          end: 60,
-          shortTitle: "The Dilemma Explained",
-          slideTitle: "The Mechanism: Whole Loaf vs. Crumbs",
-          accent: "#fbbf24",
-          bgTop: "#17121e",
-          bgBottom: "#251a2e",
-          script:
-            "Here is the mechanism at play. Often, vast wealth is accumulated by minimizing costs—paying low wages and avoiding taxes—while utilizing public infrastructure like roads and the internet. Then, a fraction of that wealth is donated back to a cause the billionaire chooses. They decide what matters, not the community. The dilemma is stark: Should we praise someone for giving back crumbs, when they effectively took the whole loaf?",
-          captions: [
-            { t0: 30.0, t1: 33.2, text: "Here is the mechanism at play." },
-            { t0: 33.2, t1: 39.5, text: "Often, vast wealth is accumulated by minimizing costs—paying low wages and avoiding taxes—" },
-            { t0: 39.5, t1: 44.5, text: "while utilizing public infrastructure like roads and the internet." },
-            { t0: 44.5, t1: 50.0, text: "Then, a fraction of that wealth is donated back to a cause the billionaire chooses." },
-            { t0: 50.0, t1: 53.5, text: "They decide what matters, not the community." },
-            { t0: 53.5, t1: 60.0, text: "Should we praise someone for giving back crumbs, when they effectively took the whole loaf?" }
-          ]
-        },
-        {
-          id: 3,
-          start: 60,
-          end: 90,
-          shortTitle: "Utilitarianism",
-          slideTitle: "Utilitarianism: The Greatest Good",
-          accent: "#34d399",
-          bgTop: "#081c18",
-          bgBottom: "#102d27",
-          script:
-            "Let's look at this through Utilitarianism. This theory argues that the moral choice is simply the one that produces the greatest good for the greatest number. From this perspective, the billionaire’s hospital is undeniably good because it saves lives. The result justifies the method. However, the danger lies in the side effect: if we focus only on the immediate 'good' of the hospital, we might stop asking hard questions about the unfair system that allowed such extreme wealth inequality to exist in the first place.",
-          captions: [
-            { t0: 60.0, t1: 63.5, text: "Let's look at this through Utilitarianism." },
-            { t0: 63.5, t1: 69.2, text: "This theory argues the moral choice produces the greatest good for the greatest number." },
-            { t0: 69.2, t1: 74.8, text: "From this perspective, the billionaire's hospital is undeniably good because it saves lives." },
-            { t0: 74.8, t1: 78.2, text: "The result justifies the method." },
-            { t0: 78.2, t1: 84.0, text: "However, if we focus only on the immediate 'good' of the hospital," },
-            { t0: 84.0, t1: 90.0, text: "we stop questioning the unfair system that allowed extreme wealth inequality to exist." }
-          ]
-        },
-        {
-          id: 4,
-          start: 90,
-          end: 120,
-          shortTitle: "Kantian Ethics",
-          slideTitle: "Immanuel Kant: Duty Over Consequence",
-          accent: "#a78bfa",
-          bgTop: "#131026",
-          bgBottom: "#201b3d",
-          script:
-            "Immanuel Kant would disagree. He believed in 'Deontology'—doing the right thing because it is your duty, regardless of the outcome. Kant would argue that the billionaire has a moral duty to pay fair wages and taxes before donating. Giving money to look generous is not truly moral if it stems from selfishness. True morality isn't about donating leftover cash; it is about paying your fair share so the government can build ten hospitals instead of just one.",
-          captions: [
-            { t0: 90.0, t1: 93.2, text: "Immanuel Kant would disagree." },
-            { t0: 93.2, t1: 98.8, text: "He believed in 'Deontology'—doing the right thing because it is your duty, regardless of outcome." },
-            { t0: 98.8, t1: 104.2, text: "Kant would argue the billionaire has a moral duty to pay fair wages and taxes before donating." },
-            { t0: 104.2, t1: 109.5, text: "Giving money to look generous is not truly moral if it stems from selfishness." },
-            { t0: 109.5, t1: 114.5, text: "True morality isn't about donating leftover cash;" },
-            { t0: 114.5, t1: 120.0, text: "it is paying your fair share so the government can build ten hospitals instead of just one." }
-          ]
-        },
-        {
-          id: 5,
-          start: 120,
-          end: 150,
-          shortTitle: "Analysis & Reflection",
-          slideTitle: "Power, Governance & Democracy",
-          accent: "#fb7185",
-          bgTop: "#1e1018",
-          bgBottom: "#301725",
-          script:
-            "This brings me to my personal reflection. What worries me is the transfer of power. When billionaires fund public necessities, they effectively get to play government. They decide which problems are 'worthy' of solving. But in a democracy, shouldn't the community decide how resources are allocated through voting and taxation? If we accept billionaire philanthropy as the solution, we are accepting a system where a select few hold disproportionate power over the public good.",
-          captions: [
-            { t0: 120.0, t1: 124.5, text: "This brings me to my personal reflection. What worries me is the transfer of power." },
-            { t0: 124.5, t1: 129.8, text: "When billionaires fund public necessities, they effectively get to play government." },
-            { t0: 129.8, t1: 134.0, text: "They decide which problems are 'worthy' of solving." },
-            { t0: 134.0, t1: 140.2, text: "In a democracy, shouldn't the community decide how resources are allocated via voting and taxes?" },
-            { t0: 140.2, t1: 145.0, text: "If we accept billionaire philanthropy as the solution," },
-            { t0: 145.0, t1: 150.0, text: "we accept a system where a select few hold disproportionate power over the public good." }
-          ]
-        },
-        {
-          id: 6,
-          start: 150,
-          end: 180,
-          shortTitle: "Conclusion",
-          slideTitle: "The Real Question",
-          accent: "#38bdf8",
-          bgTop: "#091426",
-          bgBottom: "#112442",
-          script:
-            "In TOK, we must ask: Who benefits, and who decides? The real question isn't whether this specific billionaire is generous. The real question is: Why do we rely on billionaires to fix problems that governments should be solving? We need to stop asking if the donation is good, and start asking why the system requires it at all. Thank you.",
-          captions: [
-            { t0: 150.0, t1: 154.8, text: "In TOK, we must ask: Who benefits, and who decides?" },
-            { t0: 154.8, t1: 159.5, text: "The real question isn't whether this specific billionaire is generous." },
-            { t0: 159.5, t1: 165.5, text: "The real question is: Why do we rely on billionaires to fix problems governments should solve?" },
-            { t0: 165.5, t1: 173.5, text: "We need to stop asking if the donation is good, and start asking why the system requires it at all." },
-            { t0: 173.5, t1: 180.0, text: "Thank you." }
-          ]
-        }
-      ];
-
-      /* ========================================================================
-         2. DOM ELEMENT REFERENCES & STATE
-         ======================================================================== */
-      const canvas = document.getElementById("videoCanvas");
-      const ctx = canvas.getContext("2d");
-      const canvasWrapper = document.getElementById("canvasWrapper");
-      const stageHint = document.getElementById("stageHint");
-
-      const timelineSlider = document.getElementById("timelineSlider");
-      const timeDisplay = document.getElementById("timeDisplay");
-      const playPauseBtn = document.getElementById("playPauseBtn");
-      const playPauseLabel = document.getElementById("playPauseLabel");
-      const playIcon = document.getElementById("playIcon");
-      const back5Btn = document.getElementById("back5Btn");
-      const fwd5Btn = document.getElementById("fwd5Btn");
-      const ccToggleBtn = document.getElementById("ccToggleBtn");
-      const restartBtn = document.getElementById("restartBtn");
-
-      const chapterGrid = document.getElementById("chapterGrid");
-      const activeChapterIndicator = document.getElementById("activeChapterIndicator");
-
-      // Voiceover Studio Elements
-      const voiceStudioCard = document.getElementById("voiceStudioCard");
-      const audioFileInput = document.getElementById("audioFileInput");
-      const uploadAudioBtn = document.getElementById("uploadAudioBtn");
-      const recordMicBtn = document.getElementById("recordMicBtn");
-      const recordMicLabel = document.getElementById("recordMicLabel");
-      const micTimerBadge = document.getElementById("micTimerBadge");
-      const trackBox = document.getElementById("trackBox");
-      const trackName = document.getElementById("trackName");
-      const trackDuration = document.getElementById("trackDuration");
-      const volumeSlider = document.getElementById("volumeSlider");
-      const volumeValue = document.getElementById("volumeValue");
-      const downloadAudioBtn = document.getElementById("downloadAudioBtn");
-      const removeAudioBtn = document.getElementById("removeAudioBtn");
-      const voiceAudioEl = document.getElementById("voiceAudioEl");
-
-      // Teleprompter Elements
-      const tabCurrentBtn = document.getElementById("tabCurrentBtn");
-      const tabAllBtn = document.getElementById("tabAllBtn");
-      const scriptScrollArea = document.getElementById("scriptScrollArea");
-
-      // Export Elements
-      const exportBtn = document.getElementById("exportBtn");
-      const exportBtnLabel = document.getElementById("exportBtnLabel");
-      const exportBanner = document.getElementById("exportBanner");
-      const exportStatusText = document.getElementById("exportStatusText");
-      const stopExportNowBtn = document.getElementById("stopExportNowBtn");
-      const toastBanner = document.getElementById("toastBanner");
-
-      // Playback State
-      let currentTime = 0;
-      let isPlaying = false;
-      let lastTickTime = null;
-      let showCaptions = true;
-      let teleprompterMode = "current"; // "current" | "all"
-      let lastRenderedChapterId = -1;
-
-      // Custom Voiceover State
-      let hasVoiceTrack = false;
-      let voiceBlobUrl = null;
-      let audioCtx = null;
-      let mediaElementSrc = null;
-      let gainNode = null;
-      let audioDestNode = null;
-
-      // Mic Recording State
-      let isMicRecording = false;
-      let micRecorder = null;
-      let micStream = null;
-      let micChunks = [];
-      let micStartTime = 0;
-      let micTimerInterval = null;
-
-      // Video Export State
-      let isExporting = false;
-      let videoRecorder = null;
-      let videoChunks = [];
-
-      // Ambient Particles
-      const particles = Array.from({ length: 34 }, (_, i) => ({
-        x: (i * 197) % 1280,
-        y: (i * 113) % 720,
-        r: 1.5 + (i % 3),
-        speedX: ((i % 5) - 2) * 0.14,
-        speedY: -0.15 - (i % 4) * 0.08,
-        alpha: 0.12 + (i % 5) * 0.05
-      }));
-
-      /* ========================================================================
-         3. UTILITY HELPERS
-         ======================================================================== */
-      function formatTime(sec) {
-        const s = Math.max(0, Math.floor(sec));
-        const mins = Math.floor(s / 60);
-        const rem = s % 60;
-        return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
-      }
-
-      let toastTimer = null;
-      function showToast(msg) {
-        toastBanner.textContent = msg;
-        toastBanner.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastBanner.classList.remove("show");
-        }, 4200);
-      }
-
-      function getCurrentChapter(t) {
-        const idx = Math.min(CHAPTERS.length - 1, Math.max(0, Math.floor(t / 30)));
-        return CHAPTERS[idx];
-      }
-
-      function clamp(val, min, max) {
-        return Math.max(min, Math.min(max, val));
-      }
-
-      function easeOutCubic(x) {
-        return 1 - Math.pow(1 - clamp(x, 0, 1), 3);
-      }
-
-      /* ========================================================================
-         4. BUILD CHAPTER BUTTONS & TELEPROMPTER UI
-         ======================================================================== */
-      function buildChapterGrid() {
-        chapterGrid.innerHTML = "";
-        CHAPTERS.forEach((ch) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chapter-btn";
-          btn.dataset.id = String(ch.id);
-          btn.innerHTML = `
-            <div class="chapter-meta">
-              <span>PART ${ch.id}</span>
-              <span>${formatTime(ch.start)}–${formatTime(ch.end)}</span>
-            </div>
-            <div class="chapter-name">${ch.shortTitle}</div>
-          `;
-          btn.addEventListener("click", () => {
-            seekTo(ch.start);
-            if (!isPlaying) startPlay();
-          });
-          chapterGrid.appendChild(btn);
-        });
-      }
-
-      function renderTeleprompter(activeChapter) {
-        const list = teleprompterMode === "current" ? [activeChapter] : CHAPTERS;
-        scriptScrollArea.innerHTML = list
-          .map((ch) => {
-            const isActive = ch.id === activeChapter.id;
-            return `
-              <div class="script-block ${isActive ? "active" : ""}" data-script-id="${ch.id}">
-                <div class="script-block-head">
-                  <span>Part ${ch.id}: ${ch.shortTitle}</span>
-                  <span>${formatTime(ch.start)} – ${formatTime(ch.end)}</span>
-                </div>
-                <p class="script-block-body">"${ch.script}"</p>
-              </div>
-            `;
-          })
-          .join("");
-      }
-
-      /* ========================================================================
-         5. WEB AUDIO ROUTING & CUSTOM VOICEOVER STUDIO
-         ======================================================================== */
-      function initAudioRouting() {
-        try {
-          if (!audioCtx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) {
-              audioCtx = new AudioCtx();
-              audioDestNode = audioCtx.createMediaStreamDestination();
-            }
-          }
-          if (audioCtx && audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-          if (audioCtx && !mediaElementSrc) {
-            mediaElementSrc = audioCtx.createMediaElementSource(voiceAudioEl);
-            gainNode = audioCtx.createGain();
-            gainNode.gain.value = parseFloat(volumeSlider.value) || 1;
-            mediaElementSrc.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            if (audioDestNode) {
-              gainNode.connect(audioDestNode);
-            }
-          }
-        } catch (err) {
-          // Fallback to native HTMLAudioElement volume if WebAudio is restricted
-        }
-      }
-
-      function loadVoiceFile(blobOrFile, labelName, isRecordedFromMic) {
-        if (!blobOrFile) return;
-        if (voiceBlobUrl) {
-          URL.revokeObjectURL(voiceBlobUrl);
-        }
-        voiceBlobUrl = URL.createObjectURL(blobOrFile);
-        voiceAudioEl.src = voiceBlobUrl;
-        hasVoiceTrack = true;
-
-        trackName.textContent = labelName;
-        trackBox.classList.add("visible");
-
-        if (isRecordedFromMic) {
-          downloadAudioBtn.style.display = "inline-flex";
-          downloadAudioBtn.onclick = () => {
-            const a = document.createElement("a");
-            a.href = voiceBlobUrl;
-            a.download = labelName;
-            a.click();
-          };
-        } else {
-          downloadAudioBtn.style.display = "none";
-        }
-
-        voiceAudioEl.onloadedmetadata = () => {
-          const d = isFinite(voiceAudioEl.duration) ? voiceAudioEl.duration : 0;
-          trackDuration.textContent = formatTime(d);
-          syncVoiceToTimeline(true);
-        };
-
-        showToast("Voiceover loaded: " + labelName);
-      }
-
-      function removeVoiceTrack() {
-        hasVoiceTrack = false;
-        voiceAudioEl.pause();
-        voiceAudioEl.removeAttribute("src");
-        voiceAudioEl.load();
-        if (voiceBlobUrl) {
-          URL.revokeObjectURL(voiceBlobUrl);
-          voiceBlobUrl = null;
-        }
-        trackBox.classList.remove("visible");
-        downloadAudioBtn.style.display = "none";
-        audioFileInput.value = "";
-        showToast("Voiceover removed.");
-      }
-
-      function syncVoiceToTimeline(forceSeek) {
-        if (!hasVoiceTrack) return;
-        const dur = voiceAudioEl.duration;
-        if (!isFinite(dur) || dur <= 0) return;
-
-        if (currentTime >= dur) {
-          if (!voiceAudioEl.paused) voiceAudioEl.pause();
-          return;
-        }
-
-        if (forceSeek || Math.abs(voiceAudioEl.currentTime - currentTime) > 0.3) {
-          voiceAudioEl.currentTime = currentTime;
-        }
-
-        if (isPlaying && voiceAudioEl.paused) {
-          initAudioRouting();
-          voiceAudioEl.play().catch(() => {});
-        } else if (!isPlaying && !voiceAudioEl.paused) {
-          voiceAudioEl.pause();
-        }
-      }
-
-      async function toggleMicRecording() {
-        if (isMicRecording) {
-          // Stop recording
-          isMicRecording = false;
-          clearInterval(micTimerInterval);
-          micTimerBadge.style.display = "none";
-          recordMicBtn.classList.remove("recording");
-          recordMicLabel.textContent = "Record Mic";
-          if (micRecorder && micRecorder.state !== "inactive") {
-            micRecorder.stop();
-          }
-          pausePlay();
-          return;
-        }
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast("Microphone recording is not supported in this browser.");
-          return;
-        }
-
-        try {
-          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        } catch (err) {
-          showToast("Microphone permission denied or unavailable.");
-          return;
-        }
-
-        micChunks = [];
-        const mimeOptions = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
-        const chosenMime =
-          window.MediaRecorder ? mimeOptions.find((m) => MediaRecorder.isTypeSupported(m)) || "" : "";
-
-        try {
-          micRecorder = chosenMime
-            ? new MediaRecorder(micStream, { mimeType: chosenMime })
-            : new MediaRecorder(micStream);
-        } catch (e) {
-          showToast("Could not start microphone recorder on this device.");
-          return;
-        }
-
-        micRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) micChunks.push(e.data);
-        };
-
-        micRecorder.onstop = () => {
-          if (micStream) {
-            micStream.getTracks().forEach((t) => t.stop());
-            micStream = null;
-          }
-          const ext = (micRecorder.mimeType || "").includes("mp4") ? "m4a" : "webm";
-          const blob = new Blob(micChunks, { type: micRecorder.mimeType || "audio/webm" });
-          loadVoiceFile(blob, "TOK_Voiceover_Recording." + ext, true);
-        };
-
-        if (hasVoiceTrack) removeVoiceTrack();
-        if (currentTime >= TOTAL_DURATION) currentTime = 0;
-
-        isMicRecording = true;
-        micStartTime = Date.now();
-        recordMicBtn.classList.add("recording");
-        recordMicLabel.textContent = "Stop Recording";
-        micTimerBadge.style.display = "inline-block";
-        micTimerBadge.textContent = "REC 00:00";
-
-        micTimerInterval = setInterval(() => {
-          const elapsed = (Date.now() - micStartTime) / 1000;
-          micTimerBadge.textContent = "REC " + formatTime(elapsed);
-        }, 250);
-
-        micRecorder.start(250);
-        startPlay();
-        showToast("Recording mic live — read the Script Teleprompter below!");
-      }
-
-      /* ========================================================================
-         6. CUSTOM 1280x720 HD VECTOR CANVAS RENDERER (ALL 6 CHAPTERS)
-         ======================================================================== */
-      function drawRoundedRect(x, y, w, h, r) {
-        const radius = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.arcTo(x + w, y, x + w, y + h, radius);
-        ctx.arcTo(x + w, y + h, x, y + h, radius);
-        ctx.arcTo(x, y + h, x, y, radius);
-        ctx.arcTo(x, y, x + w, y, radius);
-        ctx.closePath();
-      }
-
-      function wrapCanvasText(text, maxWidth, font) {
-        ctx.font = font;
-        const words = text.split(" ");
-        const lines = [];
-        let line = "";
-        for (let i = 0; i < words.length; i++) {
-          const test = line ? line + " " + words[i] : words[i];
-          if (ctx.measureText(test).width > maxWidth && line) {
-            lines.push(line);
-            line = words[i];
-          } else {
-            line = test;
-          }
-        }
-        if (line) lines.push(line);
-        return lines;
-      }
-
-      // PART 1 VISUAL: Modern Children's Hospital Blueprint vs. Systemic Question Marks
-      function drawScene1(localT, tGlobal) {
-        const intro = easeOutCubic(localT / 1.4);
-
-        // Spotlight beams
-        ctx.save();
-        const beamAngle = Math.sin(tGlobal * 0.9) * 0.08;
-        ctx.translate(640, 680);
-        ctx.rotate(beamAngle);
-        const beamGrad = ctx.createLinearGradient(0, 0, 0, -560);
-        beamGrad.addColorStop(0, "rgba(56, 189, 248, 0.22)");
-        beamGrad.addColorStop(1, "rgba(56, 189, 248, 0.0)");
-        ctx.fillStyle = beamGrad;
-        ctx.beginPath();
-        ctx.moveTo(-90, 0);
-        ctx.lineTo(-320, -560);
-        ctx.lineTo(320, -560);
-        ctx.lineTo(90, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
-        // Title Block (Top Center)
-        ctx.save();
-        ctx.globalAlpha = intro;
-        ctx.fillStyle = "#38bdf8";
-        ctx.font = "700 18px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("THEORY OF KNOWLEDGE • ETHICS & POWER", 640, 118);
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "800 44px sans-serif";
-        ctx.fillText("The Billionaire Dilemma:", 640, 172);
-
-        ctx.fillStyle = "#fbbf24";
-        ctx.font = "800 44px sans-serif";
-        ctx.fillText("Philanthropy or PR?", 640, 224);
-        ctx.restore();
-
-        // Centerpiece: Rising Modern Children's Hospital Graphic
-        const rise = easeOutCubic((localT - 0.3) / 1.8);
-        const baseY = 535;
-        const bldgH = 220 * rise;
-
-        ctx.save();
-        // Ground platform
-        ctx.fillStyle = "#1e293b";
-        drawRoundedRect(380, baseY, 520, 14, 7);
-        ctx.fill();
-
-        if (rise > 0.02) {
-          // Left & Right Wings
-          ctx.fillStyle = "#0f294a";
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = 2.5;
-          drawRoundedRect(410, baseY - bldgH * 0.72, 130, bldgH * 0.72, 8);
-          ctx.fill();
-          ctx.stroke();
-
-          drawRoundedRect(740, baseY - bldgH * 0.72, 130, bldgH * 0.72, 8);
-          ctx.fill();
-          ctx.stroke();
-
-          // Center Main Tower
-          ctx.fillStyle = "#153863";
-          drawRoundedRect(530, baseY - bldgH, 220, bldgH, 10);
-          ctx.fill();
-          ctx.stroke();
-
-          // Glowing Medical Cross Badge
-          if (rise > 0.65) {
-            const crossAlpha = clamp((rise - 0.65) / 0.35, 0, 1);
-            ctx.globalAlpha = crossAlpha;
-            ctx.fillStyle = "#f43f5e";
-            ctx.beginPath();
-            ctx.arc(640, baseY - bldgH + 54, 28, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(634, baseY - bldgH + 38, 12, 32);
-            ctx.fillRect(624, baseY - bldgH + 48, 32, 12);
-
-            // Hospital Windows
-            ctx.fillStyle = "rgba(186, 230, 253, 0.75)";
-            for (let row = 0; row < 3; row++) {
-              for (let col = 0; col < 3; col++) {
-                ctx.fillRect(560 + col * 62, baseY - bldgH + 102 + row * 34, 36, 18);
-              }
-            }
-          }
-        }
-        ctx.restore();
-
-        // Floating Question Marks & Headlines Contrast
-        const floatY = Math.sin(tGlobal * 2.2) * 8;
-        ctx.save();
-        ctx.textAlign = "center";
-
-        // Left Pill: Media Praise
-        ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
-        ctx.strokeStyle = "#10b981";
-        ctx.lineWidth = 2;
-        drawRoundedRect(130, 310 + floatY, 220, 86, 14);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#6ee7b7";
-        ctx.font = "700 15px sans-serif";
-        ctx.fillText("HEADLINES PRAISE", 240, 344 + floatY);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "800 20px sans-serif";
-        ctx.fillText('"Hailed as a Hero"', 240, 374 + floatY);
-
-        // Right Pill: Critical TOK Question
-        ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
-        ctx.strokeStyle = "#f59e0b";
-        drawRoundedRect(930, 310 - floatY, 220, 86, 14);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#fcd34d";
-        ctx.font = "700 15px sans-serif";
-        ctx.fillText("CRITICAL QUESTION", 1040, 344 - floatY);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "800 20px sans-serif";
-        ctx.fillText("Why the State Gap?", 1040, 374 - floatY);
-        ctx.restore();
-      }
-
-      // PART 2 VISUAL: Giant Golden Piggy Bank ("BILLIONAIRE") vs. Crumbling Public School
-      function drawScene2(localT, tGlobal) {
-        // Header
-        ctx.save();
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#fbbf24";
-        ctx.font = "800 36px sans-serif";
-        ctx.fillText("The Mechanism: Whole Loaf vs. Crumbs", 640, 112);
-        ctx.restore();
-
-        // Left: Giant Golden Piggy Bank ("BILLIONAIRE")
-        const pulse = 1 + Math.sin(tGlobal * 2.4) * 0.015;
-        ctx.save();
-        ctx.translate(360, 370);
-        ctx.scale(pulse, pulse);
-
-        // Piggy Legs
-        ctx.fillStyle = "#d97706";
-        drawRoundedRect(-110, 95, 36, 48, 8);
-        ctx.fill();
-        drawRoundedRect(55, 95, 36, 48, 8);
-        ctx.fill();
-
-        // Piggy Body
-        const pigGrad = ctx.createRadialGradient(-30, -30, 20, 0, 0, 175);
-        pigGrad.addColorStop(0, "#fde68a");
-        pigGrad.addColorStop(0.55, "#f59e0b");
-        pigGrad.addColorStop(1, "#b45309");
-        ctx.fillStyle = pigGrad;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 165, 125, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = "#fef3c7";
-        ctx.stroke();
-
-        // Snout
-        ctx.fillStyle = "#fbbf24";
-        drawRoundedRect(142, -26, 36, 56, 14);
-        ctx.fill();
-        ctx.stroke();
-
-        // Ear & Eye
-        ctx.beginPath();
-        ctx.moveTo(65, -95);
-        ctx.lineTo(105, -142);
-        ctx.lineTo(122, -82);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#1e293b";
-        ctx.beginPath();
-        ctx.arc(98, -32, 9, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Coin Slot on Top
-        ctx.fillStyle = "#451a03";
-        drawRoundedRect(-44, -124, 88, 12, 6);
-        ctx.fill();
-
-        // Label on Piggy Bank
-        ctx.fillStyle = "#451a03";
-        ctx.font = "900 28px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("BILLIONAIRE", 0, 10);
-        ctx.font = "700 15px sans-serif";
-        ctx.fillText("Low Wages • Tax Avoidance", 0, 36);
-        ctx.restore();
-
-        // Falling gold coins INTO piggy bank
-        for (let i = 0; i < 3; i++) {
-          const drop = ((tGlobal * 1.4 + i * 0.33) % 1);
-          const cy = 145 + drop * 95;
-          ctx.save();
-          ctx.globalAlpha = 1 - drop * 0.6;
-          ctx.fillStyle = "#fde047";
-          ctx.strokeStyle = "#b45309";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(360 + (i - 1) * 26, cy, 13, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = "#78350f";
-          ctx.font = "800 14px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("$", 360 + (i - 1) * 26, cy + 5);
-          ctx.restore();
-        }
-
-        // Right: Crumbling Public Schoolhouse
-        ctx.save();
-        ctx.translate(935, 395);
-
-        // Tilted weathered roof
-        ctx.fillStyle = "#475569";
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(-135, -35);
-        ctx.lineTo(0, -112);
-        ctx.lineTo(135, -24);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // School Building Body
-        ctx.fillStyle = "#334155";
-        drawRoundedRect(-115, -35, 230, 145, 6);
-        ctx.fill();
-        ctx.stroke();
-
-        // Cracks in wall
-        ctx.strokeStyle = "#0f172a";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(-65, -35);
-        ctx.lineTo(-48, 8);
-        ctx.lineTo(-70, 42);
-        ctx.lineTo(-52, 85);
-        ctx.moveTo(60, 110);
-        ctx.lineTo(44, 65);
-        ctx.lineTo(68, 30);
-        ctx.stroke();
-
-        // Boarded Windows
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(-85, -5, 48, 42);
-        ctx.fillRect(37, -5, 48, 42);
-        ctx.strokeStyle = "#d97706";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-90, -2);
-        ctx.lineTo(-32, 32);
-        ctx.moveTo(32, 32);
-        ctx.lineTo(90, -2);
-        ctx.stroke();
-
-        // Label
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "800 18px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("PUBLIC SCHOOL", 0, 74);
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "600 14px sans-serif";
-        ctx.fillText("Underfunded Infrastructure", 0, 96);
-        ctx.restore();
-
-        // Tiny "Crumbs" Coin Arc from Piggy Bank to Public Sector
-        const arcProg = (tGlobal * 0.65) % 1;
-        const crumbX = 535 + arcProg * 270;
-        const crumbY = 340 - Math.sin(arcProg * Math.PI) * 95;
-        ctx.save();
-        ctx.strokeStyle = "rgba(251, 191, 36, 0.35)";
-        ctx.setLineDash([6, 6]);
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(535, 340);
-        ctx.quadraticCurveTo(670, 220, 805, 340);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = "#fde047";
-        ctx.beginPath();
-        ctx.arc(crumbX, crumbY, 9, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#fcd34d";
-        ctx.font = "700 15px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText('Tiny Donation ("Crumbs")', 670, 232);
-        ctx.restore();
-      }
-
-      // PART 3 VISUAL: Utilitarianism — The Greatest Good vs. Systemic Inequality
-      function drawScene3(localT, tGlobal) {
-        ctx.save();
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#34d399";
-        ctx.font = "800 38px sans-serif";
-        ctx.fillText("Utilitarianism: The Greatest Good", 640, 115);
-        ctx.fillStyle = "#a7f3d0";
-        ctx.font = "600 18px sans-serif";
-        ctx.fillText("Consequentialism: Does the outcome justify the means?", 640, 148);
-        ctx.restore();
-
-        // Left: Animated Balance Scale
-        const tilt = Math.sin(tGlobal * 1.6) * 0.14 - 0.08;
-        ctx.save();
-        ctx.translate(380, 390);
-
-        // Stand
-        ctx.fillStyle = "#334155";
-        drawRoundedRect(-85, 115, 170, 18, 8);
-        ctx.fill();
-        ctx.fillRect(-8, -110, 16, 225);
-
-        // Beam
-        ctx.save();
-        ctx.translate(0, -100);
-        ctx.rotate(tilt);
-        ctx.fillStyle = "#34d399";
-        drawRoundedRect(-165, -7, 330, 14, 7);
-        ctx.fill();
-
-        // Left Pan: Lives Saved (Hospital Heart)
-        ctx.save();
-        ctx.translate(-145, 7);
-        ctx.rotate(-tilt);
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(-35, 65);
-        ctx.moveTo(0, 0);
-        ctx.lineTo(35, 65);
-        ctx.stroke();
-
-        ctx.fillStyle = "#10b981";
-        drawRoundedRect(-55, 65, 110, 44, 10);
-        ctx.fill();
-        ctx.fillStyle = "#022c22";
-        ctx.font = "800 14px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("LIVES SAVED", 0, 92);
-        ctx.restore();
-
-        // Right Pan: Tax Cuts / Inequality
-        ctx.save();
-        ctx.translate(145, 7);
-        ctx.rotate(-tilt);
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(-35, 65);
-        ctx.moveTo(0, 0);
-        ctx.lineTo(35, 65);
-        ctx.stroke();
-
-        ctx.fillStyle = "#f43f5e";
-        drawRoundedRect(-55, 65, 110, 44, 10);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "800 14px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("INEQUALITY", 0, 92);
-        ctx.restore();
-
-        ctx.restore(); // end beam
-        ctx.restore();
-
-        // Right Card: Side Effect Warning Graph
-        ctx.save();
-        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-        ctx.strokeStyle = "#34d399";
-        ctx.lineWidth = 2;
-        drawRoundedRect(650, 215, 490, 305, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "800 22px sans-serif";
-        ctx.textAlign = "left";
-        ctx.fillText("The Utilitarian Blind Spot", 682, 260);
-
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "500 16px sans-serif";
-        ctx.fillText("• Immediate utility: Sick children receive care.", 682, 296);
-        ctx.fillText("• Hidden side effect: Normalizes extreme wealth gaps.", 682, 326);
-
-        // Rising Inequality Curve inside box
-        const chartX = 685;
-        const chartY = 485;
-        ctx.strokeStyle = "#475569";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(chartX, 360);
-        ctx.lineTo(chartX, chartY);
-        ctx.lineTo(1100, chartY);
-        ctx.stroke();
-
-        const prog = easeOutCubic((localT - 1.0) / 3.0);
-        ctx.strokeStyle = "#f43f5e";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(chartX, chartY - 12);
-        const endX = chartX + 405 * prog;
-        ctx.quadraticCurveTo(chartX + 220 * prog, chartY - 22 * prog, endX, chartY - 115 * prog);
-        ctx.stroke();
-
-        ctx.fillStyle = "#fda4af";
-        ctx.font = "700 14px sans-serif";
-        ctx.fillText("Systemic Wealth Gap Over Time ↑", 835, 382);
-        ctx.restore();
-      }
-
-      // PART 4 VISUAL: Portrait of Immanuel Kant + "Duty Over Consequence" + 1 vs 10 Hospitals
-      function drawScene4(localT, tGlobal) {
-        ctx.save();
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#a78bfa";
-        ctx.font = "800 38px sans-serif";
-        ctx.fillText("Kantian Ethics: Duty Over Consequence", 640, 112);
-        ctx.restore();
-
-        // Left: Stylized Vector Portrait Card of Immanuel Kant
-        ctx.save();
-        ctx.fillStyle = "#1c1836";
-        ctx.strokeStyle = "#8b5cf6";
-        ctx.lineWidth = 2.5;
-        drawRoundedRect(140, 175, 340, 360, 18);
-        ctx.fill();
-        ctx.stroke();
-
-        // Portrait Center (310, 325)
-        ctx.translate(310, 325);
-
-        // 18th-century Coat & White Cravat
-        ctx.fillStyle = "#312e81";
-        ctx.beginPath();
-        ctx.moveTo(-105, 145);
-        ctx.quadraticCurveTo(-95, 65, 0, 62);
-        ctx.quadraticCurveTo(95, 65, 105, 145);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.beginPath();
-        ctx.moveTo(-22, 62);
-        ctx.lineTo(22, 62);
-        ctx.lineTo(14, 128);
-        ctx.lineTo(0, 116);
-        ctx.lineTo(-14, 128);
-        ctx.closePath();
-        ctx.fill();
-
-        // Powdered Wig Curls
-        ctx.fillStyle = "#e2e8f0";
-        ctx.beginPath();
-        ctx.arc(0, -32, 68, Math.PI, 0);
-        ctx.arc(-62, 0, 26, 0, Math.PI * 2);
-        ctx.arc(62, 0, 26, 0, Math.PI * 2);
-        ctx.arc(-66, 30, 22, 0, Math.PI * 2);
-        ctx.arc(66, 30, 22, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Face
-        ctx.fillStyle = "#fde68a";
-        ctx.beginPath();
-        ctx.ellipse(0, -4, 48, 60, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Eyes, Brows & Thoughtful Expression
-        ctx.fillStyle = "#1e1b4b";
-        ctx.beginPath();
-        ctx.arc(-18, -12, 4.5, 0, Math.PI * 2);
-        ctx.arc(18, -12, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = "#475569";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(-28, -22);
-        ctx.lineTo(-10, -20);
-        ctx.moveTo(10, -20);
-        ctx.lineTo(28, -22);
-        ctx.moveTo(0, -8);
-        ctx.lineTo(-4, 12);
-        ctx.lineTo(5, 14);
-        ctx.moveTo(-14, 30);
-        ctx.quadraticCurveTo(0, 26, 14, 30);
-        ctx.stroke();
-
-        // Caption under Portrait
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "800 20px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("Immanuel Kant (1724–1804)", 0, 176);
-        ctx.fillStyle = "#c4b5fd";
-        ctx.font = "600 14px sans-serif";
-        ctx.fillText("Deontology • Categorical Imperative", 0, 198);
-        ctx.restore();
-
-        // Right: Visual Comparison (1 PR Hospital vs. 10 Tax-Funded Public Hospitals)
-        ctx.save();
-        ctx.fillStyle = "rgba(19, 26, 42, 0.9)";
-        ctx.strokeStyle = "#4c1d95";
-        ctx.lineWidth = 2;
-        drawRoundedRect(520, 175, 620, 360, 18);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#e9d5ff";
-        ctx.font = "800 22px sans-serif";
-        ctx.fillText("Moral Duty vs. Self-Serving Charity", 555, 222);
-
-        // Top Row: 1 Charity Hospital
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "700 15px sans-serif";
-        ctx.fillText("DONATING LEFTOVER CASH (PR):", 555, 264);
-
-        drawMiniHospital(585, 312, "#f59e0b");
-        ctx.fillStyle = "#fcd34d";
-        ctx.font = "700 18px sans-serif";
-        ctx.fillText("= 1 Trophy Hospital", 635, 318);
-
-        // Divider
-        ctx.strokeStyle = "#334155";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(555, 355);
-        ctx.lineTo(1105, 355);
-        ctx.stroke();
-
-        // Bottom Row: 10 Public Hospitals Funded by Fair Taxes & Wages
-        ctx.fillStyle = "#a7f3d0";
-        ctx.font = "700 15px sans-serif";
-        ctx.fillText("PAYING FAIR TAXES & WAGES (MORAL DUTY):", 555, 395);
-
-        const revealCount = Math.min(10, Math.floor(clamp((localT - 1.2) / 0.35, 1, 10)));
-        for (let i = 0; i < 10; i++) {
-          const col = i % 5;
-          const row = Math.floor(i / 5);
-          const hx = 585 + col * 64;
-          const hy = 440 + row * 56;
-          ctx.globalAlpha = i < revealCount ? 1 : 0.22;
-          drawMiniHospital(hx, hy, "#10b981");
-        }
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = "#6ee7b7";
-        ctx.font = "800 20px sans-serif";
-        ctx.fillText("= 10 Public Hospitals", 915, 472);
-        ctx.restore();
-      }
-
-      function drawMiniHospital(cx, cy, color) {
-        ctx.save();
-        ctx.fillStyle = color;
-        drawRoundedRect(cx - 20, cy - 18, 40, 36, 6);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(cx - 3, cy - 11, 6, 22);
-        ctx.fillRect(cx - 11, cy - 3, 22, 6);
-        ctx.restore();
-      }
-
-      // PART 5 VISUAL: Judge's Gavel ("1 Decides") vs. Democratic Ballot Box ("Community Votes")
-      function drawScene5(localT, tGlobal) {
-        ctx.save();
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#fb7185";
-        ctx.font = "800 38px sans-serif";
-        ctx.fillText("The Transfer of Power in a Democracy", 640, 112);
-        ctx.restore();
-
-        // Center VS Divider
-        ctx.save();
-        ctx.strokeStyle = "#334155";
-        ctx.setLineDash([8, 8]);
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(640, 175);
-        ctx.lineTo(640, 530);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = "#1e293b";
-        ctx.strokeStyle = "#fb7185";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(640, 350, 28, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "800 16px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("VS", 640, 356);
-        ctx.restore();
-
-        // LEFT: Animated Judge's Gavel ("Billionaire Decides")
-        const strike = Math.abs(Math.sin(tGlobal * 2.5));
-        const gavelAngle = -0.45 + strike * 0.45;
-        ctx.save();
-        ctx.translate(360, 380);
-
-        // Sound Block
-        ctx.fillStyle = "#9f1239";
-        drawRoundedRect(-75, 68, 150, 26, 8);
-        ctx.fill();
-
-        // Gavel Handle & Head
-        ctx.save();
-        ctx.translate(65, 45);
-        ctx.rotate(gavelAngle);
-        ctx.fillStyle = "#d97706";
-        drawRoundedRect(-145, -10, 150, 20, 8);
-        ctx.fill();
-        ctx.fillStyle = "#f59e0b";
-        drawRoundedRect(-165, -42, 46, 84, 10);
-        ctx.fill();
-        ctx.restore();
-
-        ctx.fillStyle = "#fecdd3";
-        ctx.font = "800 24px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("Unilateral Power", 0, 136);
-        ctx.fillStyle = "#fda4af";
-        ctx.font = "600 16px sans-serif";
-        ctx.fillText("1 Billionaire chooses what is 'worthy'", 0, 164);
-        ctx.restore();
-
-        // RIGHT: Democratic Ballot Box ("Community Decides")
-        ctx.save();
-        ctx.translate(920, 380);
-
-        // Animated Dropping Ballot Paper
-        const ballotDrop = (tGlobal * 0.8) % 1;
-        const by = -115 + ballotDrop * 85;
-        ctx.save();
-        ctx.globalAlpha = 1 - Math.max(0, (ballotDrop - 0.7) / 0.3);
-        ctx.fillStyle = "#ffffff";
-        drawRoundedRect(-36, by, 72, 54, 6);
-        ctx.fill();
-        ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(-12, by + 26);
-        ctx.lineTo(-2, by + 36);
-        ctx.lineTo(16, by + 16);
-        ctx.stroke();
-        ctx.restore();
-
-        // Ballot Box Body
-        ctx.fillStyle = "#0284c7";
-        ctx.strokeStyle = "#7dd3fc";
-        ctx.lineWidth = 3;
-        drawRoundedRect(-95, -25, 190, 120, 14);
-        ctx.fill();
-        ctx.stroke();
-
-        // Ballot Slot
-        ctx.fillStyle = "#082f49";
-        drawRoundedRect(-48, -12, 96, 12, 6);
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "900 22px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("VOTE", 0, 52);
-
-        ctx.fillStyle = "#bae6fd";
-        ctx.font = "800 24px sans-serif";
-        ctx.fillText("Democratic Voice", 0, 136);
-        ctx.fillStyle = "#7dd3fc";
-        ctx.font = "600 16px sans-serif";
-        ctx.fillText("Community allocates via voting & taxes", 0, 164);
-        ctx.restore();
-      }
-
-      // PART 6 VISUAL: Final Synthesis Slide — "The Real Question"
-      function drawScene6(localT, tGlobal) {
-        const pulseGlow = 0.5 + Math.sin(tGlobal * 2.2) * 0.25;
-
-        // Glowing Center Halo
-        const radGrad = ctx.createRadialGradient(640, 340, 30, 640, 340, 380);
-        radGrad.addColorStop(0, `rgba(56, 189, 248, ${0.18 * pulseGlow + 0.08})`);
-        radGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
-        ctx.fillStyle = radGrad;
-        ctx.fillRect(0, 0, 1280, 720);
-
-        ctx.save();
-        ctx.textAlign = "center";
-
-        ctx.fillStyle = "#38bdf8";
-        ctx.font = "800 20px sans-serif";
-        ctx.fillText("THEORY OF KNOWLEDGE • FINAL SYNTHESIS", 640, 130);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "900 54px sans-serif";
-        ctx.fillText("The Real Question", 640, 196);
-
-        // Two Core TOK Prompts
-        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-        ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 2.5;
-        drawRoundedRect(230, 242, 380, 108, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#fbbf24";
-        ctx.font = "800 28px sans-serif";
-        ctx.fillText("WHO BENEFITS?", 420, 292);
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "600 16px sans-serif";
-        ctx.fillText("PR image vs. public equity", 420, 324);
-
-        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-        ctx.strokeStyle = "#f43f5e";
-        drawRoundedRect(670, 242, 380, 108, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#fda4af";
-        ctx.font = "800 28px sans-serif";
-        ctx.fillText("WHO DECIDES?", 860, 292);
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "600 16px sans-serif";
-        ctx.fillText("Private wealth vs. democratic choice", 860, 324);
-
-        // Bottom Takeaway Box
-        ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
-        drawRoundedRect(230, 385, 820, 128, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "700 22px sans-serif";
-        ctx.fillText("Stop asking only whether the donation is good.", 640, 436);
-        ctx.fillStyle = "#38bdf8";
-        ctx.font = "800 24px sans-serif";
-        ctx.fillText("Start asking why the system requires it at all.", 640, 476);
-        ctx.restore();
-      }
-
-      // MASTER FRAME RENDERER (1280 x 720)
-      function renderFrame() {
-        const ch = getCurrentChapter(currentTime);
-        const localT = currentTime - ch.start;
-
-        // 1. Background Gradient
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, 720);
-        bgGrad.addColorStop(0, ch.bgTop);
-        bgGrad.addColorStop(1, ch.bgBottom);
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, 1280, 720);
-
-        // 2. Subtle Grid & Ambient Particles
-        ctx.save();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
-        ctx.lineWidth = 1;
-        for (let gx = 0; gx <= 1280; gx += 64) {
-          ctx.beginPath();
-          ctx.moveTo(gx, 0);
-          ctx.lineTo(gx, 720);
-          ctx.stroke();
-        }
-        for (let gy = 0; gy <= 720; gy += 64) {
-          ctx.beginPath();
-          ctx.moveTo(0, gy);
-          ctx.lineTo(1280, gy);
-          ctx.stroke();
-        }
-
-        particles.forEach((p) => {
-          const px = (p.x + currentTime * 35 * p.speedX + 1280) % 1280;
-          const py = (p.y + currentTime * 35 * p.speedY + 720) % 720;
-          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-          ctx.beginPath();
-          ctx.arc(px, py, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        ctx.restore();
-
-        // 3. Top HUD Bar inside Video
-        ctx.save();
-        ctx.fillStyle = "rgba(11, 15, 25, 0.65)";
-        drawRoundedRect(32, 24, 340, 38, 19);
-        ctx.fill();
-        ctx.fillStyle = ch.accent;
-        ctx.beginPath();
-        ctx.arc(54, 43, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#f1f5f9";
-        ctx.font = "700 15px sans-serif";
-        ctx.textAlign = "left";
-        ctx.fillText(`PART ${ch.id} / 6  •  ${ch.shortTitle.toUpperCase()}`, 70, 48);
-
-        // Timecode pill top-right
-        ctx.fillStyle = "rgba(11, 15, 25, 0.65)";
-        drawRoundedRect(1118, 24, 130, 38, 19);
-        ctx.fill();
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "700 15px monospace";
-        ctx.textAlign = "center";
-        ctx.fillText(`${formatTime(currentTime)} / 03:00`, 1183, 48);
-        ctx.restore();
-
-        // 4. Scene Illustration
-        if (ch.id === 1) drawScene1(localT, currentTime);
-        else if (ch.id === 2) drawScene2(localT, currentTime);
-        else if (ch.id === 3) drawScene3(localT, currentTime);
-        else if (ch.id === 4) drawScene4(localT, currentTime);
-        else if (ch.id === 5) drawScene5(localT, currentTime);
-        else drawScene6(localT, currentTime);
-
-        // 5. Closed Captions Overlay at Bottom
-        if (showCaptions) {
-          const activeCap =
-            ch.captions.find((c) => currentTime >= c.t0 && currentTime < c.t1) ||
-            ch.captions[ch.captions.length - 1];
-          if (activeCap) {
-            const lines = wrapCanvasText(activeCap.text, 1020, "600 24px sans-serif");
-            const boxH = lines.length * 34 + 26;
-            const boxY = 688 - boxH;
-
-            ctx.save();
-            ctx.fillStyle = "rgba(6, 10, 20, 0.86)";
-            ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-            ctx.lineWidth = 1.5;
-            drawRoundedRect(110, boxY, 1060, boxH, 14);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = "#f8fafc";
-            ctx.font = "600 24px sans-serif";
-            ctx.textAlign = "center";
-            lines.forEach((ln, idx) => {
-              ctx.fillText(ln, 640, boxY + 34 + idx * 34);
-            });
-            ctx.restore();
-          }
-        }
-
-        // 6. Subtle Bottom Progress Bar on Video Frame
-        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
-        ctx.fillRect(0, 714, 1280, 6);
-        ctx.fillStyle = ch.accent;
-        ctx.fillRect(0, 714, (currentTime / TOTAL_DURATION) * 1280, 6);
-      }
-
-      /* ========================================================================
-         7. PLAYBACK LOOP & UI SYNC
-         ======================================================================== */
-      function updateUI() {
-        timelineSlider.value = currentTime.toFixed(2);
-        timeDisplay.textContent = `${formatTime(currentTime)} / 03:00`;
-
-        playPauseLabel.textContent = isPlaying ? "Pause" : "Play";
-        playIcon.innerHTML = isPlaying
-          ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
-          : '<polygon points="5 3 19 12 5 21 5 3"/>';
-
-        stageHint.style.display = isPlaying ? "none" : "block";
-
-        const ch = getCurrentChapter(currentTime);
-        activeChapterIndicator.textContent = `Part ${ch.id} of 6`;
-
-        if (ch.id !== lastRenderedChapterId) {
-          lastRenderedChapterId = ch.id;
-          document.querySelectorAll(".chapter-btn").forEach((btn) => {
-            btn.classList.toggle("active", Number(btn.dataset.id) === ch.id);
-          });
-          renderTeleprompter(ch);
-        }
-
-        if (isExporting) {
-          exportStatusText.textContent = `Recording HD Video (${formatTime(currentTime)} / 03:00)... Keep tab visible`;
-        }
-      }
-
-      function startPlay() {
-        if (currentTime >= TOTAL_DURATION) {
-          currentTime = 0;
-        }
-        isPlaying = true;
-        lastTickTime = performance.now();
-        initAudioRouting();
-        syncVoiceToTimeline(true);
-        updateUI();
-      }
-
-      function pausePlay() {
-        isPlaying = false;
-        lastTickTime = null;
-        if (hasVoiceTrack && !voiceAudioEl.paused) {
-          voiceAudioEl.pause();
-        }
-        updateUI();
-      }
-
-      function seekTo(sec) {
-        currentTime = clamp(sec, 0, TOTAL_DURATION);
-        syncVoiceToTimeline(true);
-        renderFrame();
-        updateUI();
-      }
-
-      function tick(now) {
-        if (isPlaying) {
-          if (lastTickTime !== null) {
-            const dt = Math.min((now - lastTickTime) / 1000, 0.1);
-            currentTime += dt;
-          }
-          lastTickTime = now;
-
-          syncVoiceToTimeline(false);
-
-          if (currentTime >= TOTAL_DURATION) {
-            currentTime = TOTAL_DURATION;
-            pausePlay();
-            if (isMicRecording) toggleMicRecording();
-            if (isExporting) finishVideoExport();
-          }
-        }
-
-        renderFrame();
-        updateUI();
-        requestAnimationFrame(tick);
-      }
-
-      /* ========================================================================
-         8. VIDEO EXPORT (.MP4 / .WEBM VIA MEDIARECORDER)
-         ======================================================================== */
-      function startVideoExport() {
-        if (!("MediaRecorder" in window) || typeof canvas.captureStream !== "function") {
-          showToast("Direct video export is not supported in this browser. Try Chrome, Edge, or Desktop Safari.");
-          return;
-        }
-
-        initAudioRouting();
-        videoChunks = [];
-
-        const streamTracks = [...canvas.captureStream(30).getVideoTracks()];
-        if (audioDestNode && audioDestNode.stream.getAudioTracks().length > 0) {
-          streamTracks.push(...audioDestNode.stream.getAudioTracks());
-        }
-        const combinedStream = new MediaStream(streamTracks);
-
-        const mimeCandidates = [
-          "video/mp4",
-          "video/webm;codecs=vp9,opus",
-          "video/webm;codecs=vp8,opus",
-          "video/webm"
-        ];
-        const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
-
-        try {
-          videoRecorder = supportedMime
-            ? new MediaRecorder(combinedStream, { mimeType: supportedMime, videoBitsPerSecond: 4000000 })
-            : new MediaRecorder(combinedStream);
-        } catch (err) {
-          showToast("Unable to start video encoder on this device.");
-          return;
-        }
-
-        videoRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) videoChunks.push(e.data);
-        };
-
-        videoRecorder.onstop = () => {
-          const isMp4 = (videoRecorder.mimeType || "").includes("mp4");
-          const ext = isMp4 ? "mp4" : "webm";
-          const blob = new Blob(videoChunks, { type: videoRecorder.mimeType || "video/webm" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `The_Billionaire_Dilemma_TOK.${ext}`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 5000);
-          showToast(`Saved The_Billionaire_Dilemma_TOK.${ext}!`);
-        };
-
-        isExporting = true;
-        currentTime = 0;
-        exportBtn.classList.add("recording");
-        exportBtnLabel.textContent = "Stop & Save";
-        exportBanner.classList.add("active");
-
-        videoRecorder.start(250);
-        startPlay();
-      }
-
-      function finishVideoExport() {
-        if (!isExporting) return;
-        isExporting = false;
-        exportBtn.classList.remove("recording");
-        exportBtnLabel.textContent = "Export Video";
-        exportBanner.classList.remove("active");
-        pausePlay();
-        if (videoRecorder && videoRecorder.state !== "inactive") {
-          videoRecorder.stop();
-        }
-      }
-
-      /* ========================================================================
-         9. EVENT LISTENERS
-         ======================================================================== */
-      playPauseBtn.addEventListener("click", () => (isPlaying ? pausePlay() : startPlay()));
-      canvasWrapper.addEventListener("click", () => (isPlaying ? pausePlay() : startPlay()));
-
-      back5Btn.addEventListener("click", () => seekTo(currentTime - 5));
-      fwd5Btn.addEventListener("click", () => seekTo(currentTime + 5));
-      restartBtn.addEventListener("click", () => {
-        pausePlay();
-        seekTo(0);
-      });
-
-      timelineSlider.addEventListener("input", () => {
-        seekTo(parseFloat(timelineSlider.value));
-      });
-
-      ccToggleBtn.addEventListener("click", () => {
-        showCaptions = !showCaptions;
-        ccToggleBtn.textContent = showCaptions ? "CC: ON" : "CC: OFF";
-        ccToggleBtn.classList.toggle("btn-toggle-on", showCaptions);
-        renderFrame();
-      });
-
-      // Voiceover Upload & Drag-and-Drop
-      uploadAudioBtn.addEventListener("click", () => audioFileInput.click());
-      audioFileInput.addEventListener("change", (e) => {
+        <div class="slot-script">"${s.part.sentences.join(" ")}"</div>
+      `;
+
+      slotList.appendChild(item);
+    });
+
+    slotList.querySelectorAll(".single-file-input").forEach((inp) => {
+      inp.addEventListener("change", async (e) => {
+        const idx = Number(e.target.dataset.idx);
         const file = e.target.files && e.target.files[0];
-        if (file) loadVoiceFile(file, file.name, false);
+        if (file) await loadAudioFileIntoSlot(idx, file);
       });
+    });
 
-      voiceStudioCard.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        voiceStudioCard.classList.add("drag-over");
-      });
-      voiceStudioCard.addEventListener("dragleave", () => {
-        voiceStudioCard.classList.remove("drag-over");
-      });
-      voiceStudioCard.addEventListener("drop", (e) => {
-        e.preventDefault();
-        voiceStudioCard.classList.remove("drag-over");
-        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file && file.type.startsWith("audio/")) {
-          loadVoiceFile(file, file.name, false);
-        } else if (file) {
-          showToast("Please drop an audio file (.mp3, .wav, .m4a, .ogg).");
-        }
-      });
-
-      recordMicBtn.addEventListener("click", toggleMicRecording);
-      removeAudioBtn.addEventListener("click", removeVoiceTrack);
-
-      volumeSlider.addEventListener("input", () => {
-        const v = parseFloat(volumeSlider.value);
-        volumeValue.textContent = Math.round(v * 100) + "%";
-        if (gainNode) {
-          gainNode.gain.value = v;
+    slotList.querySelectorAll(".preview-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        if (slots[idx].isPreviewing) {
+          stopAllAudio();
+          renderSlots();
         } else {
-          voiceAudioEl.volume = Math.min(1, v);
+          if (isPlaying) pausePlayback();
+          stopAllAudio();
+          startSlotAudio(idx, 0, true);
+          renderSlots();
         }
       });
+    });
 
-      // Teleprompter Tabs
-      tabCurrentBtn.addEventListener("click", () => {
-        teleprompterMode = "current";
-        tabCurrentBtn.classList.add("active");
-        tabAllBtn.classList.remove("active");
-        renderTeleprompter(getCurrentChapter(currentTime));
+    slotList.querySelectorAll(".clear-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        stopAllAudio();
+        slots[idx].fileName = "";
+        slots[idx].audioBuffer = null;
+        slots[idx].audioDur = 0;
+        slots[idx].duration = slots[idx].part.defaultDur;
+        slots[idx].status = "empty";
+        slots[idx].errorMsg = "";
+        syncTimelineUI();
+        renderSlots();
       });
+    });
 
-      tabAllBtn.addEventListener("click", () => {
-        teleprompterMode = "all";
-        tabAllBtn.classList.add("active");
-        tabCurrentBtn.classList.remove("active");
-        renderTeleprompter(getCurrentChapter(currentTime));
+    slotList.querySelectorAll(".slot-vol-slider").forEach((slider) => {
+      slider.addEventListener("input", (e) => {
+        const idx = Number(e.target.dataset.idx);
+        const val = parseFloat(e.target.value);
+        slots[idx].volume = val;
+        if (slots[idx].activeGain) slots[idx].activeGain.gain.value = val;
+        const label = e.target.parentElement.querySelector(".slot-vol-val");
+        if (label) label.textContent = `${Math.round(val * 100)}%`;
       });
+    });
+  }
 
-      // Export Buttons
-      exportBtn.addEventListener("click", () => {
-        if (isExporting) finishVideoExport();
-        else startVideoExport();
-      });
-      stopExportNowBtn.addEventListener("click", finishVideoExport);
+  function startPlayback() {
+    ensureAudioContext();
+    stopAllAudio();
+    if (currentTime >= getTotalDuration() - 0.05) currentTime = 0;
+    isPlaying = true;
+    playBtn.textContent = "⏸ Pause";
+    lastFrameTs = performance.now();
 
-      // Keyboard Shortcuts (Desktop)
-      window.addEventListener("keydown", (e) => {
-        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-        if (e.code === "Space") {
-          e.preventDefault();
-          isPlaying ? pausePlay() : startPlay();
-        } else if (e.code === "ArrowLeft") {
-          seekTo(currentTime - 5);
-        } else if (e.code === "ArrowRight") {
-          seekTo(currentTime + 5);
+    const map = getTimelineMap();
+    const cur = map.find((m) => currentTime >= m.start && currentTime < m.end) || map[0];
+    startSlotAudio(cur.idx, currentTime - cur.start, false);
+  }
+
+  function pausePlayback() {
+    isPlaying = false;
+    playBtn.textContent = "▶ Play";
+    stopAllAudio();
+  }
+
+  function seekTo(newTime) {
+    const total = getTotalDuration();
+    currentTime = Math.max(0, Math.min(total, newTime));
+    scrubber.value = currentTime;
+    timeCur.textContent = formatTime(currentTime);
+    renderChapterPills();
+
+    if (isPlaying) {
+      stopAllAudio();
+      const map = getTimelineMap();
+      const cur = map.find((m) => currentTime >= m.start && currentTime < m.end);
+      if (cur) startSlotAudio(cur.idx, currentTime - cur.start, false);
+    }
+    drawFrame(currentTime);
+  }
+
+  playBtn.addEventListener("click", () => (isPlaying ? pausePlayback() : startPlayback()));
+  restartBtn.addEventListener("click", () => {
+    seekTo(0);
+    if (!isPlaying) startPlayback();
+  });
+
+  ccBtn.addEventListener("click", () => {
+    showCC = !showCC;
+    ccBtn.textContent = showCC ? "CC: ON" : "CC: OFF";
+    drawFrame(currentTime);
+  });
+
+  muteBtn.addEventListener("click", () => {
+    isMuted = !isMuted;
+    muteBtn.textContent = isMuted ? "🔇" : "🔊";
+    if (masterGain) masterGain.gain.value = isMuted ? 0 : masterVolume;
+  });
+
+  masterVolSlider.addEventListener("input", (e) => {
+    masterVolume = parseFloat(e.target.value);
+    masterVolLabel.textContent = `${Math.round(masterVolume * 100)}%`;
+    if (isMuted && masterVolume > 0) {
+      isMuted = false;
+      muteBtn.textContent = "🔊";
+    }
+    if (masterGain) masterGain.gain.value = isMuted ? 0 : masterVolume;
+  });
+
+  scrubber.addEventListener("input", (e) => seekTo(parseFloat(e.target.value)));
+
+  function wrapText(context, text, maxWidth) {
+    const words = text.split(" ");
+    const lines = [];
+    let current = "";
+    for (const w of words) {
+      const test = current ? current + " " + w : w;
+      if (context.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function drawSceneVisual(idx, t) {
+    const pulse = Math.sin(t * 2.5) * 6;
+
+    if (idx === 0) {
+      ctx.save();
+      ctx.translate(640, 310);
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(-140, -70, 280, 150, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(-14, -48, 28, 76);
+      ctx.fillRect(-38, -24, 76, 28);
+
+      ctx.fillStyle = "#bae6fd";
+      for (let wx = -110; wx <= 70; wx += 45) {
+        if (Math.abs(wx) < 35) continue;
+        ctx.fillRect(wx, -35, 24, 24);
+        ctx.fillRect(wx, 10, 24, 24);
+      }
+
+      ctx.fillStyle = "#facc15";
+      ctx.font = "bold 54px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("?", 185, -35 + pulse);
+      ctx.restore();
+    } else if (idx === 1) {
+      ctx.save();
+      ctx.translate(410, 310 + pulse * 0.5);
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 115, 82, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#d97706";
+      ctx.beginPath();
+      ctx.roundRect(102, -22, 26, 44, 10);
+      ctx.fill();
+      ctx.fillRect(-65, 68, 22, 28);
+      ctx.fillRect(35, 68, 22, 28);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-25, -76, 50, 8);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 22px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("BILLIONAIRE", 0, 8);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(870, 320);
+      ctx.fillStyle = "#334155";
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 3;
+      ctx.fillRect(-110, -60, 220, 135);
+      ctx.strokeRect(-110, -60, 220, 135);
+      ctx.beginPath();
+      ctx.moveTo(-125, -60);
+      ctx.lineTo(0, -118);
+      ctx.lineTo(125, -52);
+      ctx.closePath();
+      ctx.fillStyle = "#475569";
+      ctx.fill();
+      ctx.strokeStyle = "#f87171";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-40, -20);
+      ctx.lineTo(-25, 10);
+      ctx.lineTo(-42, 40);
+      ctx.stroke();
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("PUBLIC SCHOOL", 0, 96);
+      ctx.restore();
+    } else if (idx === 2) {
+      ctx.save();
+      ctx.translate(640, 315);
+      ctx.fillStyle = "#64748b";
+      ctx.fillRect(-8, -70, 16, 155);
+      ctx.fillRect(-70, 80, 140, 14);
+
+      const angle = Math.sin(t * 1.4) * 0.14 - 0.08;
+      ctx.rotate(angle);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(-190, -6, 380, 12);
+
+      ctx.fillStyle = "#10b981";
+      ctx.beginPath();
+      ctx.arc(-160, 35, 48, 0, Math.PI, false);
+      ctx.fill();
+      ctx.fillStyle = "#ecfdf5";
+      ctx.font = "bold 16px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("LIVES SAVED", -160, 22);
+
+      ctx.fillStyle = "#f43f5e";
+      ctx.beginPath();
+      ctx.arc(160, 35, 48, 0, Math.PI, false);
+      ctx.fill();
+      ctx.fillStyle = "#fff1f2";
+      ctx.fillText("INEQUALITY", 160, 22);
+      ctx.restore();
+    } else if (idx === 3) {
+      ctx.save();
+      ctx.translate(450, 315);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.beginPath();
+      ctx.arc(0, -35, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#475569";
+      ctx.beginPath();
+      ctx.roundRect(-58, 15, 116, 75, 20);
+      ctx.fill();
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("IMMANUEL KANT", 0, 115);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(820, 305);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("1 Charity Hospital  vs.  10 Tax-Funded Hospitals", 0, -75);
+
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 5; c++) {
+          const bx = -130 + c * 65;
+          const by = -35 + r * 60;
+          ctx.fillStyle = "#0284c7";
+          ctx.fillRect(bx - 20, by - 18, 40, 36);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(bx - 3, by - 10, 6, 20);
+          ctx.fillRect(bx - 10, by - 3, 20, 6);
         }
-      });
+      }
+      ctx.restore();
+    } else if (idx === 4) {
+      ctx.save();
+      ctx.translate(440, 315);
+      ctx.save();
+      ctx.rotate(-0.35 + Math.sin(t * 3) * 0.12);
+      ctx.fillStyle = "#d97706";
+      ctx.fillRect(-55, -24, 110, 44);
+      ctx.fillStyle = "#92400e";
+      ctx.fillRect(-8, 20, 16, 85);
+      ctx.restore();
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("1 BILLIONAIRE DECIDES", 0, 115);
+      ctx.restore();
 
-      // Initialize App
-      buildChapterGrid();
-      renderFrame();
-      updateUI();
-      requestAnimationFrame(tick);
-    })();
-  </script>
+      ctx.save();
+      ctx.translate(840, 315);
+      ctx.fillStyle = "#2563eb";
+      ctx.fillRect(-75, -35, 150, 110);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-35, -22, 70, 10);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-22, -68 + pulse * 0.5, 44, 46);
+      ctx.fillStyle = "#93c5fd";
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("COMMUNITY VOTES", 0, 115);
+      ctx.restore();
+    } else if (idx === 5) {
+      ctx.save();
+      ctx.translate(640, 315);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 92 + pulse * 0.6, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 26px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("WHO WINS?", 0, -12);
+      ctx.fillStyle = "#facc15";
+      ctx.fillText("WHO DECIDES?", 0, 28);
+      ctx.restore();
+    }
+  }
+
+  function drawFrame(t) {
+    const total = getTotalDuration();
+    const map = getTimelineMap();
+    const current = map.find((m) => t >= m.start && t < m.end) || map[map.length - 1];
+    const part = current.slot.part;
+    const localT = t - current.start;
+
+    const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+    grad.addColorStop(0, "#090d16");
+    grad.addColorStop(1, "#1e293b");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1280, 720);
+
+    ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+    ctx.fillRect(0, 0, 1280, 72);
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 18px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`TOK PRESENTATION • PART ${current.idx + 1} OF 6`, 40, 43);
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.textAlign = "right";
+    ctx.fillText(`${formatTime(t)} / ${formatTime(total)}`, 1240, 43);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 40px sans-serif";
+    ctx.fillText(part.slideTitle, 640, 132);
+
+    ctx.fillStyle = "#93c5fd";
+    ctx.font = "600 21px sans-serif";
+    ctx.fillText(part.slideSubtitle, 640, 168);
+
+    drawSceneVisual(current.idx, t);
+
+    if (showCC) {
+      const activeSentence = getSyncedSentence(current.slot, localT);
+
+      ctx.fillStyle = "rgba(2, 6, 23, 0.86)";
+      ctx.beginPath();
+      ctx.roundRect(110, 515, 1060, 130, 14);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "600 24px sans-serif";
+      ctx.textAlign = "center";
+      const lines = wrapText(ctx, activeSentence, 980);
+      const startY = lines.length === 1 ? 588 : lines.length === 2 ? 570 : 555;
+      lines.slice(0, 3).forEach((line, i) => {
+        ctx.fillText(line, 640, startY + i * 32);
+      });
+    }
+
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(0, 710, 1280, 10);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillRect(0, 710, 1280 * (t / total), 10);
+  }
+
+  function tick(now) {
+    if (isPlaying) {
+      const dt = (now - lastFrameTs) / 1000;
+      lastFrameTs = now;
+      const prevMap = getTimelineMap();
+      const prevSlot = prevMap.find((m) => currentTime >= m.start && currentTime < m.end);
+
+      currentTime += dt;
+      const total = getTotalDuration();
+
+      if (currentTime >= total) {
+        currentTime = total;
+        pausePlayback();
+      } else {
+        const nextMap = getTimelineMap();
+        const nextSlot = nextMap.find((m) => currentTime >= m.start && currentTime < m.end);
+        if (nextSlot && (!prevSlot || nextSlot.idx !== prevSlot.idx)) {
+          startSlotAudio(nextSlot.idx, currentTime - nextSlot.start, false);
+        }
+      }
+
+      scrubber.value = currentTime;
+      timeCur.textContent = formatTime(currentTime);
+      renderChapterPills();
+    }
+
+    drawFrame(currentTime);
+    requestAnimationFrame(tick);
+  }
+
+  exportBtn.addEventListener("click", () => {
+    ensureAudioContext();
+    const canvasStream = canvas.captureStream(30);
+    const tracks = [...canvasStream.getVideoTracks()];
+    if (exportDest && exportDest.stream) tracks.push(...exportDest.stream.getAudioTracks());
+    const combinedStream = new MediaStream(tracks);
+
+    let mimeType = "video/webm;codecs=vp9,opus";
+    if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = "video/webm";
+
+    const recorder = new MediaRecorder(combinedStream, { mimeType });
+    const chunks = [];
+    recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "The_Billionaire_Dilemma_TOK.webm";
+      a.click();
+      exportBtn.textContent = "Export Video (.webm)";
+      exportBtn.disabled = false;
+      setStatus("Video exported! Check your Downloads folder.");
+    };
+
+    seekTo(0);
+    startPlayback();
+    recorder.start();
+    exportBtn.textContent = "⏺ Recording Export...";
+    exportBtn.disabled = true;
+    setStatus("Recording video + your voiceover in real time... Do not close this tab until it finishes.");
+
+    const totalMs = getTotalDuration() * 1000 + 250;
+    setTimeout(() => {
+      if (recorder.state !== "inactive") {
+        pausePlayback();
+        recorder.stop();
+      }
+    }, totalMs);
+  });
+
+  syncTimelineUI();
+  renderSlots();
+  drawFrame(0);
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
