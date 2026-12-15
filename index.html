@@ -69,7 +69,7 @@
     border: 1px solid #334155;
   }
 
-  button, .file-btn {
+  button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -86,7 +86,7 @@
     user-select: none;
   }
 
-  button:active, .file-btn:active {
+  button:active {
     transform: scale(0.98);
   }
 
@@ -96,12 +96,7 @@
   .btn-secondary { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
   .btn-secondary:hover { background: #cbd5e1; }
 
-  .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
-  .btn-danger:hover { background: #fecaca; }
-
   .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
-
-  input[type="file"] { display: none; }
 
   .stage-card {
     background: #1e293b;
@@ -161,24 +156,6 @@
     gap: 8px;
   }
 
-  .volume-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #0f172a;
-    padding: 6px 12px;
-    border-radius: 8px;
-    border: 1px solid #334155;
-    font-size: 0.8rem;
-    color: #e2e8f0;
-  }
-
-  .volume-box input[type="range"] {
-    width: 90px;
-    accent-color: #38bdf8;
-    cursor: pointer;
-  }
-
   .chapter-pills {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -229,15 +206,6 @@
     color: #0f172a;
   }
 
-  .hint-box {
-    background: #f1f5f9;
-    border-left: 4px solid #2563eb;
-    padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    color: #334155;
-  }
-
   .slot-list {
     display: flex;
     flex-direction: column;
@@ -275,58 +243,11 @@
     color: #0f172a;
   }
 
-  .badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-
-  .badge-empty { background: #e2e8f0; color: #475569; }
-  .badge-ready { background: #dcfce7; color: #166534; }
-  .badge-err { background: #fee2e2; color: #991b1b; }
-
-  .slot-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .slot-vol {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.78rem;
-    color: #334155;
-    background: #ffffff;
-    padding: 5px 10px;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-  }
-
-  .slot-vol input[type="range"] {
-    flex: 1;
-    accent-color: #2563eb;
-    cursor: pointer;
-  }
-
   .slot-script {
-    font-size: 0.78rem;
-    color: #475569;
-    line-height: 1.4;
+    font-size: 0.82rem;
+    color: #334155;
+    line-height: 1.5;
   }
-
-  .status-banner {
-    font-size: 0.8rem;
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: #0f172a;
-    color: #38bdf8;
-    border: 1px solid #334155;
-    display: none;
-  }
-  .status-banner.show { display: block; }
 </style>
 </head>
 <body>
@@ -334,7 +255,7 @@
 <div class="topbar">
   <div>
     <h1>The Billionaire Dilemma: Kindness or Good PR?</h1>
-    <p>TOK Video Presentation • 1280×720 HD • Voice-Synced Subtitles &amp; Volume Mixer</p>
+    <p>TOK Video Presentation • 1280×720 HD • Synced Subtitles</p>
   </div>
   <div class="author-tag">Haosong Huang</div>
 </div>
@@ -358,18 +279,7 @@
           <button id="restartBtn" class="btn-secondary">↺ Restart</button>
           <button id="ccBtn" class="btn-secondary">CC: ON</button>
         </div>
-
-        <div class="transport-right">
-          <div class="volume-box">
-            <button id="muteBtn" class="btn-secondary btn-sm" style="padding:2px 7px;">🔊</button>
-            <span>Master</span>
-            <input type="range" id="masterVol" min="0" max="2" step="0.05" value="1" />
-            <span id="masterVolLabel" style="min-width:36px; text-align:right;">100%</span>
-          </div>
-        </div>
       </div>
-
-      <div id="statusBanner" class="status-banner"></div>
     </div>
 
     <div class="chapter-pills" id="chapterPills"></div>
@@ -377,11 +287,7 @@
 
   <div class="studio-card">
     <div class="studio-header">
-      <h2>6 Voiceover Audio Slots</h2>
-    </div>
-
-    <div class="hint-box">
-      Audio files in the same folder as <code>index.html</code> load automatically when hosted over HTTP/GitHub Pages, or use each part's <b>Upload Audio</b> button locally.
+      <h2>TOK Script</h2>
     </div>
 
     <div class="slot-list" id="slotList"></div>
@@ -481,65 +387,24 @@
 
   const slots = parts.map((p) => ({
     part: p,
-    fileName: "",
-    duration: p.defaultDur,
-    audioDur: 0,
-    volume: 1.0,
-    audioBuffer: null,
-    status: "empty",
-    errorMsg: "",
-    activeSource: null,
-    activeGain: null,
-    isPreviewing: false
+    duration: p.defaultDur
   }));
-
-  let audioCtx = null;
-  let masterGain = null;
-
-  function ensureAudioContext() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AC();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = isMuted ? 0 : masterVolume;
-      masterGain.connect(audioCtx.destination);
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-  }
 
   let isPlaying = false;
   let showCC = true;
-  let isMuted = false;
-  let masterVolume = 1.0;
   let currentTime = 0;
   let lastFrameTs = null;
-  let currentlyPlayingSlotIdx = -1;
 
   const canvas = document.getElementById("videoCanvas");
   const ctx = canvas.getContext("2d");
   const playBtn = document.getElementById("playBtn");
   const restartBtn = document.getElementById("restartBtn");
   const ccBtn = document.getElementById("ccBtn");
-  const muteBtn = document.getElementById("muteBtn");
-  const masterVolSlider = document.getElementById("masterVol");
-  const masterVolLabel = document.getElementById("masterVolLabel");
   const scrubber = document.getElementById("scrubber");
   const timeCur = document.getElementById("timeCur");
   const timeTotal = document.getElementById("timeTotal");
   const chapterPills = document.getElementById("chapterPills");
   const slotList = document.getElementById("slotList");
-  const statusBanner = document.getElementById("statusBanner");
-
-  function setStatus(msg) {
-    if (!msg) {
-      statusBanner.classList.remove("show");
-      return;
-    }
-    statusBanner.textContent = msg;
-    statusBanner.classList.add("show");
-  }
 
   function getTotalDuration() {
     return slots.reduce((sum, s) => sum + s.duration, 0);
@@ -558,7 +423,7 @@
   function getSyncedSentence(slot, localT) {
     const sents = slot.part.sentences;
     if (!sents.length) return "";
-    const spokenSpan = slot.audioDur > 0 ? slot.audioDur : slot.duration;
+    const spokenSpan = slot.duration;
     if (localT >= spokenSpan) return sents[sents.length - 1];
 
     const weights = sents.map((s) => Math.max(12, s.length));
@@ -580,90 +445,17 @@
     return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
   }
 
-  function stopAllAudio() {
-    slots.forEach((s) => {
-      if (s.activeSource) {
-        try { s.activeSource.stop(); } catch (_) {}
-        try { s.activeSource.disconnect(); } catch (_) {}
-        s.activeSource = null;
-        s.activeGain = null;
-      }
-      s.isPreviewing = false;
-    });
-    currentlyPlayingSlotIdx = -1;
-    updateSlotHighlights();
-  }
-
-  function startSlotAudio(idx, offsetSec = 0, isPreview = false) {
-    const s = slots[idx];
-    if (!s || !s.audioBuffer) return;
-    ensureAudioContext();
-
-    if (s.activeSource) {
-      try { s.activeSource.stop(); } catch (_) {}
-      s.activeSource = null;
-    }
-
-    if (offsetSec >= s.audioBuffer.duration) return;
-
-    const src = audioCtx.createBufferSource();
-    src.buffer = s.audioBuffer;
-
-    const gainNode = audioCtx.createGain();
-    gainNode.gain.value = s.volume;
-
-    src.connect(gainNode);
-    gainNode.connect(masterGain);
-
-    src.onended = () => {
-      if (s.activeSource === src) {
-        s.activeSource = null;
-        s.activeGain = null;
-        s.isPreviewing = false;
-        updateSlotHighlights();
-      }
-    };
-
-    src.start(0, Math.max(0, offsetSec));
-    s.activeSource = src;
-    s.activeGain = gainNode;
-    s.isPreviewing = isPreview;
-    if (!isPreview) currentlyPlayingSlotIdx = idx;
-    updateSlotHighlights();
-  }
-
-  async function loadAudioFileIntoSlot(idx, file) {
-    const s = slots[idx];
-    s.fileName = file.name;
-    s.status = "empty";
-    s.errorMsg = "";
-    renderSlots();
-
-    try {
-      ensureAudioContext();
-      const arrayBuf = await file.arrayBuffer();
-      const decoded = await audioCtx.decodeAudioData(arrayBuf);
-      s.audioBuffer = decoded;
-      s.audioDur = decoded.duration;
-      s.duration = Math.max(5, Math.ceil(decoded.duration + 0.5));
-      s.status = "ready";
-      setStatus(`Loaded "${file.name}" into Part ${idx + 1} (${decoded.duration.toFixed(1)}s)`);
-    } catch (err) {
-      s.audioBuffer = null;
-      s.status = "error";
-      s.errorMsg = "Could not decode file. Try MP3/WAV or re-recording.";
-      setStatus(`Error decoding "${file.name}": ${err.message || "Unsupported audio codec"}`);
-    }
-
-    syncTimelineUI();
-    renderSlots();
-  }
-
   function syncTimelineUI() {
     const total = getTotalDuration();
     scrubber.max = total.toFixed(2);
     timeTotal.textContent = formatTime(total);
     renderChapterPills();
+  }
+
+  function getActivePartIndex() {
+    const map = getTimelineMap();
+    const cur = map.find((m) => currentTime >= m.start && currentTime < m.end) || map[map.length - 1];
+    return cur.idx;
   }
 
   function renderChapterPills() {
@@ -678,124 +470,42 @@
     });
   }
 
-  function updateSlotHighlights() {
+  function updateScriptHighlights() {
+    const activeIdx = getActivePartIndex();
     const cards = slotList.querySelectorAll(".slot-item");
     cards.forEach((card, i) => {
-      const active = (isPlaying && currentlyPlayingSlotIdx === i) || slots[i].isPreviewing;
-      card.classList.toggle("playing", active);
+      card.classList.toggle("playing", isPlaying && i === activeIdx);
     });
   }
 
-  function renderSlots() {
+  function renderScript() {
     slotList.innerHTML = "";
+    const activeIdx = getActivePartIndex();
     slots.forEach((s, idx) => {
       const item = document.createElement("div");
-      item.className = "slot-item" + ((isPlaying && currentlyPlayingSlotIdx === idx) || s.isPreviewing ? " playing" : "");
-
-      const badgeClass = s.status === "ready" ? "badge-ready" : s.status === "error" ? "badge-err" : "badge-empty";
-      const badgeText = s.status === "ready"
-        ? `Ready (${s.audioDur.toFixed(1)}s)`
-        : s.status === "error"
-        ? "Codec Error"
-        : "Empty";
-
+      item.className = "slot-item" + (isPlaying && idx === activeIdx ? " playing" : "");
       item.innerHTML = `
         <div class="slot-top">
           <span class="slot-title">${s.part.title}</span>
-          <span class="badge ${badgeClass}">${badgeText}</span>
         </div>
-        <div style="font-size:0.76rem; color:#334155; font-weight:600;">
-          ${s.fileName ? `File: ${s.fileName}` : "No file loaded yet"}
-        </div>
-        ${s.errorMsg ? `<div style="font-size:0.75rem; color:#b91c1c;">${s.errorMsg}</div>` : ""}
-        <div class="slot-controls">
-          <label class="file-btn btn-secondary btn-sm">
-            Upload Audio
-            <input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg" data-idx="${idx}" class="single-file-input" />
-          </label>
-          <button class="btn-primary btn-sm preview-btn" data-idx="${idx}" ${s.status !== "ready" ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}>
-            ${s.isPreviewing ? "⏹ Stop" : "▶ Test Audio"}
-          </button>
-          ${s.status !== "empty" ? `<button class="btn-danger btn-sm clear-btn" data-idx="${idx}">Clear</button>` : ""}
-        </div>
-        <div class="slot-vol">
-          <span>Part Volume:</span>
-          <input type="range" min="0" max="2" step="0.05" value="${s.volume}" data-idx="${idx}" class="slot-vol-slider" />
-          <span class="slot-vol-val" style="min-width:38px; text-align:right; font-weight:700;">${Math.round(s.volume * 100)}%</span>
-        </div>
-        <div class="slot-script">"${s.part.sentences.join(" ")}"</div>
+        <div class="slot-script">${s.part.sentences.join(" ")}</div>
       `;
-
       slotList.appendChild(item);
-    });
-
-    slotList.querySelectorAll(".single-file-input").forEach((inp) => {
-      inp.addEventListener("change", async (e) => {
-        const idx = Number(e.target.dataset.idx);
-        const file = e.target.files && e.target.files[0];
-        if (file) await loadAudioFileIntoSlot(idx, file);
-      });
-    });
-
-    slotList.querySelectorAll(".preview-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.idx);
-        if (slots[idx].isPreviewing) {
-          stopAllAudio();
-          renderSlots();
-        } else {
-          if (isPlaying) pausePlayback();
-          stopAllAudio();
-          startSlotAudio(idx, 0, true);
-          renderSlots();
-        }
-      });
-    });
-
-    slotList.querySelectorAll(".clear-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.idx);
-        stopAllAudio();
-        slots[idx].fileName = "";
-        slots[idx].audioBuffer = null;
-        slots[idx].audioDur = 0;
-        slots[idx].duration = slots[idx].part.defaultDur;
-        slots[idx].status = "empty";
-        slots[idx].errorMsg = "";
-        syncTimelineUI();
-        renderSlots();
-      });
-    });
-
-    slotList.querySelectorAll(".slot-vol-slider").forEach((slider) => {
-      slider.addEventListener("input", (e) => {
-        const idx = Number(e.target.dataset.idx);
-        const val = parseFloat(e.target.value);
-        slots[idx].volume = val;
-        if (slots[idx].activeGain) slots[idx].activeGain.gain.value = val;
-        const label = e.target.parentElement.querySelector(".slot-vol-val");
-        if (label) label.textContent = `${Math.round(val * 100)}%`;
-      });
     });
   }
 
   function startPlayback() {
-    ensureAudioContext();
-    stopAllAudio();
     if (currentTime >= getTotalDuration() - 0.05) currentTime = 0;
     isPlaying = true;
     playBtn.textContent = "⏸ Pause";
     lastFrameTs = performance.now();
-
-    const map = getTimelineMap();
-    const cur = map.find((m) => currentTime >= m.start && currentTime < m.end) || map[0];
-    startSlotAudio(cur.idx, currentTime - cur.start, false);
+    updateScriptHighlights();
   }
 
   function pausePlayback() {
     isPlaying = false;
     playBtn.textContent = "▶ Play";
-    stopAllAudio();
+    updateScriptHighlights();
   }
 
   function seekTo(newTime) {
@@ -804,13 +514,7 @@
     scrubber.value = currentTime;
     timeCur.textContent = formatTime(currentTime);
     renderChapterPills();
-
-    if (isPlaying) {
-      stopAllAudio();
-      const map = getTimelineMap();
-      const cur = map.find((m) => currentTime >= m.start && currentTime < m.end);
-      if (cur) startSlotAudio(cur.idx, currentTime - cur.start, false);
-    }
+    updateScriptHighlights();
     drawFrame(currentTime);
   }
 
@@ -824,22 +528,6 @@
     showCC = !showCC;
     ccBtn.textContent = showCC ? "CC: ON" : "CC: OFF";
     drawFrame(currentTime);
-  });
-
-  muteBtn.addEventListener("click", () => {
-    isMuted = !isMuted;
-    muteBtn.textContent = isMuted ? "🔇" : "🔊";
-    if (masterGain) masterGain.gain.value = isMuted ? 0 : masterVolume;
-  });
-
-  masterVolSlider.addEventListener("input", (e) => {
-    masterVolume = parseFloat(e.target.value);
-    masterVolLabel.textContent = `${Math.round(masterVolume * 100)}%`;
-    if (isMuted && masterVolume > 0) {
-      isMuted = false;
-      muteBtn.textContent = "🔊";
-    }
-    if (masterGain) masterGain.gain.value = isMuted ? 0 : masterVolume;
   });
 
   scrubber.addEventListener("input", (e) => seekTo(parseFloat(e.target.value)));
@@ -1118,8 +806,7 @@
     if (isPlaying) {
       const dt = (now - lastFrameTs) / 1000;
       lastFrameTs = now;
-      const prevMap = getTimelineMap();
-      const prevSlot = prevMap.find((m) => currentTime >= m.start && currentTime < m.end);
+      const prevIdx = getActivePartIndex();
 
       currentTime += dt;
       const total = getTotalDuration();
@@ -1127,12 +814,8 @@
       if (currentTime >= total) {
         currentTime = total;
         pausePlayback();
-      } else {
-        const nextMap = getTimelineMap();
-        const nextSlot = nextMap.find((m) => currentTime >= m.start && currentTime < m.end);
-        if (nextSlot && (!prevSlot || nextSlot.idx !== prevSlot.idx)) {
-          startSlotAudio(nextSlot.idx, currentTime - nextSlot.start, false);
-        }
+      } else if (getActivePartIndex() !== prevIdx) {
+        updateScriptHighlights();
       }
 
       scrubber.value = currentTime;
@@ -1144,47 +827,9 @@
     requestAnimationFrame(tick);
   }
 
-  // <--- YOUR 6 AUDIO FILES (same folder as index.html) --->
-  const autoFiles = [
-    "Trossachs Blvd SE 2.m4a",
-    "Trossachs Blvd SE 3.m4a",
-    "Trossachs Blvd SE 4.m4a",
-    "Trossachs Blvd SE 5.m4a",
-    "Trossachs Blvd SE 6.m4a",
-    "Trossachs Blvd SE 7.m4a"
-  ];
-
-  async function tryAutoLoadFiles() {
-    if (window.location.protocol === "file:") {
-      setStatus("Local file:// mode: browsers block auto-loading audio. Use each part's Upload Audio button or push to GitHub Pages.");
-      return;
-    }
-
-    let loadedCount = 0;
-    for (let idx = 0; idx < autoFiles.length; idx++) {
-      const fileName = autoFiles[idx];
-      if (!fileName) continue;
-      try {
-        const res = await fetch("./" + encodeURI(fileName));
-        if (!res.ok) continue;
-        const blob = await res.blob();
-        const file = new File([blob], fileName, { type: blob.type || "audio/mp4" });
-        await loadAudioFileIntoSlot(idx, file);
-        loadedCount++;
-      } catch (_) {
-        // Skip file if missing or blocked
-      }
-    }
-
-    if (loadedCount > 0) {
-      setStatus(`Auto-loaded ${loadedCount} audio file(s). Click Play to unlock audio.`);
-    }
-  }
-
   syncTimelineUI();
-  renderSlots();
+  renderScript();
   drawFrame(0);
-  tryAutoLoadFiles();
   requestAnimationFrame(tick);
 })();
 </script>
