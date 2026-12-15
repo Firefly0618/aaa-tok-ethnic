@@ -54,11 +54,6 @@
     color: #f8fafc;
   }
 
-  .topbar p {
-    font-size: 0.82rem;
-    color: #94a3b8;
-  }
-
   .author-tag {
     font-size: 0.92rem;
     font-weight: 700;
@@ -115,6 +110,40 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     background: #020617;
+  }
+
+  .canvas-wrap:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas-wrap:fullscreen canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .canvas-wrap.pseudo-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas-wrap.pseudo-fullscreen canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   canvas {
@@ -331,7 +360,7 @@
 
 <div class="container">
   <div class="stage-card">
-    <div class="canvas-wrap">
+    <div class="canvas-wrap" id="canvasWrap">
       <canvas id="videoCanvas" width="1280" height="720"></canvas>
     </div>
 
@@ -347,6 +376,7 @@
           <button id="playBtn" class="btn-primary">▶ Play</button>
           <button id="restartBtn" class="btn-secondary">↺ Restart</button>
           <button id="ccBtn" class="btn-secondary">CC: ON</button>
+          <button id="fullscreenBtn" class="btn-secondary">⛶ Fullscreen</button>
         </div>
 
         <div class="transport-right">
@@ -503,11 +533,13 @@
   let lastFrameTs = null;
   let currentlyPlayingSlotIdx = -1;
 
+  const canvasWrap = document.getElementById("canvasWrap");
   const canvas = document.getElementById("videoCanvas");
   const ctx = canvas.getContext("2d");
   const playBtn = document.getElementById("playBtn");
   const restartBtn = document.getElementById("restartBtn");
   const ccBtn = document.getElementById("ccBtn");
+  const fullscreenBtn = document.getElementById("fullscreenBtn");
   const muteBtn = document.getElementById("muteBtn");
   const masterVolSlider = document.getElementById("masterVol");
   const masterVolLabel = document.getElementById("masterVolLabel");
@@ -517,6 +549,45 @@
   const chapterPills = document.getElementById("chapterPills");
   const slotList = document.getElementById("slotList");
   const statusBanner = document.getElementById("statusBanner");
+
+  function isFullscreenActive() {
+    return Boolean(document.fullscreenElement || canvasWrap.classList.contains("pseudo-fullscreen"));
+  }
+
+  function updateFullscreenButton() {
+    fullscreenBtn.textContent = isFullscreenActive() ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+  }
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      if (canvasWrap.classList.contains("pseudo-fullscreen")) {
+        canvasWrap.classList.remove("pseudo-fullscreen");
+        updateFullscreenButton();
+        return;
+      }
+      if (canvasWrap.requestFullscreen) {
+        await canvasWrap.requestFullscreen();
+      } else {
+        canvasWrap.classList.add("pseudo-fullscreen");
+      }
+    } catch (_) {
+      canvasWrap.classList.toggle("pseudo-fullscreen");
+    }
+    updateFullscreenButton();
+  }
+
+  fullscreenBtn.addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", updateFullscreenButton);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && canvasWrap.classList.contains("pseudo-fullscreen")) {
+      canvasWrap.classList.remove("pseudo-fullscreen");
+      updateFullscreenButton();
+    }
+  });
 
   function setStatus(msg) {
     if (!msg) {
