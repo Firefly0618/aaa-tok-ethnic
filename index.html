@@ -59,6 +59,16 @@
     color: #94a3b8;
   }
 
+  .author-tag {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    background: #0f172a;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+  }
+
   button, .file-btn {
     display: inline-flex;
     align-items: center;
@@ -82,9 +92,6 @@
 
   .btn-primary { background: #2563eb; color: #ffffff; }
   .btn-primary:hover { background: #1d4ed8; }
-
-  .btn-success { background: #059669; color: #ffffff; }
-  .btn-success:hover { background: #047857; }
 
   .btn-secondary { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
   .btn-secondary:hover { background: #cbd5e1; }
@@ -329,9 +336,7 @@
     <h1>The Billionaire Dilemma: Kindness or Good PR?</h1>
     <p>TOK Video Presentation • 1280×720 HD • Voice-Synced Subtitles &amp; Volume Mixer</p>
   </div>
-  <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <button id="exportBtn" class="btn-success">Export Video (.webm)</button>
-  </div>
+  <div class="author-tag">Haosong Huang</div>
 </div>
 
 <div class="container">
@@ -373,14 +378,10 @@
   <div class="studio-card">
     <div class="studio-header">
       <h2>6 Voiceover Audio Slots</h2>
-      <label class="file-btn btn-primary">
-        📂 Load All 6 Files at Once
-        <input type="file" id="batchInput" accept="audio/*,.m4a,.mp3,.wav,.ogg" multiple />
-      </label>
     </div>
 
     <div class="hint-box">
-      Audio files in the same folder as <code>index.html</code> load automatically when hosted over HTTP/GitHub Pages, or use <b>Load All 6 Files at Once</b> locally.
+      Audio files in the same folder as <code>index.html</code> load automatically when hosted over HTTP/GitHub Pages, or use each part's <b>Upload Audio</b> button locally.
     </div>
 
     <div class="slot-list" id="slotList"></div>
@@ -494,7 +495,6 @@
 
   let audioCtx = null;
   let masterGain = null;
-  let exportDest = null;
 
   function ensureAudioContext() {
     if (!audioCtx) {
@@ -503,8 +503,6 @@
       masterGain = audioCtx.createGain();
       masterGain.gain.value = isMuted ? 0 : masterVolume;
       masterGain.connect(audioCtx.destination);
-      exportDest = audioCtx.createMediaStreamDestination();
-      masterGain.connect(exportDest);
     }
     if (audioCtx.state === "suspended") {
       audioCtx.resume();
@@ -532,8 +530,6 @@
   const timeTotal = document.getElementById("timeTotal");
   const chapterPills = document.getElementById("chapterPills");
   const slotList = document.getElementById("slotList");
-  const batchInput = document.getElementById("batchInput");
-  const exportBtn = document.getElementById("exportBtn");
   const statusBanner = document.getElementById("statusBanner");
 
   function setStatus(msg) {
@@ -662,17 +658,6 @@
     syncTimelineUI();
     renderSlots();
   }
-
-  batchInput.addEventListener("change", async (e) => {
-    const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
-    const count = Math.min(6, files.length);
-    for (let i = 0; i < count; i++) {
-      await loadAudioFileIntoSlot(i, files[i]);
-    }
-    batchInput.value = "";
-  });
 
   function syncTimelineUI() {
     const total = getTotalDuration();
@@ -1159,50 +1144,6 @@
     requestAnimationFrame(tick);
   }
 
-  exportBtn.addEventListener("click", () => {
-    ensureAudioContext();
-    const canvasStream = canvas.captureStream(30);
-    const tracks = [...canvasStream.getVideoTracks()];
-    if (exportDest && exportDest.stream) tracks.push(...exportDest.stream.getAudioTracks());
-    const combinedStream = new MediaStream(tracks);
-
-    let mimeType = "video/webm;codecs=vp9,opus";
-    if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = "video/webm";
-
-    const recorder = new MediaRecorder(combinedStream, { mimeType });
-    const chunks = [];
-    recorder.ondataavailable = (e) => {
-      if (e.data && e.data.size > 0) chunks.push(e.data);
-    };
-
-    recorder.onstop = () => {
-      const blob = new Blob(chunks, { type: "video/webm" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "The_Billionaire_Dilemma_TOK.webm";
-      a.click();
-      exportBtn.textContent = "Export Video (.webm)";
-      exportBtn.disabled = false;
-      setStatus("Video exported! Check your Downloads folder.");
-    };
-
-    seekTo(0);
-    startPlayback();
-    recorder.start();
-    exportBtn.textContent = "⏺ Recording Export...";
-    exportBtn.disabled = true;
-    setStatus("Recording video + your voiceover in real time... Do not close this tab until it finishes.");
-
-    const totalMs = getTotalDuration() * 1000 + 250;
-    setTimeout(() => {
-      if (recorder.state !== "inactive") {
-        pausePlayback();
-        recorder.stop();
-      }
-    }, totalMs);
-  });
-
   // <--- YOUR 6 AUDIO FILES (same folder as index.html) --->
   const autoFiles = [
     "Trossachs Blvd SE 2.m4a",
@@ -1215,7 +1156,7 @@
 
   async function tryAutoLoadFiles() {
     if (window.location.protocol === "file:") {
-      setStatus("Local file:// mode: browsers block auto-loading audio. Click 'Load All 6 Files at Once' or push to GitHub Pages.");
+      setStatus("Local file:// mode: browsers block auto-loading audio. Use each part's Upload Audio button or push to GitHub Pages.");
       return;
     }
 
