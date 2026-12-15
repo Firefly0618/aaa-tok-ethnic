@@ -380,7 +380,7 @@
     </div>
 
     <div class="hint-box">
-      Subtitles are split sentence-by-sentence to match your spoken words and weighted by length so they stay in sync with each recording.
+      Audio files in the same folder as <code>index.html</code> load automatically when hosted over HTTP/GitHub Pages, or use <b>Load All 6 Files at Once</b> locally.
     </div>
 
     <div class="slot-list" id="slotList"></div>
@@ -389,7 +389,6 @@
 
 <script>
 (() => {
-  // Sentence-by-sentence subtitles matching your exact spoken recordings
   const parts = [
     {
       id: 1,
@@ -560,7 +559,6 @@
     });
   }
 
-  // Matches active sentence by cumulative character weight over the active spoken duration
   function getSyncedSentence(slot, localT) {
     const sents = slot.part.sentences;
     if (!sents.length) return "";
@@ -1205,9 +1203,47 @@
     }, totalMs);
   });
 
+  // <--- YOUR 6 AUDIO FILES (same folder as index.html) --->
+  const autoFiles = [
+    "Trossachs Blvd SE 2.m4a",
+    "Trossachs Blvd SE 3.m4a",
+    "Trossachs Blvd SE 4.m4a",
+    "Trossachs Blvd SE 5.m4a",
+    "Trossachs Blvd SE 6.m4a",
+    "Trossachs Blvd SE 7.m4a"
+  ];
+
+  async function tryAutoLoadFiles() {
+    if (window.location.protocol === "file:") {
+      setStatus("Local file:// mode: browsers block auto-loading audio. Click 'Load All 6 Files at Once' or push to GitHub Pages.");
+      return;
+    }
+
+    let loadedCount = 0;
+    for (let idx = 0; idx < autoFiles.length; idx++) {
+      const fileName = autoFiles[idx];
+      if (!fileName) continue;
+      try {
+        const res = await fetch("./" + encodeURI(fileName));
+        if (!res.ok) continue;
+        const blob = await res.blob();
+        const file = new File([blob], fileName, { type: blob.type || "audio/mp4" });
+        await loadAudioFileIntoSlot(idx, file);
+        loadedCount++;
+      } catch (_) {
+        // Skip file if missing or blocked
+      }
+    }
+
+    if (loadedCount > 0) {
+      setStatus(`Auto-loaded ${loadedCount} audio file(s). Click Play to unlock audio.`);
+    }
+  }
+
   syncTimelineUI();
   renderSlots();
   drawFrame(0);
+  tryAutoLoadFiles();
   requestAnimationFrame(tick);
 })();
 </script>
