@@ -229,15 +229,6 @@
     color: #0f172a;
   }
 
-  .hint-box {
-    background: #f1f5f9;
-    border-left: 4px solid #2563eb;
-    padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    color: #334155;
-  }
-
   .slot-list {
     display: flex;
     flex-direction: column;
@@ -378,10 +369,6 @@
   <div class="studio-card">
     <div class="studio-header">
       <h2>Script</h2>
-    </div>
-
-    <div class="hint-box">
-      Audio files in the same folder as <code>index.html</code> load automatically when hosted over HTTP/GitHub Pages, or use each part's <b>Upload Audio</b> button locally.
     </div>
 
     <div class="slot-list" id="slotList"></div>
@@ -1144,7 +1131,6 @@
     requestAnimationFrame(tick);
   }
 
-  // <--- YOUR 6 AUDIO FILES (same folder as index.html) --->
   const autoFiles = [
     "Trossachs Blvd SE 2.m4a",
     "Trossachs Blvd SE 3.m4a",
@@ -1156,7 +1142,6 @@
 
   async function tryAutoLoadFiles() {
     if (window.location.protocol === "file:") {
-      setStatus("Local file:// mode: browsers block auto-loading audio. Use each part's Upload Audio button or push to GitHub Pages.");
       return;
     }
 
