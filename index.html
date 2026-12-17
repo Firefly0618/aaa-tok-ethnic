@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Billionaire Dilemma — TOK Video</title>
+<title>The Billionaire Dilemma — TOK Video Studio</title>
 <style>
   *, *::before, *::after {
     box-sizing: border-box;
@@ -20,22 +20,16 @@
   }
 
   .container {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1.45fr 1fr;
+    grid-template-columns: 1fr;
     gap: 20px;
     align-items: start;
   }
 
-  @media (max-width: 900px) {
-    .container {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .topbar {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 0 auto 16px auto;
     display: flex;
     flex-wrap: wrap;
@@ -76,7 +70,7 @@
     border-radius: 8px;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: background 0.15s ease, transform 0.1s ease;
+    transition: background 0.15s ease, transform 0.1s ease, opacity 0.2s ease;
     text-decoration: none;
     user-select: none;
   }
@@ -146,10 +140,37 @@
     object-fit: contain;
   }
 
+  .fs-overlay-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 20px;
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.92), rgba(2, 6, 23, 0.55), transparent);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  .canvas-wrap:fullscreen .fs-overlay-bar,
+  .canvas-wrap.pseudo-fullscreen .fs-overlay-bar {
+    display: flex;
+  }
+
+  .fs-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
   canvas {
     width: 100%;
     height: 100%;
     display: block;
+    cursor: pointer;
   }
 
   .controls-bar {
@@ -262,7 +283,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-height: 620px;
+    max-height: 540px;
     overflow-y: auto;
     padding-right: 4px;
   }
@@ -353,7 +374,7 @@
 
 <div class="topbar">
   <div>
-    <h1>The Billionaire Dilemma: Kindness or Utilitarianism?</h1>
+    <h1>The Billionaire Dilemma: Kindness or Good PR?</h1>
   </div>
   <div class="author-tag">Haosong Huang</div>
 </div>
@@ -362,6 +383,30 @@
   <div class="stage-card">
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="videoCanvas" width="1280" height="720"></canvas>
+
+      <div class="fs-overlay-bar" id="fsOverlayBar">
+        <div class="scrubber-row">
+          <span id="fsTimeCur">00:00</span>
+          <input type="range" id="fsScrubber" min="0" max="180" step="0.05" value="0" />
+          <span id="fsTimeTotal">03:00</span>
+        </div>
+        <div class="fs-controls-row">
+          <div class="transport-left">
+            <button id="fsPlayBtn" class="btn-primary btn-sm">▶ Play</button>
+            <button id="fsRestartBtn" class="btn-secondary btn-sm">↺ Restart</button>
+            <button id="fsCcBtn" class="btn-secondary btn-sm">CC: ON</button>
+          </div>
+          <div class="transport-right">
+            <div class="volume-box">
+              <button id="fsMuteBtn" class="btn-secondary btn-sm" style="padding:2px 7px;">🔊</button>
+              <span>Volume</span>
+              <input type="range" id="fsMasterVol" min="0" max="2" step="0.05" value="1" />
+              <span id="fsMasterVolLabel" style="min-width:36px; text-align:right;">100%</span>
+            </div>
+            <button id="fsExitBtn" class="btn-secondary btn-sm">✕ Exit Fullscreen</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="controls-bar">
@@ -540,6 +585,16 @@
   const restartBtn = document.getElementById("restartBtn");
   const ccBtn = document.getElementById("ccBtn");
   const fullscreenBtn = document.getElementById("fullscreenBtn");
+  const fsPlayBtn = document.getElementById("fsPlayBtn");
+  const fsRestartBtn = document.getElementById("fsRestartBtn");
+  const fsCcBtn = document.getElementById("fsCcBtn");
+  const fsMuteBtn = document.getElementById("fsMuteBtn");
+  const fsMasterVolSlider = document.getElementById("fsMasterVol");
+  const fsMasterVolLabel = document.getElementById("fsMasterVolLabel");
+  const fsExitBtn = document.getElementById("fsExitBtn");
+  const fsScrubber = document.getElementById("fsScrubber");
+  const fsTimeCur = document.getElementById("fsTimeCur");
+  const fsTimeTotal = document.getElementById("fsTimeTotal");
   const muteBtn = document.getElementById("muteBtn");
   const masterVolSlider = document.getElementById("masterVol");
   const masterVolLabel = document.getElementById("masterVolLabel");
@@ -549,6 +604,30 @@
   const chapterPills = document.getElementById("chapterPills");
   const slotList = document.getElementById("slotList");
   const statusBanner = document.getElementById("statusBanner");
+
+  function syncPlayButtons() {
+    const label = isPlaying ? "⏸ Pause" : "▶ Play";
+    playBtn.textContent = label;
+    fsPlayBtn.textContent = label;
+  }
+
+  function syncCcButtons() {
+    const label = showCC ? "CC: ON" : "CC: OFF";
+    ccBtn.textContent = label;
+    fsCcBtn.textContent = label;
+  }
+
+  function syncVolumeUI() {
+    const icon = isMuted ? "🔇" : "🔊";
+    muteBtn.textContent = icon;
+    fsMuteBtn.textContent = icon;
+    masterVolSlider.value = masterVolume;
+    fsMasterVolSlider.value = masterVolume;
+    const pct = `${Math.round(masterVolume * 100)}%`;
+    masterVolLabel.textContent = pct;
+    fsMasterVolLabel.textContent = pct;
+    if (masterGain) masterGain.gain.value = isMuted ? 0 : masterVolume;
+  }
 
   function isFullscreenActive() {
     return Boolean(document.fullscreenElement || canvasWrap.classList.contains("pseudo-fullscreen"));
@@ -562,6 +641,7 @@
     try {
       if (document.fullscreenElement) {
         await document.exitFullscreen();
+        updateFullscreenButton();
         return;
       }
       if (canvasWrap.classList.contains("pseudo-fullscreen")) {
@@ -578,10 +658,19 @@
       canvasWrap.classList.toggle("pseudo-fullscreen");
     }
     updateFullscreenButton();
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
   }
 
   fullscreenBtn.addEventListener("click", toggleFullscreen);
-  document.addEventListener("fullscreenchange", updateFullscreenButton);
+  fsExitBtn.addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    updateFullscreenButton();
+    if (audioCtx && audioCtx.state === "suspended" && isPlaying) {
+      audioCtx.resume();
+    }
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && canvasWrap.classList.contains("pseudo-fullscreen")) {
       canvasWrap.classList.remove("pseudo-fullscreen");
@@ -719,7 +808,10 @@
   function syncTimelineUI() {
     const total = getTotalDuration();
     scrubber.max = total.toFixed(2);
-    timeTotal.textContent = formatTime(total);
+    fsScrubber.max = total.toFixed(2);
+    const totalStr = formatTime(total);
+    timeTotal.textContent = totalStr;
+    fsTimeTotal.textContent = totalStr;
     renderChapterPills();
   }
 
@@ -841,7 +933,7 @@
     stopAllAudio();
     if (currentTime >= getTotalDuration() - 0.05) currentTime = 0;
     isPlaying = true;
-    playBtn.textContent = "⏸ Pause";
+    syncPlayButtons();
     lastFrameTs = performance.now();
 
     const map = getTimelineMap();
@@ -851,7 +943,7 @@
 
   function pausePlayback() {
     isPlaying = false;
-    playBtn.textContent = "▶ Play";
+    syncPlayButtons();
     stopAllAudio();
   }
 
@@ -859,7 +951,10 @@
     const total = getTotalDuration();
     currentTime = Math.max(0, Math.min(total, newTime));
     scrubber.value = currentTime;
-    timeCur.textContent = formatTime(currentTime);
+    fsScrubber.value = currentTime;
+    const curStr = formatTime(currentTime);
+    timeCur.textContent = curStr;
+    fsTimeCur.textContent = curStr;
     renderChapterPills();
 
     if (isPlaying) {
@@ -871,35 +966,53 @@
     drawFrame(currentTime);
   }
 
-  playBtn.addEventListener("click", () => (isPlaying ? pausePlayback() : startPlayback()));
-  restartBtn.addEventListener("click", () => {
+  function togglePlay() {
+    if (isPlaying) pausePlayback();
+    else startPlayback();
+  }
+
+  function restartPlayback() {
     seekTo(0);
     if (!isPlaying) startPlayback();
-  });
+  }
 
-  ccBtn.addEventListener("click", () => {
+  function toggleCc() {
     showCC = !showCC;
-    ccBtn.textContent = showCC ? "CC: ON" : "CC: OFF";
+    syncCcButtons();
     drawFrame(currentTime);
-  });
+  }
 
-  muteBtn.addEventListener("click", () => {
+  function toggleMute() {
     isMuted = !isMuted;
-    muteBtn.textContent = isMuted ? "🔇" : "🔊";
-    if (masterGain) masterGain.gain.value = isMuted ? 0 : masterVolume;
-  });
+    syncVolumeUI();
+  }
 
-  masterVolSlider.addEventListener("input", (e) => {
-    masterVolume = parseFloat(e.target.value);
-    masterVolLabel.textContent = `${Math.round(masterVolume * 100)}%`;
+  function handleVolumeChange(val) {
+    masterVolume = val;
     if (isMuted && masterVolume > 0) {
       isMuted = false;
-      muteBtn.textContent = "🔊";
     }
-    if (masterGain) masterGain.gain.value = isMuted ? 0 : masterVolume;
-  });
+    syncVolumeUI();
+  }
+
+  playBtn.addEventListener("click", togglePlay);
+  fsPlayBtn.addEventListener("click", togglePlay);
+  canvas.addEventListener("click", togglePlay);
+
+  restartBtn.addEventListener("click", restartPlayback);
+  fsRestartBtn.addEventListener("click", restartPlayback);
+
+  ccBtn.addEventListener("click", toggleCc);
+  fsCcBtn.addEventListener("click", toggleCc);
+
+  muteBtn.addEventListener("click", toggleMute);
+  fsMuteBtn.addEventListener("click", toggleMute);
+
+  masterVolSlider.addEventListener("input", (e) => handleVolumeChange(parseFloat(e.target.value)));
+  fsMasterVolSlider.addEventListener("input", (e) => handleVolumeChange(parseFloat(e.target.value)));
 
   scrubber.addEventListener("input", (e) => seekTo(parseFloat(e.target.value)));
+  fsScrubber.addEventListener("input", (e) => seekTo(parseFloat(e.target.value)));
 
   function wrapText(context, text, maxWidth) {
     const words = text.split(" ");
@@ -1193,7 +1306,10 @@
       }
 
       scrubber.value = currentTime;
-      timeCur.textContent = formatTime(currentTime);
+      fsScrubber.value = currentTime;
+      const curStr = formatTime(currentTime);
+      timeCur.textContent = curStr;
+      fsTimeCur.textContent = curStr;
       renderChapterPills();
     }
 
